@@ -1,0 +1,43 @@
+"""Ollama provider (native /api/chat endpoint, runs on the host)."""
+
+import time
+
+import httpx
+
+from app.llm.base import LLMError, LLMResponse, post_json
+
+
+class OllamaProvider:
+    name = "ollama"
+
+    def __init__(self, base_url: str, model: str, timeout: float = 300.0):
+        self.model = model
+        self._client = httpx.Client(base_url=base_url.rstrip("/"), timeout=timeout)
+
+    def complete_json(self, system_prompt: str, user_prompt: str, json_schema: dict) -> LLMResponse:
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "format": json_schema,
+            "stream": False,
+            "options": {"temperature": 0},
+        }
+        start = time.perf_counter()
+        response = post_json(self._client, "/api/chat", payload)
+        latency_ms = int((time.perf_counter() - start) * 1000)
+
+        if response.status_code != 200:
+            raise LLMError(f"Ollama returned HTTP {response.status_code}: {response.text[:500]}")
+
+        body = response.json()
+        return LLMResponse(
+            text=body["message"].get("content") or "",
+            provider=self.name,
+            model=body.get("model", self.model),
+            latency_ms=latency_ms,
+            input_tokens=body.get("prompt_eval_count"),
+            output_tokens=body.get("eval_count"),
+        )

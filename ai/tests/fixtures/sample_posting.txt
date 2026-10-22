@@ -1,0 +1,23 @@
+Backend Engineer — Lanternfish Logistics (fictional company, test fixture)
+
+Lanternfish Logistics builds routing software for small regional freight carriers.
+We are looking for a backend engineer to help us scale our dispatch platform.
+
+What you'll do:
+- Design and maintain REST APIs that power our dispatch dashboard
+- Own our Postgres schema and write efficient queries
+- Deploy services to AWS using Docker and Terraform
+
+Requirements:
+- 3+ years of professional experience building backend services
+- Strong Python skills (we use FastAPI)
+- Experience with PostgreSQL and writing SQL by hand
+- Familiarity with Docker
+- Bachelor's degree in Computer Science or a related field
+
+Nice to have:
+- Experience with Kubernetes (k8s)
+- Some exposure to Go or TypeScript
+- Experience with Redis for caching or queues
+
+No security clearance is required for this role. Fully remote within the US.

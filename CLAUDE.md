@@ -42,6 +42,33 @@ Other projects on this machine already use 5432, 5433, and 6379, so GapAI uses:
 - **Ollama** — host `11434` (runs on the host, not in Docker). App services added in
   later phases get `extra_hosts: ["host.docker.internal:host-gateway"]` to reach it.
 
+## Phase 1 — LLM extraction (ai/)
+
+Files (package `app`, under `ai/`):
+
+- `app/config.py` — pydantic-settings `Settings`, reads the repo root `.env`.
+- `app/schemas.py` — `Skill`, `PostingExtraction` (strict: no extra fields, every
+  field required; `min_years_experience` is `null` when unknown).
+- `app/llm/` — provider interface (`base.py`: `complete_json(system, user, schema)`
+  → `LLMResponse` with text, provider, model, latency, tokens; shared HTTP 429
+  retry) plus `groq.py` and `ollama.py`. `get_provider(name, settings)` picks one.
+- `app/prompts.py` — extraction system prompt and `PROMPT_VERSION`. Bump the
+  version whenever the prompt text changes.
+- `app/skills.py` — alias map, `normalize_skill_name()`, dedupe (required wins).
+- `app/extract.py` — `extract(text, provider)` + CLI. Retries invalid output up to
+  2 times with the error sent back, then drops skills whose evidence is not in
+  the posting.
+
+Run the CLI from `ai/` (JSON on stdout, run summary on stderr, non-zero on failure):
+
+```sh
+python -m app.extract tests/fixtures/sample_posting.txt --provider groq
+python -m app.extract tests/fixtures/sample_posting.txt --provider ollama
+```
+
+Tests: `pytest` runs offline. Tests marked `live` call real providers and are
+skipped unless selected with `pytest -m live`. CI never runs them.
+
 ## Rules
 
 - Never commit secrets. `.env` is git-ignored; only `.env.example` is tracked.
