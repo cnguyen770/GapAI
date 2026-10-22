@@ -19,5 +19,9 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
+# Evals: raw posting text and cached LLM responses stay local
+evals/postings/
+.cache/
+
 # OS / editor
 .DS_Store

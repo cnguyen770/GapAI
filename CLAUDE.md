@@ -69,6 +69,36 @@ python -m app.extract tests/fixtures/sample_posting.txt --provider ollama
 Tests: `pytest` runs offline. Tests marked `live` call real providers and are
 skipped unless selected with `pytest -m live`. CI never runs them.
 
+## Phase 2 — Eval set and harness
+
+Labeling rules and the label format live in `evals/LABELING.md`.
+
+Data layout (repo root):
+
+- `evals/postings/<id>.txt` — raw posting text (git-ignored).
+- `evals/labels/<id>.json` — hand labels (committed).
+- `evals/results/` — run outputs and `summary.md` (committed).
+- `.cache/` — cached extraction responses (git-ignored), keyed by provider, model,
+  prompt version, posting text and run number.
+
+Code lives in `ai/app/evals/` (`labels.py`, `label.py`, `scoring.py`, `cache.py`,
+`run.py`). Run from `ai/`:
+
+```sh
+python -m app.evals.label add <id> --file <path> --company <name> --role <title> [--url <url>]
+python -m app.evals.label list
+python -m app.evals.label split --heldout <n> --seed 42
+python -m app.evals.label check
+python -m app.evals.run --provider groq|ollama [--split dev|heldout] [--runs 3] [--limit n]
+```
+
+`add` drafts skills by keyword-matching the alias map in `app/skills.py` (no LLM).
+`split` only draws new held-out postings from done postings with no split yet, and
+refuses to move any posting already in `heldout`. `run` scores only `done` labels.
+
+**Held-out postings are never used to tune prompts.** Tune on `dev`; run
+`--split heldout` only for final comparisons.
+
 ## Rules
 
 - Never commit secrets. `.env` is git-ignored; only `.env.example` is tracked.
