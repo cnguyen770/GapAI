@@ -21,7 +21,7 @@ from app.prompts import (
     retry_user_prompt,
 )
 from app.schemas import PostingExtraction, Skill, extraction_json_schema
-from app.skills import normalize_extraction
+from app.skills import normalize_extraction, skill_aliases
 
 MAX_VALIDATION_RETRIES = 2
 
@@ -33,7 +33,9 @@ class ExtractionError(RuntimeError):
 
 
 @dataclass
-class DroppedSkill:
+class EvidenceMiss:
+    """A skill whose evidence quote was not found verbatim in the posting."""
+
     name: str
     evidence: str
     list_name: str  # "required_skills" or "preferred_skills"
@@ -49,7 +51,8 @@ class ExtractionRun:
     input_tokens: int | None
     output_tokens: int | None
     retries: int
-    dropped_skills: list[DroppedSkill] = field(default_factory=list)
+    dropped_skills: list[EvidenceMiss] = field(default_factory=list)
+    kept_by_name: list[EvidenceMiss] = field(default_factory=list)
 
 
 def strip_code_fences(text: str) -> str:
@@ -66,12 +69,30 @@ def _normalize_ws(text: str) -> str:
     return " ".join(text.split()).lower()
 
 
+def _mentions_skill(name: str, haystack: str) -> bool:
+    """True if the skill name or an alias appears as a whole word in the haystack."""
+    for term in skill_aliases(name):
+        term = _normalize_ws(term)
+        # Lookarounds instead of \b so names like "C#", ".NET" and "Node.js" work.
+        if term and re.search(rf"(?<!\w){re.escape(term)}(?!\w)", haystack):
+            return True
+    return False
+
+
 def check_evidence(
     extraction: PostingExtraction, posting_text: str
-) -> tuple[PostingExtraction, list[DroppedSkill]]:
-    """Drop skills whose evidence isn't in the posting (case/whitespace-insensitive)."""
+) -> tuple[PostingExtraction, list[EvidenceMiss], list[EvidenceMiss]]:
+    """Verify each skill against the posting (case/whitespace-insensitive).
+
+    A skill whose evidence quote is found is kept. If the quote isn't found but the
+    skill name or one of its aliases appears as a whole word, the skill is kept and
+    reported in `kept_by_name`. Otherwise it is dropped.
+
+    Returns (checked_extraction, dropped, kept_by_name).
+    """
     haystack = _normalize_ws(posting_text)
-    dropped: list[DroppedSkill] = []
+    dropped: list[EvidenceMiss] = []
+    kept_by_name: list[EvidenceMiss] = []
 
     def keep(skills: list[Skill], list_name: str) -> list[Skill]:
         kept = []
@@ -79,8 +100,11 @@ def check_evidence(
             needle = _normalize_ws(skill.evidence)
             if needle and needle in haystack:
                 kept.append(skill)
+            elif _mentions_skill(skill.name, haystack):
+                kept.append(skill)
+                kept_by_name.append(EvidenceMiss(skill.name, skill.evidence, list_name))
             else:
-                dropped.append(DroppedSkill(skill.name, skill.evidence, list_name))
+                dropped.append(EvidenceMiss(skill.name, skill.evidence, list_name))
         return kept
 
     checked = extraction.model_copy(
@@ -89,7 +113,7 @@ def check_evidence(
             "preferred_skills": keep(extraction.preferred_skills, "preferred_skills"),
         }
     )
-    return checked, dropped
+    return checked, dropped, kept_by_name
 
 
 def _add(total: int | None, value: int | None) -> int | None:
@@ -121,7 +145,7 @@ def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
             user_prompt = retry_user_prompt(posting_text, response.text, last_error)
             continue
 
-        checked, dropped = check_evidence(extraction, posting_text)
+        checked, dropped, kept_by_name = check_evidence(extraction, posting_text)
         return ExtractionRun(
             extraction=normalize_extraction(checked),
             provider=response.provider,
@@ -132,6 +156,7 @@ def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
             output_tokens=output_tokens,
             retries=attempt,
             dropped_skills=dropped,
+            kept_by_name=kept_by_name,
         )
 
     raise ExtractionError(
@@ -152,8 +177,13 @@ def _summary(run: ExtractionRun) -> str:
         f"input_tokens:   {tokens(run.input_tokens)}",
         f"output_tokens:  {tokens(run.output_tokens)}",
         f"retries:        {run.retries}",
-        f"dropped_skills: {len(run.dropped_skills)}",
+        f"kept_by_name:   {len(run.kept_by_name)}",
     ]
+    for k in run.kept_by_name:
+        lines.append(
+            f"  - {k.name} ({k.list_name}): quote not found, name in posting: {k.evidence!r}"
+        )
+    lines.append(f"dropped_skills: {len(run.dropped_skills)}")
     for d in run.dropped_skills:
         lines.append(f"  - {d.name} ({d.list_name}): evidence not found: {d.evidence!r}")
     return "\n".join(lines)

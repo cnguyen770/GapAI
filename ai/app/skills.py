@@ -44,6 +44,14 @@ def normalize_skill_name(name: str) -> str:
     return SKILL_ALIASES.get(cleaned.lower(), cleaned)
 
 
+def skill_aliases(name: str) -> set[str]:
+    """The canonical name plus every alias that maps to it, lowercased."""
+    canonical = normalize_skill_name(name)
+    terms = {canonical.lower(), " ".join(name.split()).lower()}
+    terms.update(alias for alias, target in SKILL_ALIASES.items() if target == canonical)
+    return terms
+
+
 def _dedupe(skills: list[Skill], seen: set[str]) -> list[Skill]:
     out: list[Skill] = []
     for skill in skills:

@@ -44,8 +44,6 @@ class FakeProvider:
         )
 
 
-
-
 def test_schema_accepts_good_data():
     parsed = PostingExtraction.model_validate(GOOD)
     assert parsed.required_skills[0].name == "Python"
@@ -78,8 +76,6 @@ def test_json_schema_is_strict_mode_compatible():
     skill = schema["$defs"]["Skill"]
     assert skill["additionalProperties"] is False
     assert set(skill["required"]) == set(skill["properties"])
-
-
 
 
 @pytest.mark.parametrize(
@@ -120,8 +116,6 @@ def test_dedupe_and_required_wins():
     assert [s.name for s in result.preferred_skills] == ["Kubernetes"]
 
 
-
-
 def test_evidence_check_drops_made_up_quote():
     posting = FIXTURE.read_text()
     extraction = PostingExtraction.model_validate(
@@ -134,20 +128,64 @@ def test_evidence_check_drops_made_up_quote():
             ],
         }
     )
-    checked, dropped = check_evidence(extraction, posting)
+    checked, dropped, kept_by_name = check_evidence(extraction, posting)
     assert [s.name for s in checked.required_skills] == ["Python"]
     assert [(d.name, d.list_name) for d in dropped] == [("Java", "required_skills")]
+    assert kept_by_name == []
+
+
+def test_evidence_check_keeps_paraphrased_quote_when_name_in_posting():
+    extraction = PostingExtraction.model_validate(
+        {
+            **GOOD,
+            "preferred_skills": [
+                # posting says "Some exposure to Go or TypeScript"
+                {"name": "TypeScript", "evidence": "Some exposure to TypeScript"},
+                # name matches through an alias: posting says "Kubernetes (k8s)"
+                {"name": "k8s", "evidence": "Kubernetes experience"},
+            ],
+        }
+    )
+    checked, dropped, kept_by_name = check_evidence(extraction, FIXTURE.read_text())
+    assert [s.name for s in checked.preferred_skills] == ["TypeScript", "k8s"]
+    assert [(k.name, k.list_name) for k in kept_by_name] == [
+        ("TypeScript", "preferred_skills"),
+        ("k8s", "preferred_skills"),
+    ]
+    assert dropped == []
+
+
+def test_evidence_check_drops_skill_absent_from_posting():
+    extraction = PostingExtraction.model_validate(
+        {**GOOD, "preferred_skills": [{"name": "Rust", "evidence": "Some exposure to Rust"}]}
+    )
+    checked, dropped, kept_by_name = check_evidence(extraction, FIXTURE.read_text())
+    assert checked.preferred_skills == []
+    assert [d.name for d in dropped] == ["Rust"]
+    assert kept_by_name == []
+
+
+def test_name_match_is_whole_word():
+    # "Java" must not match inside "JavaScript"
+    extraction = PostingExtraction.model_validate(
+        {
+            **GOOD,
+            "required_skills": [{"name": "Java", "evidence": "made up"}],
+            "preferred_skills": [],
+        }
+    )
+    _, dropped, kept_by_name = check_evidence(extraction, "We use JavaScript daily.")
+    assert [d.name for d in dropped] == ["Java"]
+    assert kept_by_name == []
 
 
 def test_evidence_check_drops_empty_evidence():
     extraction = PostingExtraction.model_validate(
-        {**GOOD, "required_skills": [Skill(name="Python", evidence="  ").model_dump()]}
+        {**GOOD, "required_skills": [Skill(name="Java", evidence="  ").model_dump()]}
     )
-    checked, dropped = check_evidence(extraction, FIXTURE.read_text())
+    checked, dropped, _ = check_evidence(extraction, FIXTURE.read_text())
     assert checked.required_skills == []
     assert len(dropped) == 1
-
-
 
 
 @pytest.mark.parametrize(
@@ -161,8 +199,6 @@ def test_evidence_check_drops_empty_evidence():
 )
 def test_strip_code_fences(text):
     assert json.loads(strip_code_fences(text)) == {"a": 1}
-
-
 
 
 def test_retry_after_invalid_json_then_valid():
@@ -192,8 +228,6 @@ def test_gives_up_after_two_retries():
     with pytest.raises(ExtractionError, match="after 2 retries"):
         extract(FIXTURE.read_text(), provider)
     assert len(provider.user_prompts) == 3
-
-
 
 
 def _client(statuses: list[tuple[int, dict]]) -> httpx.Client:
