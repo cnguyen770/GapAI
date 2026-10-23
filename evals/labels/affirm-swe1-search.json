@@ -1,0 +1,20 @@
+{
+  "id": "affirm-swe1-search",
+  "company": "Affirm",
+  "role": "Software Engineer I, Fullstack (Search)",
+  "source_url": "https://job-boards.greenhouse.io/affirm/jobs/8017340003",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "Kotlin"
+  ],
+  "preferred_skills": [],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "'Python or Kotlin' -> both required (rule 4). Internship experience required but no year count."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "d3-backend-new-grad",
+  "company": "D3",
+  "role": "Backend Engineer - New Grad",
+  "source_url": "https://job-boards.greenhouse.io/embed/job_app?for=d3&token=4915295008",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "JavaScript",
+    "Node.js",
+    "Python",
+    "MySQL",
+    "PostgreSQL",
+    "Git"
+  ],
+  "preferred_skills": [
+    "Blockchain",
+    "AWS",
+    "GCP",
+    "DigitalOcean",
+    "NestJS",
+    "GraphQL"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "backend",
+  "notes": "'Web3/blockchain interest is a plus' sits in qualifications but says 'a plus' -> preferred."
+}

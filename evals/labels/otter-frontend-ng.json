@@ -1,0 +1,28 @@
+{
+  "id": "otter-frontend-ng",
+  "company": "Otter.ai",
+  "role": "Software Engineer, Front-End (New Grad)",
+  "source_url": "https://job-boards.greenhouse.io/embed/job_app?for=otterai&token=8016078003",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "TypeScript",
+    "Linux",
+    "REST APIs",
+    "Unit testing",
+    "Integration testing",
+    "UI testing"
+  ],
+  "preferred_skills": [
+    "AWS",
+    "WebSockets"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "frontend",
+  "notes": "SPA framework not named."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "humaninterest-swe1",
+  "company": "Human Interest",
+  "role": "Software Engineer I (Payroll Integrations)",
+  "source_url": "https://job-boards.greenhouse.io/humaninterestswe1/jobs/8083833",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "Machine Learning",
+    "AI Coding Tools",
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "Kotlin",
+    "AWS",
+    "Version Control",
+    "Unit testing"
+  ],
+  "preferred_skills": [],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "'Coursework in applied ML or AI' labeled Machine Learning."
+}

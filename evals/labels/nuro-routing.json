@@ -1,0 +1,41 @@
+{
+  "id": "nuro-routing",
+  "company": "Nuro",
+  "role": "New Grad Software Engineer, Routing",
+  "source_url": "https://job-boards.greenhouse.io/embed/job_app?for=nuro&token=8248317",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "HTML",
+    "CSS",
+    "Browser APIs",
+    "Go",
+    "Java",
+    "Python",
+    "C++",
+    "React",
+    "TypeScript",
+    "REST APIs",
+    "gRPC",
+    "PostgreSQL",
+    "GCP",
+    "AWS"
+  ],
+  "preferred_skills": [
+    "Microservices",
+    "WebSockets",
+    "Pub/Sub",
+    "Protocol Buffers",
+    "Thrift",
+    "Kubernetes",
+    "CI/CD",
+    "Infrastructure as Code"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "Long nested OR lists in requirements; every option labeled required (rule 4)."
+}

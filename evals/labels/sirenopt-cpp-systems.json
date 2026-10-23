@@ -1,0 +1,40 @@
+{
+  "id": "sirenopt-cpp-systems",
+  "company": "SirenOpt",
+  "role": "Software Engineer (Early Career) - C++ & Systems",
+  "source_url": "https://job-boards.greenhouse.io/sirenopt/jobs/4452002009",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "C++",
+    "Python",
+    "Linux",
+    "CMake",
+    "Git",
+    "Claude Code",
+    "GitHub Copilot",
+    "Cursor"
+  ],
+  "preferred_skills": [
+    "Unit testing",
+    "Integration testing",
+    "Qt",
+    "gRPC",
+    "Protocol Buffers",
+    "CI/CD",
+    "perf",
+    "Valgrind",
+    "GDB",
+    "Sanitizers",
+    "Ethernet",
+    "USB",
+    "Serial"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "embedded_systems",
+  "notes": "Named AI tools, so labeled by name instead of 'AI Coding Tools'."
+}

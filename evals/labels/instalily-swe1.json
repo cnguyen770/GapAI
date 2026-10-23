@@ -1,0 +1,27 @@
+{
+  "id": "instalily-swe1",
+  "company": "InstaLILY.AI",
+  "role": "Software Engineer I, General",
+  "source_url": "https://job-boards.greenhouse.io/instalilyai/jobs/4271757009",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Python",
+    "TypeScript",
+    "LLMs",
+    "RAG",
+    "AI Agents",
+    "Fine-tuning"
+  ],
+  "preferred_skills": [
+    "AWS",
+    "GCP",
+    "Azure",
+    "CI/CD"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "ml_ai",
+  "notes": "'RAG system, an agent, a fine-tuned model' are examples of LLM experience -> listed (rule 5)."
+}

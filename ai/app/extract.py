@@ -47,10 +47,14 @@ class ExtractionRun:
     provider: str
     model: str
     prompt_version: str
-    latency_ms: int  # summed over every attempt
+    latency_ms: int
+    wall_ms: int
     input_tokens: int | None
     output_tokens: int | None
     retries: int
+    raw_extraction: PostingExtraction
+    raw_text: str
+    repaired: bool = False
     dropped_skills: list[EvidenceMiss] = field(default_factory=list)
     kept_by_name: list[EvidenceMiss] = field(default_factory=list)
 
@@ -125,7 +129,7 @@ def _add(total: int | None, value: int | None) -> int | None:
 def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
     schema = extraction_json_schema()
     user_prompt = extraction_user_prompt(posting_text)
-    latency_ms = 0
+    wall_ms = 0
     input_tokens: int | None = None
     output_tokens: int | None = None
     model = provider.model
@@ -133,7 +137,7 @@ def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
 
     for attempt in range(MAX_VALIDATION_RETRIES + 1):
         response = provider.complete_json(EXTRACTION_SYSTEM_PROMPT, user_prompt, schema)
-        latency_ms += response.latency_ms
+        wall_ms += response.wall_ms if response.wall_ms is not None else response.latency_ms
         input_tokens = _add(input_tokens, response.input_tokens)
         output_tokens = _add(output_tokens, response.output_tokens)
         model = response.model
@@ -151,10 +155,14 @@ def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
             provider=response.provider,
             model=model,
             prompt_version=PROMPT_VERSION,
-            latency_ms=latency_ms,
+            latency_ms=response.latency_ms,
+            wall_ms=wall_ms,
             input_tokens=input_tokens,
             output_tokens=output_tokens,
             retries=attempt,
+            raw_extraction=extraction,
+            raw_text=response.text,
+            repaired=response.repaired,
             dropped_skills=dropped,
             kept_by_name=kept_by_name,
         )
@@ -173,7 +181,9 @@ def _summary(run: ExtractionRun) -> str:
         f"provider:       {run.provider}",
         f"model:          {run.model}",
         f"prompt_version: {run.prompt_version}",
-        f"latency_ms:     {run.latency_ms}",
+        f"latency_ms:     {run.latency_ms} (final request)",
+        f"wall_ms:        {run.wall_ms} (incl. retries and waits)",
+        f"repaired:       {run.repaired}",
         f"input_tokens:   {tokens(run.input_tokens)}",
         f"output_tokens:  {tokens(run.output_tokens)}",
         f"retries:        {run.retries}",

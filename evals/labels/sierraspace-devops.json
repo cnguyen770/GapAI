@@ -1,0 +1,38 @@
+{
+  "id": "sierraspace-devops",
+  "company": "Sierra Space",
+  "role": "Software Engineer I - DevOps / DevSecOps",
+  "source_url": "https://sierraspace.wd1.myworkdayjobs.com/en-US/Sierra_Space_External_Career_Site/job/Louisville-CO/Software-Engineer-I---DevOps---DevSecOps_R26394-1",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "Git"
+  ],
+  "preferred_skills": [
+    "DevOps",
+    "DevSecOps",
+    "Python",
+    "Bash",
+    "CI/CD",
+    "GitHub Actions",
+    "GitLab CI",
+    "Docker",
+    "Linux",
+    "CMake",
+    "Conan",
+    "AWS",
+    "GCP",
+    "Azure",
+    "Kubernetes",
+    "Terraform",
+    "Ansible",
+    "ELK Stack",
+    "Prometheus",
+    "Grafana"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "ability_to_obtain",
+  "role_type": "devops_infra",
+  "notes": "Clearance: 'ability to obtain and maintain' -> ability_to_obtain."
+}

@@ -8,7 +8,8 @@ from app.evals import run as run_cli
 from app.evals.cache import ResponseCache, cache_key
 from app.evals.labels import Label, check_labels, load_label, save_label
 from app.evals.scoring import Counts, score_posting, score_run, summarize
-from app.llm.base import LLMResponse
+from app.llm.base import LLMResponse, ProviderStats
+from app.prompts import PROMPT_VERSION
 from app.schemas import PostingExtraction
 from app.skills import SKILL_ALIASES, find_skills, normalize_skill_name
 
@@ -219,6 +220,7 @@ class FakeProvider:
 
     def __init__(self):
         self.calls = 0
+        self.stats = ProviderStats()
 
     def complete_json(self, system_prompt, user_prompt, json_schema):
         self.calls += 1
@@ -290,3 +292,85 @@ def test_run_cli_no_done_labels(tmp_path):
     write_posting(evals_dir, make_label("draft", status="draft"))
     kwargs = {"evals_dir": evals_dir, "cache_dir": tmp_path / "cache", "provider": FakeProvider()}
     assert run_cli.main(["--provider", "groq"], **kwargs) == 1
+
+
+class NoCallProvider:
+    name = "fake"
+    model = "fake/model:1"
+
+    def __init__(self):
+        self.stats = ProviderStats()
+
+    def complete_json(self, system_prompt, user_prompt, json_schema):
+        raise AssertionError("cached run must not call the provider")
+
+
+def _seed_cache(cache_dir: Path, text: str, record: dict) -> None:
+    key = cache_key("fake", "fake/model:1", PROMPT_VERSION, text, 1)
+    ResponseCache(cache_dir).put(key, record)
+
+
+def test_run_rescores_cached_raw_output_with_current_normalizer(tmp_path):
+    evals_dir = tmp_path / "evals"
+    cache_dir = tmp_path / "cache"
+    text = POSTING + "We value CI/CD pipelines.\n"
+    write_posting(
+        evals_dir,
+        make_label("p1", required_skills=["Python", "CI/CD"], preferred_skills=[]),
+        text,
+    )
+    raw = make_extraction(["python", "CI/CD pipelines"], ["Rust"]).model_dump()
+    _seed_cache(
+        cache_dir,
+        text,
+        {
+            "raw_text": json.dumps(raw),
+            "raw_extraction": raw,
+            "model": "fake/model:1",
+            "latency_ms": 40,
+            "wall_ms": 90,
+            "input_tokens": 10,
+            "output_tokens": 5,
+            "retries": 0,
+            "repaired": False,
+        },
+    )
+    kwargs = {"evals_dir": evals_dir, "cache_dir": cache_dir, "provider": NoCallProvider()}
+    assert run_cli.main(["--provider", "groq", "--runs", "1"], **kwargs) == 0
+
+    result = json.loads(next((evals_dir / "results").glob("*.json")).read_text())
+    assert result["cached_responses"] == 1
+    assert result["metrics"]["skill_f1"]["mean"] == 1.0
+    row = result["per_posting"][0]
+    assert row["false_positives"] == []
+    assert [d["name"] for d in row["dropped_skills"]] == ["Rust"]
+    assert result["request_latency_ms"]["mean"] == 40
+    assert result["wall_ms_per_posting"]["mean"] == 90
+
+
+def test_run_rescores_old_format_cache_entries(tmp_path):
+    evals_dir = tmp_path / "evals"
+    cache_dir = tmp_path / "cache"
+    write_posting(evals_dir, make_label("p1", required_skills=["Agile"], preferred_skills=[]))
+    old = make_extraction(["Agile methodologies"], []).model_dump()
+    _seed_cache(
+        cache_dir,
+        POSTING,
+        {
+            "extraction": old,
+            "model": "fake/model:1",
+            "latency_ms": 11000,
+            "input_tokens": 10,
+            "output_tokens": 5,
+            "retries": 0,
+            "dropped_skills": [],
+            "kept_by_name": [],
+        },
+    )
+    kwargs = {"evals_dir": evals_dir, "cache_dir": cache_dir, "provider": NoCallProvider()}
+    assert run_cli.main(["--provider", "groq", "--runs", "1"], **kwargs) == 0
+
+    result = json.loads(next((evals_dir / "results").glob("*.json")).read_text())
+    assert result["metrics"]["skill_f1"]["mean"] == 1.0
+    assert result["request_latency_ms"] == {"mean": None, "p50": None, "count": 0}
+    assert result["wall_ms_per_posting"]["mean"] == 11000

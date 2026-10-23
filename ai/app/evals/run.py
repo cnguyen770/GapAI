@@ -1,9 +1,11 @@
 import argparse
 import json
 import re
+import statistics
 import sys
+import time
 from collections import Counter
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -13,10 +15,18 @@ from app.config import get_settings
 from app.evals.cache import ResponseCache, cache_key
 from app.evals.labels import CACHE_DIR, EVALS_DIR, Label, load_labels, read_posting
 from app.evals.scoring import RunScore, score_run, summarize
-from app.extract import ExtractionError, extract
-from app.llm import PROVIDERS, LLMError, LLMProvider, get_provider
+from app.extract import ExtractionError, check_evidence, extract
+from app.llm import (
+    PROVIDERS,
+    LLMError,
+    LLMProvider,
+    ProviderStats,
+    SchemaValidationError,
+    get_provider,
+)
 from app.prompts import PROMPT_VERSION
 from app.schemas import PostingExtraction
+from app.skills import normalize_extraction
 
 HELDOUT_WARNING = (
     "WARNING: running on the held-out split. Held-out results are for final comparisons "
@@ -48,17 +58,54 @@ def run_extraction(
         return cached, True
     result = extract(posting_text, provider)
     record = {
-        "extraction": result.extraction.model_dump(),
+        "raw_text": result.raw_text,
+        "raw_extraction": result.raw_extraction.model_dump(),
         "model": result.model,
         "latency_ms": result.latency_ms,
+        "wall_ms": result.wall_ms,
         "input_tokens": result.input_tokens,
         "output_tokens": result.output_tokens,
         "retries": result.retries,
-        "dropped_skills": [asdict(d) for d in result.dropped_skills],
-        "kept_by_name": [asdict(k) for k in result.kept_by_name],
+        "repaired": result.repaired,
     }
     cache.put(key, record)
     return record, False
+
+
+def prediction_from_record(
+    record: dict, posting_text: str
+) -> tuple[PostingExtraction, list[dict], list[dict]]:
+    if "raw_extraction" in record:
+        raw = PostingExtraction.model_validate(record["raw_extraction"])
+        checked, dropped, kept_by_name = check_evidence(raw, posting_text)
+        return (
+            normalize_extraction(checked),
+            [asdict(d) for d in dropped],
+            [asdict(k) for k in kept_by_name],
+        )
+    extraction = PostingExtraction.model_validate(record["extraction"])
+    return (
+        normalize_extraction(extraction),
+        record.get("dropped_skills", []),
+        record.get("kept_by_name", []),
+    )
+
+
+def record_latencies(record: dict) -> tuple[int | None, int]:
+    if "wall_ms" in record:
+        return record["latency_ms"], record["wall_ms"]
+    return None, record["latency_ms"]
+
+
+def latency_summary(values: list[int | None]) -> dict:
+    present = [value for value in values if value is not None]
+    if not present:
+        return {"mean": None, "p50": None, "count": 0}
+    return {
+        "mean": sum(present) / len(present),
+        "p50": statistics.median(present),
+        "count": len(present),
+    }
 
 
 def _mean(values: list[int | None]) -> float | None:
@@ -74,6 +121,31 @@ def _fmt_range(stats: dict | None) -> str:
     if stats is None:
         return "n/a"
     return f"{stats['mean']:.3f} ({stats['min']:.3f}-{stats['max']:.3f})"
+
+
+def _failure(exc: Exception, posting_id: str) -> dict:
+    if isinstance(exc, SchemaValidationError):
+        exc.posting_id = posting_id
+        return {
+            "error_type": "schema",
+            "error": exc.message,
+            "failed_generation": exc.failed_generation,
+        }
+    return {"error_type": "error", "error": str(exc), "failed_generation": None}
+
+
+def provider_stats_delta(before: ProviderStats, after: ProviderStats) -> dict:
+    delta = {key: value - asdict(before)[key] for key, value in asdict(after).items()}
+    attempts = delta["attempts"]
+    delta["rate_limit_wait_s"] = round(delta["rate_limit_wait_s"], 3)
+    delta["pacing_wait_s"] = round(delta["pacing_wait_s"], 3)
+    for name in ("schema_failures", "repaired"):
+        delta[f"{name}_pct"] = round(100 * delta[name] / attempts, 1) if attempts else None
+    return delta
+
+
+def _pct(value: float | None) -> str:
+    return "n/a" if value is None else f"{value:.1f}%"
 
 
 def _slug(text: str) -> str:
@@ -104,7 +176,9 @@ def format_report(result: dict) -> str:
         ),
         (
             f"Cached responses: {result['cached_responses']}/{result['total_extractions']}   "
-            f"Failures: {result['failures']}"
+            f"Failures: {result['failures']} "
+            f"({result['failures_by_type']['schema']} schema, "
+            f"{result['failures_by_type']['error']} error)"
         ),
         "",
         f"{'metric':<32}{'mean':>8}{'min':>8}{'max':>8}",
@@ -124,14 +198,43 @@ def format_report(result: dict) -> str:
             f"R {_fmt_range(row['recall'])}"
         )
 
+    request = result["request_latency_ms"]
+    wall = result["wall_ms_per_posting"]
     lines += [
         "",
         (
-            f"Avg per posting: latency {_fmt(result['avg_latency_ms'], 0)} ms, "
-            f"input tokens {_fmt(result['avg_input_tokens'], 0)}, "
-            f"output tokens {_fmt(result['avg_output_tokens'], 0)}"
+            f"Request latency: mean {_fmt(request['mean'], 0)} ms, "
+            f"p50 {_fmt(request['p50'], 0)} ms ({request['count']} postings)"
+        ),
+        (
+            f"Wall time per posting: mean {_fmt(wall['mean'], 0)} ms "
+            f"(incl. retries and rate-limit waits)"
+        ),
+        f"Eval wall time: {result['eval_wall_s']:.1f}s",
+        (
+            f"Avg tokens per posting: input {_fmt(result['avg_input_tokens'], 0)}, "
+            f"output {_fmt(result['avg_output_tokens'], 0)}"
         ),
         f"Total retries: {result['total_retries']}",
+    ]
+    stats = result["provider_stats"]
+    lines += [
+        "",
+        f"Provider {result['provider']} (live requests this run):",
+        f"  attempts:            {stats['attempts']}",
+        (
+            f"  schema_failures:     {stats['schema_failures']} "
+            f"({_pct(stats['schema_failures_pct'])} of attempts)"
+        ),
+        f"  repaired:            {stats['repaired']} ({_pct(stats['repaired_pct'])} of attempts)",
+        f"  schema retries used: {stats['schema_retries']}",
+        f"  extraction retries:  {result['total_retries']}",
+        f"  429 responses:       {stats['rate_limited']}",
+        (
+            f"  rate-limit waits:    {stats['rate_limit_waits']} "
+            f"({stats['rate_limit_wait_s']:g}s total)"
+        ),
+        (f"  pacing waits:        {stats['pacing_waits']} ({stats['pacing_wait_s']:g}s total)"),
     ]
     for title, key in (
         ("Top false positives", "top_false_positives"),
@@ -153,7 +256,7 @@ def append_summary(path: Path, result: dict) -> None:
         f"| {result['prompt_version']} | {result['split']} | {len(result['postings'])} "
         f"| {result['runs']} | {_fmt_range(result['metrics']['skill_f1'])} "
         f"| {_fmt_range(result['metrics']['strict_f1'])} "
-        f"| {_fmt(result['avg_latency_ms'], 0)} |\n"
+        f"| {_fmt(result['request_latency_ms']['mean'], 0)} |\n"
     )
     with path.open("a", encoding="utf-8") as handle:
         handle.write(row)
@@ -200,42 +303,57 @@ def main(
         return 1
 
     cache = ResponseCache(cache_dir)
+    stats_before = replace(provider.stats)
+    eval_start = time.perf_counter()
     run_scores: list[RunScore] = []
     posting_rows: list[dict] = []
-    latencies: list[int | None] = []
+    request_latencies: list[int | None] = []
+    wall_latencies: list[int | None] = []
+    repaired_count = 0
     input_tokens: list[int | None] = []
     output_tokens: list[int | None] = []
     total_retries = 0
     cached_count = 0
-    failures = 0
+    failures: Counter[str] = Counter()
     false_positives: Counter[str] = Counter()
     false_negatives: Counter[str] = Counter()
 
     for run in range(1, args.runs + 1):
         pairs: list[tuple[Label, PostingExtraction | None]] = []
         records: dict[str, dict | None] = {}
+        errors: dict[str, dict] = {}
         for label in labels:
             try:
                 record, cached = run_extraction(provider, cache, texts[label.id], run)
-            except ExtractionError as exc:
-                failures += 1
+            except (ExtractionError, LLMError) as exc:
+                failure = _failure(exc, label.id)
+                failures[failure["error_type"]] += 1
+                errors[label.id] = failure
                 records[label.id] = None
                 pairs.append((label, None))
-                print(f"[run {run}/{args.runs}] {label.id}: FAILED: {exc}", file=sys.stderr)
+                first_line = failure["error"].splitlines()[0] if failure["error"] else ""
+                print(
+                    f"[run {run}/{args.runs}] {label.id}: FAILED ({failure['error_type']}) "
+                    f"{first_line[:160]}",
+                    file=sys.stderr,
+                )
                 continue
-            except LLMError as exc:
-                print(f"error: {exc}", file=sys.stderr)
-                return 1
             cached_count += cached
-            records[label.id] = record
-            pairs.append((label, PostingExtraction.model_validate(record["extraction"])))
-            latencies.append(record["latency_ms"])
+            extraction, dropped, kept_by_name = prediction_from_record(record, texts[label.id])
+            records[label.id] = {**record, "dropped_skills": dropped, "kept_by_name": kept_by_name}
+            pairs.append((label, extraction))
+            request_ms, wall_ms = record_latencies(record)
+            request_latencies.append(request_ms)
+            wall_latencies.append(wall_ms)
             input_tokens.append(record["input_tokens"])
             output_tokens.append(record["output_tokens"])
             total_retries += record["retries"]
+            repaired = record.get("repaired", False)
+            repaired_count += repaired
+            shown = f"{request_ms} ms" if request_ms is not None else f"{wall_ms} ms wall"
             print(
-                f"[run {run}/{args.runs}] {label.id}: {record['latency_ms']} ms"
-                f"{' (cached)' if cached else ''}",
+                f"[run {run}/{args.runs}] {label.id}: {shown}"
+                f"{' (cached)' if cached else ''}{' (repaired)' if repaired else ''}",
                 file=sys.stderr,
             )
 
@@ -245,11 +363,16 @@ def main(
             false_positives.update(posting.false_positives)
             false_negatives.update(posting.false_negatives)
             record = records[posting.id]
+            failure = errors.get(posting.id, {})
             posting_rows.append(
                 {
                     "id": posting.id,
                     "run": run,
                     "failed": record is None,
+                    "repaired": bool(record and record.get("repaired")),
+                    "error_type": failure.get("error_type"),
+                    "error": failure.get("error"),
+                    "failed_generation": failure.get("failed_generation"),
                     "false_positives": posting.false_positives,
                     "false_negatives": posting.false_negatives,
                     "category_mismatches": posting.category_mismatches,
@@ -271,10 +394,15 @@ def main(
         "postings": [label.id for label in labels],
         "total_extractions": len(labels) * args.runs,
         "cached_responses": cached_count,
-        "failures": failures,
+        "failures": sum(failures.values()),
+        "failures_by_type": {"schema": failures["schema"], "error": failures["error"]},
+        "provider_stats": provider_stats_delta(stats_before, provider.stats),
         "metrics": metrics,
         "per_skill": per_skill,
-        "avg_latency_ms": _mean(latencies),
+        "repaired_postings": repaired_count,
+        "request_latency_ms": latency_summary(request_latencies),
+        "wall_ms_per_posting": latency_summary(wall_latencies),
+        "eval_wall_s": round(time.perf_counter() - eval_start, 3),
         "avg_input_tokens": _mean(input_tokens),
         "avg_output_tokens": _mean(output_tokens),
         "total_retries": total_retries,

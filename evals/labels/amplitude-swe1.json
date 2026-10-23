@@ -1,0 +1,30 @@
+{
+  "id": "amplitude-swe1",
+  "company": "Amplitude",
+  "role": "Software Engineer I (Agent Analytics)",
+  "source_url": "https://jobs.ashbyhq.com/amplitude/9c43576b-d16f-4192-a366-7c9eb689c4be",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "TypeScript",
+    "Python",
+    "Java"
+  ],
+  "preferred_skills": [
+    "SQL",
+    "APIs",
+    "Cloud",
+    "Data Pipelines",
+    "AI Agents",
+    "LLMs",
+    "PostgreSQL",
+    "ClickHouse"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "Text condensed from earlier fetch. Tracing/evals mentioned as welcome project topics, not labeled."
+}

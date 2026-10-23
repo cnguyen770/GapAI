@@ -1,0 +1,25 @@
+{
+  "id": "taxrise-junior-dev",
+  "company": "TaxRise",
+  "role": "Junior Software Developer",
+  "source_url": "https://job-boards.greenhouse.io/taxrise/jobs/4434618009",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "JavaScript",
+    "TypeScript",
+    "HTML",
+    "CSS",
+    "React",
+    "APIs",
+    "Git"
+  ],
+  "preferred_skills": [
+    "AI Coding Tools"
+  ],
+  "min_years_experience": null,
+  "degree": "none",
+  "clearance": "none",
+  "role_type": "frontend",
+  "notes": "Degree explicitly 'helpful but not required' -> none."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "relativity-factory-platform",
+  "company": "Relativity Space",
+  "role": "Software Engineer I (Factory Platform)",
+  "source_url": "https://job-boards.greenhouse.io/relativity/jobs/8834005002",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms"
+  ],
+  "preferred_skills": [
+    "React",
+    "Agile",
+    "CI/CD"
+  ],
+  "min_years_experience": 1,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "ITAR eligibility is not a clearance -> none. Few concrete skills."
+}

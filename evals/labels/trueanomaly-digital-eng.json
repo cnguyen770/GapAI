@@ -1,0 +1,28 @@
+{
+  "id": "trueanomaly-digital-eng",
+  "company": "True Anomaly",
+  "role": "Software Engineer I to III, Digital Engineering",
+  "source_url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5257769007",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "Go",
+    "TypeScript",
+    "APIs",
+    "Databases"
+  ],
+  "preferred_skills": [
+    "React",
+    "AWS",
+    "CI/CD",
+    "PLM",
+    "ERP",
+    "MES",
+    "MBSE"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "ability_to_obtain",
+  "role_type": "fullstack",
+  "notes": "Levels I-III; 'up to ~5 years' -> min 0. Generic 'APIs'/'Databases' labeled as terms (rule 5)."
+}

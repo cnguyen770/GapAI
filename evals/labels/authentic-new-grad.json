@@ -1,0 +1,25 @@
+{
+  "id": "authentic-new-grad",
+  "company": "Authentic",
+  "role": "New Grad Software Engineer",
+  "source_url": "https://job-boards.greenhouse.io/authenticinsurance/jobs/4114318009",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms"
+  ],
+  "preferred_skills": [
+    "React",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "AWS",
+    "GCP"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "React/Python/FastAPI appear in responsibilities and nice-to-have; preferred. Replacement for a closed posting."
+}

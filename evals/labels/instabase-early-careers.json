@@ -1,0 +1,27 @@
+{
+  "id": "instabase-early-careers",
+  "company": "Instabase",
+  "role": "Software Engineer - Early Careers",
+  "source_url": "https://job-boards.greenhouse.io/instabase/jobs/8783218002",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Python",
+    "Go",
+    "React",
+    "REST APIs"
+  ],
+  "preferred_skills": [
+    "Java",
+    "C++",
+    "TypeScript",
+    "Microservices",
+    "Docker",
+    "Kubernetes"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "frontend",
+  "notes": "Targets May-June 2027 grads. Responsibilities are UI-focused, so frontend."
+}

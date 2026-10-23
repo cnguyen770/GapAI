@@ -1,0 +1,26 @@
+{
+  "id": "astera-applied-ai",
+  "company": "Astera Labs",
+  "role": "Applied AI NCG (Non Silicon)",
+  "source_url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731594005",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "Python",
+    "Version Control",
+    "APIs"
+  ],
+  "preferred_skills": [
+    "LLMs",
+    "GenAI",
+    "AI Agents",
+    "RAG",
+    "Cloud",
+    "Data Pipelines"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "ml_ai",
+  "notes": "Generic fundamentals labeled as terms. 'retrieval systems' -> RAG."
+}

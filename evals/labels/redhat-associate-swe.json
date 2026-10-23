@@ -1,0 +1,34 @@
+{
+  "id": "redhat-associate-swe",
+  "company": "Red Hat",
+  "role": "Associate Software Engineer",
+  "source_url": "https://redhat.wd5.myworkdayjobs.com/en-US/Jobs/job/Associate-Software-Engineer_R-059573",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "Python",
+    "Linux",
+    "UNIX",
+    "Git"
+  ],
+  "preferred_skills": [
+    "Automated testing",
+    "Agile",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Azure",
+    "GCP",
+    "Ansible",
+    "Chef",
+    "Puppet",
+    "Jenkins",
+    "GitLab CI",
+    "Travis CI"
+  ],
+  "min_years_experience": null,
+  "degree": "unspecified",
+  "clearance": "none",
+  "role_type": "qa_test",
+  "notes": "No degree mentioned. GCE labeled GCP."
+}

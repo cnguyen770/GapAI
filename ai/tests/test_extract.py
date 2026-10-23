@@ -6,7 +6,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.extract import ExtractionError, check_evidence, extract, strip_code_fences
-from app.llm.base import LLMResponse, post_json
+from app.llm.base import LLMResponse, ProviderStats, post_json
 from app.schemas import PostingExtraction, Skill
 from app.skills import normalize_extraction, normalize_skill_name
 
@@ -207,7 +207,8 @@ def test_retry_after_invalid_json_then_valid():
 
     assert run.retries == 1
     assert run.extraction.required_skills[0].name == "Python"
-    assert run.latency_ms == 20
+    assert run.latency_ms == 10
+    assert run.wall_ms == 20
     assert run.input_tokens == 200
     assert run.output_tokens == 40
     # the second prompt carries the bad output and the error back to the model
@@ -240,17 +241,22 @@ def _client(statuses: list[tuple[int, dict]]) -> httpx.Client:
     return httpx.Client(transport=httpx.MockTransport(handler), base_url="http://test")
 
 
-def test_429_uses_retry_after_then_succeeds():
+def test_429_uses_retry_after_then_succeeds(capsys):
     sleeps: list[float] = []
-    client = _client([(429, {"retry-after": "2"}), (429, {}), (200, {})])
-    response = post_json(client, "/x", {}, sleep=sleeps.append)
+    stats = ProviderStats()
+    client = _client([(429, {"retry-after": "3"}), (429, {}), (200, {})])
+    response, _ = post_json(client, "/x", {}, sleep=sleeps.append, stats=stats)
     assert response.status_code == 200
-    assert sleeps == [2.0, 2.0]  # Retry-After, then exponential backoff (attempt 1)
+    assert sleeps == [3.0, 4.0]
+    assert (stats.rate_limit_waits, stats.rate_limit_wait_s) == (2, 7.0)
+    err = capsys.readouterr().err
+    assert "[rate limit] waiting 3s" in err
+    assert "[rate limit] waiting 4s" in err
 
 
-def test_429_gives_up_after_three_retries():
+def test_429_gives_up_after_five_attempts():
     sleeps: list[float] = []
-    client = _client([(429, {})] * 4)
-    response = post_json(client, "/x", {}, sleep=sleeps.append)
+    client = _client([(429, {})] * 5)
+    response, _ = post_json(client, "/x", {}, sleep=sleeps.append)
     assert response.status_code == 429
-    assert len(sleeps) == 3
+    assert sleeps == [2.0, 4.0, 8.0, 16.0]

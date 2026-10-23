@@ -1,0 +1,24 @@
+{
+  "id": "twitch-swe1",
+  "company": "Twitch",
+  "role": "Software Engineer I (On-Demand)",
+  "source_url": "https://job-boards.greenhouse.io/twitch/jobs/8906750002",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "Go",
+    "Java",
+    "Python"
+  ],
+  "preferred_skills": [
+    "AWS",
+    "React"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "React appears in responsibilities and nice-to-have; preferred."
+}

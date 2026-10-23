@@ -1,0 +1,31 @@
+{
+  "id": "perpay-new-grad",
+  "company": "Perpay",
+  "role": "Software Engineer, New Grad - Super Day",
+  "source_url": "https://job-boards.greenhouse.io/embed/job_app?for=perpay&token=5252881007",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Django",
+    "Flask",
+    "React",
+    "Angular",
+    "Vue.js",
+    "REST APIs",
+    "Python"
+  ],
+  "preferred_skills": [
+    "JavaScript",
+    "React Native",
+    "Redux",
+    "Kubernetes",
+    "AWS",
+    "Docker",
+    "Terraform"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "Requires 1-2 internships, not years of experience."
+}

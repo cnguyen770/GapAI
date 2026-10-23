@@ -1,0 +1,42 @@
+{
+  "id": "relativity-ai-swe1",
+  "company": "Relativity Space",
+  "role": "AI Software Engineer I",
+  "source_url": "https://job-boards.greenhouse.io/embed/job_app?for=relativity&token=8726261002",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "LLMs"
+  ],
+  "preferred_skills": [
+    "AI Agents",
+    "RAG",
+    "LLM Evaluation",
+    "Python",
+    "React",
+    "TypeScript",
+    "Go",
+    "Claude",
+    "Vector Search",
+    "Spark",
+    "Iceberg",
+    "DuckDB",
+    "Redshift",
+    "dbt",
+    "PostgreSQL",
+    "MongoDB",
+    "AWS",
+    "Kubernetes",
+    "Terraform",
+    "Helm",
+    "Agile",
+    "CI/CD"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "ml_ai",
+  "notes": "1+ yrs is nice-to-have, so min years null. Big stack section, all preferred."
+}

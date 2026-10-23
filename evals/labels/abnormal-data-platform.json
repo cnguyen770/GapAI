@@ -1,0 +1,36 @@
+{
+  "id": "abnormal-data-platform",
+  "company": "Abnormal AI",
+  "role": "Software Engineer 1 - Data Platforms",
+  "source_url": "https://abnormal.ai/careers/jobs/8001641003",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "Python",
+    "Go",
+    "Data Structures",
+    "AWS",
+    "Databricks"
+  ],
+  "preferred_skills": [
+    "Kafka",
+    "Kinesis",
+    "Flink",
+    "GCP",
+    "Azure",
+    "PostgreSQL",
+    "OpenSearch",
+    "Redis",
+    "RocksDB",
+    "DynamoDB",
+    "Spark",
+    "Airflow",
+    "dbt",
+    "GenAI"
+  ],
+  "min_years_experience": 1,
+  "degree": "unspecified",
+  "clearance": "none",
+  "role_type": "data",
+  "notes": "'Interest in learning AWS, Databricks' is under requirements -> required (rule 2); arguable. Only 'data structures' named, not algorithms."
+}

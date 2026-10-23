@@ -17,6 +17,17 @@ hand-written label in `evals/labels/<id>.json` (committed).
 6. A degree with "or equivalent experience" is still bachelors.
 7. Use canonical names from `ai/app/skills.py`. If a skill is missing there, add
    it to `CANONICAL_SKILLS` (with any common aliases) before using it.
+8. Clearance: if the posting does not mention a security clearance, label it
+   "none". ITAR or export-control eligibility is not a clearance.
+9. Code review is not labeled as a skill.
+10. A skill named only in a "tech stack" or "our stack" section is preferred,
+    the same as rule 3.
+11. "Data structures" and "algorithms" are labeled as Data Structures and
+    Algorithms when listed as requirements. Other CS concepts (concurrency,
+    distributed systems, operating systems, object-oriented design) are not
+    labeled.
+12. AI coding assistants that are not named are labeled "AI Coding Tools".
+    Named ones (Claude Code, GitHub Copilot, Cursor) are labeled by name.
 
 Held-out postings are never used to tune prompts.
 

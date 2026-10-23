@@ -1,0 +1,38 @@
+{
+  "id": "mastercard-swe1",
+  "company": "Mastercard",
+  "role": "Software Engineer I (Transaction Stream)",
+  "source_url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/OFallon-Missouri/Software-Engineer-I_R-292618-1",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "Java",
+    "Go",
+    "Kotlin",
+    "C#",
+    "Spring Boot",
+    "Spring",
+    "Hibernate",
+    "REST APIs",
+    "Microservices",
+    "SQL",
+    "Unit testing",
+    "Git",
+    "CI/CD",
+    "Cloud",
+    "DevOps",
+    "Agile",
+    "OWASP"
+  ],
+  "preferred_skills": [
+    "JavaScript",
+    "Angular"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "backend",
+  "notes": "Degree listed as preferred, still labeled bachelors."
+}

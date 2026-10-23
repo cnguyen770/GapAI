@@ -1,0 +1,21 @@
+{
+  "id": "purestorage-swe-grad",
+  "company": "Pure Storage",
+  "role": "Software Engineer Grad",
+  "source_url": "https://job-boards.greenhouse.io/purestorage/jobs/7258968",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "C++"
+  ],
+  "preferred_skills": [
+    "Automated testing"
+  ],
+  "min_years_experience": null,
+  "degree": "unspecified",
+  "clearance": "none",
+  "role_type": "other",
+  "notes": "Storage systems role. No degree stated. Replacement for a closed posting; URL is a different req than the tracker row."
+}

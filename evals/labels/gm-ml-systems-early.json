@@ -1,0 +1,34 @@
+{
+  "id": "gm-ml-systems-early",
+  "company": "General Motors",
+  "role": "ML Systems Engineer, Data Labeling Engineering - Early Career",
+  "source_url": "https://generalmotors.wd5.myworkdayjobs.com/en-US/Careers_GM/job/Sunnyvale-California-United-States-of-America/ML-Systems-Engineer--Data-Labeling-Engineering---Early-Career_JR-202619939",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Go",
+    "Java",
+    "C++"
+  ],
+  "preferred_skills": [
+    "AI Coding Tools",
+    "React",
+    "SQL",
+    "Redux",
+    "gRPC",
+    "GraphQL",
+    "WebGL",
+    "TDD",
+    "CI/CD"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "ml_ai",
+  "notes": "Tooling for ML data labeling; could be fullstack. Picked ml_ai."
+}

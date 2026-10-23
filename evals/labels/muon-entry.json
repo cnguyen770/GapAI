@@ -1,0 +1,29 @@
+{
+  "id": "muon-entry",
+  "company": "Muon Space",
+  "role": "Software Engineer, Entry-Level",
+  "source_url": "https://job-boards.greenhouse.io/muonspace/jobs/5204498007",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Data Structures",
+    "Algorithms",
+    "C++",
+    "Python",
+    "TypeScript"
+  ],
+  "preferred_skills": [
+    "Embedded Systems",
+    "Network Protocols",
+    "FPGA",
+    "GPU Programming",
+    "Machine Learning",
+    "Signal Processing",
+    "Cloud"
+  ],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "embedded_systems",
+  "notes": "Mixed role (embedded, sim, cloud, UI). Picked embedded_systems."
+}

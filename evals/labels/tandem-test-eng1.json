@@ -1,0 +1,29 @@
+{
+  "id": "tandem-test-eng1",
+  "company": "Tandem Diabetes Care",
+  "role": "Software Test Engineer I",
+  "source_url": "https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes/job/Software-Test-Engineer-I_JR101601",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Scrum",
+    "Agile",
+    "Microsoft Office",
+    "JavaScript",
+    "Python",
+    "CI/CD",
+    "Selenium",
+    "Jasmine",
+    "Mocha"
+  ],
+  "preferred_skills": [
+    "C",
+    "C#",
+    "Appium"
+  ],
+  "min_years_experience": 0,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "qa_test",
+  "notes": "Text condensed from earlier fetch. 'C or C# a plus' -> preferred. 'CI systems' labeled CI/CD."
+}

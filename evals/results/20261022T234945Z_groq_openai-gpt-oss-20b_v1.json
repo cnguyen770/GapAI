@@ -1,0 +1,3697 @@
+{
+  "date": "2026-10-22T23:49:45+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt_version": "v1",
+  "split": "dev",
+  "runs": 3,
+  "postings": [
+    "affirm-early-career-sf",
+    "affirm-swe1-search",
+    "authentic-new-grad",
+    "axon-swe1",
+    "gm-ml-systems-early",
+    "humaninterest-swe1",
+    "idme-dev-portal",
+    "instabase-early-careers",
+    "instalily-swe1",
+    "mastercard-swe1",
+    "muon-entry",
+    "nuro-routing",
+    "perpay-new-grad",
+    "purestorage-swe-grad",
+    "relativity-ai-swe1",
+    "relativity-factory-platform",
+    "sirenopt-cpp-systems",
+    "tandem-test-eng1",
+    "taxrise-junior-dev",
+    "twitch-swe1"
+  ],
+  "total_extractions": 60,
+  "cached_responses": 60,
+  "failures": 0,
+  "failures_by_type": {
+    "schema": 0,
+    "error": 0
+  },
+  "provider_stats": {
+    "attempts": 0,
+    "schema_failures": 0,
+    "schema_retries": 0,
+    "repaired": 0,
+    "rate_limited": 0,
+    "rate_limit_waits": 0,
+    "rate_limit_wait_s": 0.0,
+    "pacing_waits": 0,
+    "pacing_wait_s": 0.0,
+    "schema_failures_pct": null,
+    "repaired_pct": null
+  },
+  "metrics": {
+    "skill_precision": {
+      "mean": 0.6965868493298033,
+      "min": 0.6887417218543046,
+      "max": 0.7066666666666667
+    },
+    "skill_recall": {
+      "mean": 0.8287220026350463,
+      "min": 0.8221343873517787,
+      "max": 0.8379446640316206
+    },
+    "skill_f1": {
+      "mean": 0.7569297096235816,
+      "min": 0.7495495495495496,
+      "max": 0.7667269439421338
+    },
+    "strict_precision": {
+      "mean": 0.6168445627647846,
+      "min": 0.5960264900662252,
+      "max": 0.6478405315614618
+    },
+    "strict_recall": {
+      "mean": 0.7338603425559947,
+      "min": 0.7114624505928854,
+      "max": 0.7707509881422925
+    },
+    "strict_f1": {
+      "mean": 0.6702825386278294,
+      "min": 0.6486486486486487,
+      "max": 0.703971119133574
+    },
+    "category_accuracy": {
+      "mean": 0.8856298451631123,
+      "min": 0.8584905660377359,
+      "max": 0.9330143540669856
+    },
+    "min_years_experience_accuracy": {
+      "mean": 0.8333333333333334,
+      "min": 0.8,
+      "max": 0.85
+    },
+    "degree_accuracy": {
+      "mean": 0.8833333333333333,
+      "min": 0.85,
+      "max": 0.9
+    },
+    "clearance_accuracy": {
+      "mean": 0.8166666666666668,
+      "min": 0.8,
+      "max": 0.85
+    },
+    "role_type_accuracy": {
+      "mean": 0.6833333333333332,
+      "min": 0.65,
+      "max": 0.7
+    }
+  },
+  "per_skill": {
+    "AI Coding Tools": {
+      "support": 5,
+      "precision": {
+        "mean": 0.611111111111111,
+        "min": 0.5,
+        "max": 0.6666666666666666
+      },
+      "recall": {
+        "mean": 0.3333333333333333,
+        "min": 0.2,
+        "max": 0.4
+      }
+    },
+    "AWS": {
+      "support": 7,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Agile": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      }
+    },
+    "Algorithms": {
+      "support": 12,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5833333333333334,
+        "min": 0.5833333333333334,
+        "max": 0.5833333333333334
+      }
+    },
+    "C#": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "C++": {
+      "support": 6,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.8333333333333334,
+        "min": 0.8333333333333334,
+        "max": 0.8333333333333334
+      }
+    },
+    "CI/CD": {
+      "support": 9,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.7777777777777778,
+        "min": 0.7777777777777778,
+        "max": 0.7777777777777778
+      }
+    },
+    "Cloud": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Data Structures": {
+      "support": 12,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5833333333333334,
+        "min": 0.5833333333333334,
+        "max": 0.5833333333333334
+      }
+    },
+    "GCP": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Git": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Go": {
+      "support": 8,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Java": {
+      "support": 7,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.8571428571428571,
+        "min": 0.8571428571428571,
+        "max": 0.8571428571428571
+      }
+    },
+    "JavaScript": {
+      "support": 8,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Kotlin": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Kubernetes": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      }
+    },
+    "LLMs": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "Microservices": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5555555555555555,
+        "min": 0.3333333333333333,
+        "max": 0.6666666666666666
+      }
+    },
+    "PostgreSQL": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Python": {
+      "support": 14,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "REST APIs": {
+      "support": 5,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "React": {
+      "support": 10,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "SQL": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "TypeScript": {
+      "support": 10,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.9,
+        "min": 0.9,
+        "max": 0.9
+      }
+    },
+    "Unit testing": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "gRPC": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "repaired_postings": 3,
+  "request_latency_ms": {
+    "mean": 907.6666666666666,
+    "p50": 957,
+    "count": 3
+  },
+  "wall_ms_per_posting": {
+    "mean": 10557.366666666667,
+    "p50": 11054.5,
+    "count": 60
+  },
+  "eval_wall_s": 0.015,
+  "avg_input_tokens": 1157.421052631579,
+  "avg_output_tokens": 666.8771929824561,
+  "total_retries": 0,
+  "top_false_positives": [
+    [
+      "relational databases",
+      5
+    ],
+    [
+      "scalability",
+      5
+    ],
+    [
+      "Object-oriented design",
+      4
+    ],
+    [
+      "Observability",
+      4
+    ],
+    [
+      "concurrency",
+      4
+    ],
+    [
+      "Open-source contributions",
+      4
+    ],
+    [
+      "data engineering tools",
+      4
+    ],
+    [
+      "Automated testing",
+      4
+    ],
+    [
+      "Communication",
+      4
+    ],
+    [
+      "AI tools",
+      3
+    ]
+  ],
+  "top_false_negatives": [
+    [
+      "Algorithms",
+      15
+    ],
+    [
+      "Data Structures",
+      15
+    ],
+    [
+      "AI Coding Tools",
+      10
+    ],
+    [
+      "Agile",
+      6
+    ],
+    [
+      "CI/CD",
+      6
+    ],
+    [
+      "RAG",
+      5
+    ],
+    [
+      "Microservices",
+      4
+    ],
+    [
+      "AI Agents",
+      4
+    ],
+    [
+      "LLMs",
+      3
+    ],
+    [
+      "C++",
+      3
+    ]
+  ],
+  "per_run": [
+    {
+      "run": 1,
+      "metrics": {
+        "skill_precision": 0.7066666666666667,
+        "skill_recall": 0.8379446640316206,
+        "skill_f1": 0.7667269439421338,
+        "strict_precision": 0.6066666666666667,
+        "strict_recall": 0.7193675889328063,
+        "strict_f1": 0.6582278481012658,
+        "category_accuracy": 0.8584905660377359,
+        "min_years_experience_accuracy": 0.85,
+        "degree_accuracy": 0.9,
+        "clearance_accuracy": 0.8,
+        "role_type_accuracy": 0.65
+      }
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "skill_precision": 0.6943521594684385,
+        "skill_recall": 0.8260869565217391,
+        "skill_f1": 0.7545126353790613,
+        "strict_precision": 0.6478405315614618,
+        "strict_recall": 0.7707509881422925,
+        "strict_f1": 0.703971119133574,
+        "category_accuracy": 0.9330143540669856,
+        "min_years_experience_accuracy": 0.85,
+        "degree_accuracy": 0.9,
+        "clearance_accuracy": 0.85,
+        "role_type_accuracy": 0.7
+      }
+    },
+    {
+      "run": 3,
+      "metrics": {
+        "skill_precision": 0.6887417218543046,
+        "skill_recall": 0.8221343873517787,
+        "skill_f1": 0.7495495495495496,
+        "strict_precision": 0.5960264900662252,
+        "strict_recall": 0.7114624505928854,
+        "strict_f1": 0.6486486486486487,
+        "category_accuracy": 0.8653846153846154,
+        "min_years_experience_accuracy": 0.8,
+        "degree_accuracy": 0.85,
+        "clearance_accuracy": 0.8,
+        "role_type_accuracy": 0.7
+      }
+    }
+  ],
+  "per_posting": [
+    {
+      "id": "affirm-early-career-sf",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-swe1-search",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "authentic-new-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Algorithms",
+        "Data Structures"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Experience with Python",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FastAPI",
+          "evidence": "Experience with FastAPI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "PostgreSQL",
+          "evidence": "Experience with PostgreSQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GCP",
+          "evidence": "cloud platforms such as GCP",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "axon-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Automation workflows",
+        "Code generation"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [
+        {
+          "skill": "AI Coding Tools",
+          "expected": "required",
+          "predicted": "preferred"
+        }
+      ],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 2
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Scala",
+          "evidence": "managed language, such as Scala",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "managed language, such as Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C#",
+          "evidence": "managed language, such as C#",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "gm-ml-systems-early",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI tools",
+        "API/interface design",
+        "Code quality",
+        "Data modeling",
+        "Design patterns",
+        "Engineering best practices",
+        "Object-oriented design",
+        "Observability",
+        "Scalable system design"
+      ],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "fullstack"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "TypeScript",
+          "evidence": "Programming experience in one or more of TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "JavaScript",
+          "evidence": "Programming experience in one or more of JavaScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Programming experience in one or more of Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Java",
+          "evidence": "Programming experience in one or more of Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C++",
+          "evidence": "Programming experience in one or more of C++",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Design patterns",
+          "evidence": "Familiarity with design patterns",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Data structures",
+          "evidence": "Familiarity with data structures",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Algorithms",
+          "evidence": "Familiarity with algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "API/interface design",
+          "evidence": "Familiarity with API/interface design",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Engineering best practices",
+          "evidence": "Familiarity with engineering best practices",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "humaninterest-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI",
+        "AI-powered agentic and non-agentic coding assistants",
+        "modern editors/IDEs"
+      ],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "idme-dev-portal",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "relational databases"
+      ],
+      "false_negatives": [
+        "AI Coding Tools",
+        "Algorithms",
+        "Data Structures",
+        "LLMs"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "OAuth 2.0",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenID Connect",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "SSO",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [
+        {
+          "name": "multi\u2011tenant access control",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        }
+      ],
+      "kept_by_name": [
+        {
+          "name": "OAuth 2.0",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenID Connect",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "enterprise SSO",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "instabase-early-careers",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "C++",
+        "Docker",
+        "Java",
+        "Kubernetes",
+        "Microservices",
+        "TypeScript"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "frontend",
+          "predicted": "fullstack"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instalily-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": true,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "modern web stack"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Fine-tuning",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "CI/CD",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "mastercard-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Bachelor's degree",
+        "application performance",
+        "application security",
+        "architectural patterns",
+        "monitoring",
+        "object-oriented design",
+        "observability",
+        "programming fundamentals",
+        "relational databases",
+        "scalability",
+        "secure coding principles",
+        "software design principles",
+        "software testing"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "muon-entry",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Advanced algorithms",
+        "Autonomous systems",
+        "Distributed systems",
+        "Mathematical optimization",
+        "Operating systems",
+        "Orbital mechanics",
+        "Physics",
+        "Robots",
+        "Satellites",
+        "Software testing",
+        "Statistics",
+        "Technical project teams"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [
+        {
+          "name": "Hardware testing",
+          "evidence": "Expertise in hardware and software testing",
+          "list_name": "preferred_skills"
+        }
+      ],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Proficiency in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Proficiency in TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Algorithms",
+          "evidence": "Coursework or relevant experience in algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Data structures",
+          "evidence": "Coursework or relevant experience in data structures",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Physics",
+          "evidence": "Coursework or relevant experience in physics",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Statistics",
+          "evidence": "Coursework or relevant experience in statistics",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Network protocols",
+          "evidence": "Expertise in network protocols",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Software testing",
+          "evidence": "Expertise in hardware and software testing",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FPGA programming",
+          "evidence": "Expertise in FPGA programming",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GPU programming",
+          "evidence": "Expertise in GPU programming",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Machine learning",
+          "evidence": "Experience with machine learning",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Signal processing",
+          "evidence": "Experience with signal processing",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Advanced algorithms",
+          "evidence": "Experience with advanced algorithms",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Distributed systems",
+          "evidence": "Experience with distributed systems",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "nuro-routing",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "frontend platform work",
+        "graph data structures",
+        "map data",
+        "partner or third-party API integrations",
+        "road network graphs",
+        "routing algorithm optimization",
+        "routing algorithms",
+        "streaming pipelines"
+      ],
+      "false_negatives": [
+        "Algorithms",
+        "Data Structures"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Microservices",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": 0,
+          "predicted": null
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Java",
+          "evidence": "server-side programming in Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "server-side programming in Python",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "perpay-new-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [
+        {
+          "skill": "AWS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Docker",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "JavaScript",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "React Native",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redux",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 1
+        },
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "purestorage-swe-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "concurrency",
+        "design principles"
+      ],
+      "false_negatives": [
+        "Automated testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "other",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "concurrency",
+          "evidence": "Strong computer science fundamentals: concurrency",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "design principles",
+          "evidence": "Strong computer science fundamentals: design principles",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-ai-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Agent and orchestration frameworks",
+        "Data engineering tools",
+        "Foundation models",
+        "Manufacturing exposure",
+        "Open-source contributions",
+        "Professional experience",
+        "Systems"
+      ],
+      "false_negatives": [
+        "Agile",
+        "CI/CD",
+        "Claude"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "AWS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DuckDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Go",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Helm",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Iceberg",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "LLM Evaluation",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "MongoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Python",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "React",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redshift",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "TypeScript",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Vector Search",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        },
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "fullstack"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Systems",
+          "evidence": "Strong computer science fundamentals: systems",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "React",
+          "evidence": "Languages: React",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Languages: TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Languages: Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Agent and orchestration frameworks",
+          "evidence": "AI: agent and orchestration frameworks",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Retrieval and vector search",
+          "evidence": "AI: retrieval and vector search",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "LLM evaluation tooling",
+          "evidence": "AI: LLM evaluation tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Iceberg",
+          "evidence": "Data: Iceberg",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DuckDB",
+          "evidence": "Data: DuckDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redshift",
+          "evidence": "Data: Redshift",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Data: DBT",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Postgres",
+          "evidence": "Data: Postgres",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Mongo",
+          "evidence": "Data: Mongo",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Infrastructure: Kubernetes (cloud and on-prem)",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Terraform",
+          "evidence": "Infrastructure: Terraform",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Helm",
+          "evidence": "Infrastructure: Helm",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-factory-platform",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "analytics tools",
+        "back-end",
+        "dashboards",
+        "data engineering tools",
+        "data layers",
+        "data visualizations",
+        "end-to-end software product experience",
+        "front-end",
+        "hardware",
+        "languages",
+        "large-dataset experience",
+        "manufacturing",
+        "modern frameworks",
+        "open-source contributions",
+        "test and measurement systems"
+      ],
+      "false_negatives": [
+        "Agile",
+        "Algorithms",
+        "CI/CD",
+        "Data Structures"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "ability_to_obtain"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "front-end",
+          "evidence": "Comfort working across front-end, back- end, and data layers.",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "back-end",
+          "evidence": "Comfort working across front-end, back- end, and data layers.",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "data layers",
+          "evidence": "Comfort working across front-end, back- end, and data layers.",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "sirenopt-cpp-systems",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI Coding Tools",
+        "Automated testing",
+        "Debugger",
+        "Hardware interfaces",
+        "Open-source contributions",
+        "Profiling tools"
+      ],
+      "false_negatives": [
+        "Algorithms",
+        "Claude Code",
+        "Cursor",
+        "Data Structures",
+        "Ethernet",
+        "GDB",
+        "GitHub Copilot",
+        "Integration testing",
+        "Sanitizers",
+        "Serial",
+        "USB",
+        "Unit testing",
+        "Valgrind",
+        "perf"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "embedded_systems",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "gRPC",
+          "evidence": "Experience with gRPC",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Protocol Buffers",
+          "evidence": "Experience with Protocol Buffers",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "tandem-test-eng1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "taxrise-junior-dev",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Communication",
+        "Reading code"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "twitch-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "API design",
+        "Bachelor's degree in Computer Science",
+        "Twitch",
+        "concurrency",
+        "data modeling",
+        "distributed systems",
+        "scalability"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-early-career-sf",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-swe1-search",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "authentic-new-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Algorithms",
+        "Data Structures"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Experience with Python",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FastAPI",
+          "evidence": "Experience with FastAPI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "PostgreSQL",
+          "evidence": "Experience with PostgreSQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GCP",
+          "evidence": "cloud platforms such as GCP",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "axon-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 2
+        },
+        "role_type": {
+          "expected": "other",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Scala",
+          "evidence": "Experience with at least one managed language, such as Scala",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Experience with at least one managed language, such as Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C#",
+          "evidence": "Experience with at least one managed language, such as C#",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "gm-ml-systems-early",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI tools",
+        "API/interface design",
+        "Backend",
+        "Code quality",
+        "Data modeling",
+        "Data/ML-adjacent systems",
+        "Design patterns",
+        "Engineering best practices",
+        "Frontend",
+        "Object-oriented design",
+        "Observability",
+        "Scalable system design"
+      ],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "TypeScript",
+          "evidence": "Programming experience in one or more of TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "JavaScript",
+          "evidence": "Programming experience in one or more of JavaScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Programming experience in one or more of Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Java",
+          "evidence": "Programming experience in one or more of Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C++",
+          "evidence": "Programming experience in one or more of C++",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Design patterns",
+          "evidence": "Familiarity with design patterns",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Data structures",
+          "evidence": "Familiarity with data structures",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Algorithms",
+          "evidence": "Familiarity with algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "API/interface design",
+          "evidence": "Familiarity with API/interface design",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Engineering best practices",
+          "evidence": "Familiarity with engineering best practices",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Proficiency writing and reviewing full-stack code in TypeScript",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Proficiency writing and reviewing full-stack code in Go",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "React",
+          "evidence": "Proficiency writing and reviewing full-stack code in React",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "SQL",
+          "evidence": "Proficiency writing and reviewing full-stack code in SQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Redux",
+          "evidence": "Proficiency writing and reviewing full-stack code in Redux",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "gRPC",
+          "evidence": "Proficiency writing and reviewing full-stack code in gRPC",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GraphQL",
+          "evidence": "Proficiency writing and reviewing full-stack code in GraphQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "WebGL",
+          "evidence": "Proficiency writing and reviewing full-stack code in WebGL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Code quality",
+          "evidence": "Strong grounding in OO design, data structures, algorithms, and practices such as code quality",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Observability",
+          "evidence": "Strong grounding in OO design, data structures, algorithms, and practices such as observability",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "CI/CD",
+          "evidence": "Strong grounding in OO design, data structures, algorithms, and practices such as CI/CD",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "humaninterest-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI",
+        "AI-powered agentic and non-agentic coding assistants",
+        "modern editors/IDEs"
+      ],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "idme-dev-portal",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "relational databases"
+      ],
+      "false_negatives": [
+        "AI Coding Tools",
+        "Algorithms",
+        "Data Structures",
+        "LLMs"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "OAuth 2.0",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenID Connect",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "SSO",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [
+        {
+          "name": "multi\u2011tenant access control",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        }
+      ],
+      "kept_by_name": [
+        {
+          "name": "OAuth 2.0",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenID Connect",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "enterprise SSO",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "instabase-early-careers",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "C++",
+        "Docker",
+        "Java",
+        "Kubernetes",
+        "Microservices",
+        "TypeScript"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "frontend",
+          "predicted": "fullstack"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instalily-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": true,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "modern web stack"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Fine-tuning",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "CI/CD",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "mastercard-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Analytical skills",
+        "Application performance",
+        "Application security",
+        "Architectural patterns",
+        "Automated testing",
+        "Collaboration",
+        "Communication",
+        "Distributed applications",
+        "Event-driven systems",
+        "Front-end technologies",
+        "Layered architectures",
+        "Monitoring",
+        "Object-oriented design",
+        "Observability",
+        "Problem-solving",
+        "Programming fundamentals",
+        "Relational databases",
+        "Scalability",
+        "Secure coding principles",
+        "Software design principles",
+        "Software testing"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "muon-entry",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Advanced algorithms",
+        "Autonomous systems",
+        "Distributed systems",
+        "Mathematical optimization",
+        "Operating systems",
+        "Orbital mechanics",
+        "Physics",
+        "Programming",
+        "Robotics",
+        "Robots",
+        "Rocket clubs",
+        "Satellites",
+        "Software testing",
+        "Statistics"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [
+        {
+          "name": "Hardware testing",
+          "evidence": "Expertise in hardware and software testing",
+          "list_name": "preferred_skills"
+        }
+      ],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Proficiency in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Proficiency in TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Algorithms",
+          "evidence": "Coursework or relevant experience in algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Data structures",
+          "evidence": "Coursework or relevant experience in data structures",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Physics",
+          "evidence": "Coursework or relevant experience in physics",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Statistics",
+          "evidence": "Coursework or relevant experience in statistics",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Network protocols",
+          "evidence": "Expertise in network protocols",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Software testing",
+          "evidence": "Expertise in hardware and software testing",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FPGA programming",
+          "evidence": "Expertise in FPGA programming",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GPU programming",
+          "evidence": "Expertise in GPU programming",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Robots",
+          "evidence": "Experience with robots",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Autonomous systems",
+          "evidence": "Experience with other autonomous systems",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Robotics",
+          "evidence": "Previous work on technical project teams, such as robotics",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Rocket clubs",
+          "evidence": "Previous work on technical project teams, such as rocket clubs",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Machine learning",
+          "evidence": "Experience with machine learning",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Signal processing",
+          "evidence": "Experience with signal processing",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Advanced algorithms",
+          "evidence": "Experience with advanced algorithms",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Distributed systems",
+          "evidence": "Experience with distributed systems",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "nuro-routing",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "frontend platform work",
+        "graph data structures",
+        "map data",
+        "partner API integrations",
+        "road network graphs",
+        "routing algorithm optimization",
+        "routing algorithms",
+        "streaming pipelines"
+      ],
+      "false_negatives": [
+        "Algorithms",
+        "Data Structures"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Microservices",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": 0,
+          "predicted": null
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Java",
+          "evidence": "server-side programming in Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "server-side programming in Python",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "perpay-new-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [
+        {
+          "skill": "AWS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Docker",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "JavaScript",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "React Native",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redux",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 1
+        },
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "purestorage-swe-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Concurrency",
+        "Design Principles"
+      ],
+      "false_negatives": [
+        "Automated testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "other",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Concurrency",
+          "evidence": "Strong computer science fundamentals: concurrency",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Design Principles",
+          "evidence": "Strong computer science fundamentals: design principles",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-ai-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Foundation models",
+        "agent and orchestration frameworks",
+        "systems"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Agile",
+        "CI/CD",
+        "Claude",
+        "RAG"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "systems",
+          "evidence": "Strong computer science fundamentals: systems",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "React",
+          "evidence": "Languages: React",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Languages: TypeScript",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Languages: Go",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "agent and orchestration frameworks",
+          "evidence": "AI: agent and orchestration frameworks",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "retrieval and vector search",
+          "evidence": "AI: retrieval and vector search",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "LLM evaluation tooling",
+          "evidence": "AI: LLM evaluation tooling",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Iceberg",
+          "evidence": "Data: Iceberg",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "DuckDB",
+          "evidence": "Data: DuckDB",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Redshift",
+          "evidence": "Data: Redshift",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Data: DBT",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Postgres",
+          "evidence": "Data: Postgres",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Mongo",
+          "evidence": "Data: Mongo",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Infrastructure: Kubernetes",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Terraform",
+          "evidence": "Infrastructure: Terraform",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Helm",
+          "evidence": "Infrastructure: Helm",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-factory-platform",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "analytics tools",
+        "dashboards",
+        "data engineering tools",
+        "data visualizations",
+        "end-to-end software product experience",
+        "hardware",
+        "large-dataset experience",
+        "manufacturing exposure",
+        "modern front-end frameworks",
+        "open-source contributions",
+        "test and measurement systems"
+      ],
+      "false_negatives": [
+        "Agile",
+        "Algorithms",
+        "CI/CD",
+        "Data Structures"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "sirenopt-cpp-systems",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI Coding Tools",
+        "Automated testing",
+        "Debugger",
+        "Hardware interfaces",
+        "Open-source contributions",
+        "Profiling tools"
+      ],
+      "false_negatives": [
+        "Algorithms",
+        "Claude Code",
+        "Cursor",
+        "Data Structures",
+        "Ethernet",
+        "GDB",
+        "GitHub Copilot",
+        "Integration testing",
+        "Sanitizers",
+        "Serial",
+        "USB",
+        "Unit testing",
+        "Valgrind",
+        "perf"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "embedded_systems",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "gRPC",
+          "evidence": "Experience with gRPC",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Protocol Buffers",
+          "evidence": "Experience with Protocol Buffers",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "tandem-test-eng1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [
+        {
+          "skill": "JavaScript",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "Python",
+          "expected": "required",
+          "predicted": "preferred"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "taxrise-junior-dev",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Communication",
+        "Reading code"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "twitch-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "API design",
+        "Bachelor's degree in Computer Science",
+        "Twitch",
+        "concurrency",
+        "data modeling",
+        "distributed systems",
+        "object-oriented language",
+        "scalability"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-early-career-sf",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-swe1-search",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "authentic-new-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Algorithms",
+        "Data Structures"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Experience with Python",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FastAPI",
+          "evidence": "Experience with FastAPI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "PostgreSQL",
+          "evidence": "Experience with PostgreSQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GCP",
+          "evidence": "cloud platforms such as GCP",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "axon-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "automation workflows"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 2
+        },
+        "role_type": {
+          "expected": "other",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Scala",
+          "evidence": "managed language, such as Scala",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "managed language, such as Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C#",
+          "evidence": "managed language, such as C#",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "gm-ml-systems-early",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI tools",
+        "API/interface design",
+        "Backend",
+        "Code quality",
+        "Data modeling",
+        "Data/ML-adjacent systems",
+        "Design patterns",
+        "Engineering best practices",
+        "Frontend",
+        "Object-oriented design",
+        "Observability",
+        "Scalable system design"
+      ],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "TypeScript",
+          "evidence": "Programming experience in one or more of TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "JavaScript",
+          "evidence": "Programming experience in one or more of JavaScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Programming experience in one or more of Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Java",
+          "evidence": "Programming experience in one or more of Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C++",
+          "evidence": "Programming experience in one or more of C++",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Design patterns",
+          "evidence": "Familiarity with design patterns",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Data structures",
+          "evidence": "Familiarity with data structures",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Algorithms",
+          "evidence": "Familiarity with algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "API/interface design",
+          "evidence": "Familiarity with API/interface design",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Engineering best practices",
+          "evidence": "Familiarity with engineering best practices",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "humaninterest-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI",
+        "AI-powered agentic and non-agentic coding assistants",
+        "modern editors/IDEs"
+      ],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "idme-dev-portal",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "relational databases"
+      ],
+      "false_negatives": [
+        "AI Coding Tools",
+        "Algorithms",
+        "Data Structures",
+        "LLMs"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "OAuth 2.0",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenID Connect",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "SSO",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [
+        {
+          "name": "multi\u2011tenant access control",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        }
+      ],
+      "kept_by_name": [
+        {
+          "name": "OAuth 2.0",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenID Connect",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "enterprise SSO",
+          "evidence": "Build hands\u2011on knowledge of authentication and authorization, including OAuth 2.0, OpenID Connect, enterprise SSO, and multi\u2011tenant access control",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "instabase-early-careers",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "C++",
+        "Docker",
+        "Java",
+        "Kubernetes",
+        "Microservices",
+        "TypeScript"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "frontend",
+          "predicted": "fullstack"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instalily-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": true,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "modern web stack"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Fine-tuning",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "CI/CD",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "mastercard-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Bachelor's degree",
+        "application performance",
+        "application security",
+        "architectural patterns",
+        "distributed applications",
+        "event-driven systems",
+        "layered architectures",
+        "monitoring",
+        "object-oriented design",
+        "observability",
+        "programming fundamentals",
+        "relational databases",
+        "scalability",
+        "secure coding principles",
+        "software design principles",
+        "software testing"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Golang",
+          "evidence": "Working knowledge of Golang",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kotlin",
+          "evidence": "Working knowledge of Kotlin",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C#",
+          "evidence": "Working knowledge of C#",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Hibernate",
+          "evidence": "Familiarity with Hibernate",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "relational databases",
+          "evidence": "Understanding of relational databases",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "SQL",
+          "evidence": "Understanding of SQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "software testing",
+          "evidence": "Understanding of software testing",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CI/CD pipelines",
+          "evidence": "Familiarity with CI/CD pipelines",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "cloud platforms",
+          "evidence": "Familiarity with cloud platforms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DevOps practices",
+          "evidence": "Familiarity with DevOps practices",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Agile methodologies",
+          "evidence": "Familiarity with Agile methodologies",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Angular",
+          "evidence": "Exposure to Angular",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "muon-entry",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Advanced Algorithms",
+        "Autonomous Systems",
+        "Distributed Systems",
+        "Mathematical Optimization",
+        "Operating Systems",
+        "Orbital Mechanics",
+        "Physics",
+        "Programming",
+        "Robotics",
+        "Robots",
+        "Rocket Clubs",
+        "Satellites",
+        "Software Testing",
+        "Statistics"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [
+        {
+          "name": "Hardware Testing",
+          "evidence": "Expertise in hardware and software testing",
+          "list_name": "preferred_skills"
+        }
+      ],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Proficiency in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Proficiency in TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Algorithms",
+          "evidence": "Coursework or relevant experience in algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Data Structures",
+          "evidence": "Coursework or relevant experience in data structures",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Physics",
+          "evidence": "Coursework or relevant experience in physics",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Statistics",
+          "evidence": "Coursework or relevant experience in statistics",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Network Protocols",
+          "evidence": "Expertise in network protocols",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Software Testing",
+          "evidence": "Expertise in hardware and software testing",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FPGA Programming",
+          "evidence": "Expertise in FPGA programming",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GPU Programming",
+          "evidence": "Expertise in GPU programming",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Robots",
+          "evidence": "Experience with robots",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Autonomous Systems",
+          "evidence": "Experience with autonomous systems",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Robotics",
+          "evidence": "Previous work on technical project teams, such as robotics",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Rocket Clubs",
+          "evidence": "Previous work on technical project teams, such as rocket clubs",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Machine Learning",
+          "evidence": "Experience with machine learning",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Signal Processing",
+          "evidence": "Experience with signal processing",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Advanced Algorithms",
+          "evidence": "Experience with advanced algorithms",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "nuro-routing",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "frontend platform work",
+        "graph data structures",
+        "map data",
+        "partner API integrations",
+        "routing algorithms",
+        "streaming pipelines"
+      ],
+      "false_negatives": [
+        "Algorithms",
+        "Browser APIs",
+        "CSS",
+        "Data Structures",
+        "Microservices"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": 0,
+          "predicted": null
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Java",
+          "evidence": "server-side programming in Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "server-side programming in Python",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "perpay-new-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [
+        {
+          "skill": "AWS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Docker",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "JavaScript",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "React Native",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redux",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 1
+        },
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "purestorage-swe-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Concurrency",
+        "Design Principles"
+      ],
+      "false_negatives": [
+        "Automated testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "other",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Concurrency",
+          "evidence": "Strong computer science fundamentals: concurrency",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Design Principles",
+          "evidence": "Strong computer science fundamentals: design principles",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-ai-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Foundation models",
+        "agent and orchestration frameworks",
+        "data engineering tools",
+        "modern data stacks",
+        "retrieval-augmented generation (RAG)",
+        "systems"
+      ],
+      "false_negatives": [
+        "Agile",
+        "CI/CD",
+        "Claude",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "AWS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DuckDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Go",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Helm",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Iceberg",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kubernetes",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "LLM Evaluation",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "MongoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Python",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "React",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redshift",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "TypeScript",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Vector Search",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 1
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "systems",
+          "evidence": "Strong computer science fundamentals: systems",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "React",
+          "evidence": "Languages: React",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Languages: TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Languages: Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "agent and orchestration frameworks",
+          "evidence": "AI: agent and orchestration frameworks",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "retrieval and vector search",
+          "evidence": "AI: retrieval and vector search",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "LLM evaluation tooling",
+          "evidence": "AI: LLM evaluation tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Iceberg",
+          "evidence": "Data: Iceberg",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DuckDB",
+          "evidence": "Data: DuckDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redshift",
+          "evidence": "Data: Redshift",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Data: DBT",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Postgres",
+          "evidence": "Data: Postgres",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Mongo",
+          "evidence": "Data: Mongo",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Infrastructure: Kubernetes (cloud and on-prem)",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Terraform",
+          "evidence": "Infrastructure: Terraform",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Helm",
+          "evidence": "Infrastructure: Helm",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-factory-platform",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "analytics tools",
+        "back-end",
+        "dashboards",
+        "data engineering tools",
+        "data layers",
+        "data visualizations",
+        "end-to-end software product experience",
+        "front-end",
+        "hardware",
+        "languages",
+        "large-dataset experience",
+        "manufacturing",
+        "modern frameworks",
+        "open-source contributions",
+        "test and measurement systems",
+        "web applications"
+      ],
+      "false_negatives": [
+        "Agile",
+        "Algorithms",
+        "CI/CD",
+        "Data Structures"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "ability_to_obtain"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "front-end",
+          "evidence": "Comfort working across front-ends, back-ends, and data layers.",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "back-end",
+          "evidence": "Comfort working across front-ends, back-ends, and data layers.",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "data layers",
+          "evidence": "Comfort working across front-ends, back-ends, and data layers.",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "sirenopt-cpp-systems",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI Coding Tools",
+        "Automated testing",
+        "Debugger",
+        "Hardware interfaces",
+        "Open-source contributions",
+        "Profiling tools"
+      ],
+      "false_negatives": [
+        "Algorithms",
+        "Claude Code",
+        "Cursor",
+        "Data Structures",
+        "Ethernet",
+        "GDB",
+        "GitHub Copilot",
+        "Integration testing",
+        "Sanitizers",
+        "Serial",
+        "USB",
+        "Unit testing",
+        "Valgrind",
+        "perf"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "embedded_systems",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "gRPC",
+          "evidence": "Experience with gRPC",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Protocol Buffers",
+          "evidence": "Experience with Protocol Buffers",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "tandem-test-eng1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "taxrise-junior-dev",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Communication",
+        "Reading code"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "twitch-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "API design",
+        "Bachelor's degree in Computer Science",
+        "Twitch",
+        "concurrency",
+        "data modeling",
+        "distributed systems",
+        "object-oriented language",
+        "scalability"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    }
+  ]
+}

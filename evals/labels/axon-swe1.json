@@ -1,0 +1,21 @@
+{
+  "id": "axon-swe1",
+  "company": "Axon",
+  "role": "Software Engineer I",
+  "source_url": "https://job-boards.greenhouse.io/axon/jobs/7703668003",
+  "split": "dev",
+  "status": "done",
+  "required_skills": [
+    "Java",
+    "Scala",
+    "Go",
+    "C#",
+    "AI Coding Tools"
+  ],
+  "preferred_skills": [],
+  "min_years_experience": null,
+  "degree": "bachelors",
+  "clearance": "none",
+  "role_type": "other",
+  "notes": "Degree OR 2+ yrs OR bootcamp; labeled bachelors per rule 6."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "clear-sde1",
+  "company": "CLEAR",
+  "role": "Software Development Engineer I",
+  "source_url": "https://job-boards.greenhouse.io/clear/jobs/8241829",
+  "split": "heldout",
+  "status": "done",
+  "required_skills": [
+    "Python",
+    "React",
+    "TypeScript",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "GitHub",
+    "CI/CD"
+  ],
+  "preferred_skills": [
+    "Java"
+  ],
+  "min_years_experience": 0,
+  "degree": "unspecified",
+  "clearance": "none",
+  "role_type": "fullstack",
+  "notes": "No degree mentioned. Stack line adds Java -> preferred (stack lines treated like responsibilities)."
+}
