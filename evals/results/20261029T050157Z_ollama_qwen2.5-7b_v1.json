@@ -1,0 +1,1908 @@
+{
+  "date": "2026-10-29T05:01:57+00:00",
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "prompt_version": "v1",
+  "split": "heldout",
+  "runs": 3,
+  "postings": [
+    "abnormal-data-platform",
+    "amplitude-swe1",
+    "astera-applied-ai",
+    "clear-sde1",
+    "d3-backend-new-grad",
+    "otter-frontend-ng",
+    "redhat-associate-swe",
+    "shieldai-factory",
+    "sierraspace-devops",
+    "trueanomaly-digital-eng"
+  ],
+  "total_extractions": 30,
+  "cached_responses": 0,
+  "failures": 0,
+  "failures_by_type": {
+    "schema": 0,
+    "error": 0
+  },
+  "provider_stats": {
+    "attempts": 30,
+    "schema_failures": 0,
+    "schema_retries": 0,
+    "repaired": 0,
+    "rate_limited": 0,
+    "rate_limit_waits": 0,
+    "rate_limit_wait_s": 0.0,
+    "pacing_waits": 0,
+    "pacing_wait_s": 0.0,
+    "schema_failures_pct": 0.0,
+    "repaired_pct": 0.0
+  },
+  "metrics": {
+    "skill_precision": {
+      "mean": 0.48595280673932356,
+      "min": 0.4722222222222222,
+      "max": 0.5081081081081081
+    },
+    "skill_recall": {
+      "mean": 0.5605095541401274,
+      "min": 0.5414012738853503,
+      "max": 0.5987261146496815
+    },
+    "skill_f1": {
+      "mean": 0.5205404424940044,
+      "min": 0.5044510385756676,
+      "max": 0.5497076023391813
+    },
+    "strict_precision": {
+      "mean": 0.3808611982769286,
+      "min": 0.3595505617977528,
+      "max": 0.41081081081081083
+    },
+    "strict_recall": {
+      "mean": 0.43949044585987257,
+      "min": 0.40764331210191085,
+      "max": 0.4840764331210191
+    },
+    "strict_f1": {
+      "mean": 0.4080533698142981,
+      "min": 0.382089552238806,
+      "max": 0.4444444444444444
+    },
+    "category_accuracy": {
+      "mean": 0.7832290362953692,
+      "min": 0.7529411764705882,
+      "max": 0.8085106382978723
+    },
+    "min_years_experience_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "degree_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "clearance_accuracy": {
+      "mean": 0.9,
+      "min": 0.9,
+      "max": 0.9
+    },
+    "role_type_accuracy": {
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+    }
+  },
+  "per_skill": {
+    "APIs": {
+      "support": 3,
+      "precision": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "AWS": {
+      "support": 7,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5238095238095238,
+        "min": 0.42857142857142855,
+        "max": 0.5714285714285714
+      }
+    },
+    "Azure": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.3333333333333333,
+        "min": 0.3333333333333333,
+        "max": 0.3333333333333333
+      }
+    },
+    "CI/CD": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      }
+    },
+    "Docker": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      }
+    },
+    "GCP": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      }
+    },
+    "Git": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.3333333333333333,
+        "min": 0.25,
+        "max": 0.5
+      }
+    },
+    "GitLab CI": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.3333333333333333,
+        "min": 0.3333333333333333,
+        "max": 0.3333333333333333
+      }
+    },
+    "Kubernetes": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      }
+    },
+    "Linux": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5833333333333334,
+        "min": 0.5,
+        "max": 0.75
+      }
+    },
+    "PostgreSQL": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.3333333333333333,
+        "max": 1.0
+      }
+    },
+    "Python": {
+      "support": 8,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.7916666666666666,
+        "min": 0.75,
+        "max": 0.875
+      }
+    },
+    "TypeScript": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "repaired_postings": 0,
+  "request_latency_ms": {
+    "mean": 9996.3,
+    "p50": 7553.0,
+    "count": 30
+  },
+  "wall_ms_per_posting": {
+    "mean": 9996.3,
+    "p50": 7553.0,
+    "count": 30
+  },
+  "eval_wall_s": 299.961,
+  "avg_input_tokens": 840.2,
+  "avg_output_tokens": 639.7,
+  "total_retries": 0,
+  "top_false_positives": [
+    [
+      "Cloud",
+      9
+    ],
+    [
+      "problem-solving skills",
+      4
+    ],
+    [
+      "clean code",
+      3
+    ],
+    [
+      "debugging",
+      3
+    ],
+    [
+      "testing",
+      3
+    ],
+    [
+      "backend APIs",
+      3
+    ],
+    [
+      "data structures and algorithms",
+      3
+    ],
+    [
+      "Agentic systems",
+      3
+    ],
+    [
+      "Cloud development environments",
+      3
+    ],
+    [
+      "Communication",
+      3
+    ]
+  ],
+  "top_false_negatives": [
+    [
+      "AWS",
+      10
+    ],
+    [
+      "GCP",
+      9
+    ],
+    [
+      "Git",
+      8
+    ],
+    [
+      "AI Agents",
+      6
+    ],
+    [
+      "LLMs",
+      6
+    ],
+    [
+      "Ansible",
+      6
+    ],
+    [
+      "Automated testing",
+      6
+    ],
+    [
+      "Azure",
+      6
+    ],
+    [
+      "Docker",
+      6
+    ],
+    [
+      "GitLab CI",
+      6
+    ]
+  ],
+  "per_run": [
+    {
+      "run": 1,
+      "metrics": {
+        "skill_precision": 0.5081081081081081,
+        "skill_recall": 0.5987261146496815,
+        "skill_f1": 0.5497076023391813,
+        "strict_precision": 0.41081081081081083,
+        "strict_recall": 0.4840764331210191,
+        "strict_f1": 0.4444444444444444,
+        "category_accuracy": 0.8085106382978723,
+        "min_years_experience_accuracy": 1.0,
+        "degree_accuracy": 1.0,
+        "clearance_accuracy": 0.9,
+        "role_type_accuracy": 0.5
+      }
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "skill_precision": 0.4722222222222222,
+        "skill_recall": 0.5414012738853503,
+        "skill_f1": 0.5044510385756676,
+        "strict_precision": 0.37222222222222223,
+        "strict_recall": 0.4267515923566879,
+        "strict_f1": 0.39762611275964393,
+        "category_accuracy": 0.788235294117647,
+        "min_years_experience_accuracy": 1.0,
+        "degree_accuracy": 1.0,
+        "clearance_accuracy": 0.9,
+        "role_type_accuracy": 0.5
+      }
+    },
+    {
+      "run": 3,
+      "metrics": {
+        "skill_precision": 0.47752808988764045,
+        "skill_recall": 0.5414012738853503,
+        "skill_f1": 0.5074626865671642,
+        "strict_precision": 0.3595505617977528,
+        "strict_recall": 0.40764331210191085,
+        "strict_f1": 0.382089552238806,
+        "category_accuracy": 0.7529411764705882,
+        "min_years_experience_accuracy": 1.0,
+        "degree_accuracy": 1.0,
+        "clearance_accuracy": 0.9,
+        "role_type_accuracy": 0.5
+      }
+    }
+  ],
+  "per_posting": [
+    {
+      "id": "abnormal-data-platform",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "clean code",
+        "debugging",
+        "testing"
+      ],
+      "false_negatives": [
+        "GenAI"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Airflow",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DynamoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Flink",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kafka",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kinesis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenSearch",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "RocksDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "PostgreSQL",
+          "evidence": "Tech Stack: PostgreSQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenSearch",
+          "evidence": "Tech Stack: OpenSearch",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redis",
+          "evidence": "Tech Stack: Redis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "RocksDB",
+          "evidence": "Tech Stack: RocksDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DynamoDB",
+          "evidence": "Tech Stack: DynamoDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kinesis",
+          "evidence": "Tech Stack: Kafka, OpenSearch, Redis, RocksDB, DynamoDB, Kafka, Spark, Airflow, DBT, AWS, Databricks, Kinesis, Flink, Python, Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Flink",
+          "evidence": "Tech Stack: Kafka, OpenSearch, Redis, RocksDB, DynamoDB, Kafka, Spark, Airflow, DBT, AWS, Databricks, Kinesis, Flink, Python, Go",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "backend APIs",
+        "data structures and algorithms"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "Algorithms",
+        "Data Structures",
+        "LLMs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Agentic systems",
+        "Cloud development environments",
+        "Communication",
+        "Data",
+        "Data handling",
+        "Debugging",
+        "Enterprise tools integration",
+        "Evaluation methods",
+        "Full-stack software",
+        "LLM-based applications",
+        "Machine Learning",
+        "Problem structuring",
+        "Prototype to deployment",
+        "Testing"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Cloud",
+        "Data Pipelines",
+        "LLMs",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "data"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "Cloud",
+        "Distributed systems",
+        "Modern software architecture"
+      ],
+      "false_negatives": [
+        "Java"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "distributed systems",
+        "domain registries",
+        "problem-solving skills"
+      ],
+      "false_negatives": [
+        "AWS",
+        "DigitalOcean",
+        "GCP",
+        "Node.js"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "REST API principles",
+        "building SPAs with a JavaScript framework",
+        "clean, reusable, optimized HTML/CSS",
+        "debugging skills",
+        "unit, integration, and UI tests"
+      ],
+      "false_negatives": [
+        "CSS",
+        "HTML",
+        "Integration testing",
+        "REST APIs",
+        "UI testing",
+        "Unit testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Configuration management experience with Red Hat Ansible Automation Platform, Chef, or Puppet",
+        "Experience using or participating in open source projects",
+        "Experience with CI/CD tools such as Jenkins, GitLab CI, or Travis, and creating test pipelines",
+        "Git or other source control technologies",
+        "Good written and verbal communication skills in English",
+        "Interest in testing and investigating how things work internally",
+        "Knowledge of a cloud platform (AWS, Azure, or GCE)",
+        "Linux or UNIX systems",
+        "Understanding of container technologies such as Docker or Kubernetes"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Agile",
+        "Ansible",
+        "Automated testing",
+        "Azure",
+        "Chef",
+        "Docker",
+        "GCP",
+        "Git",
+        "GitLab CI",
+        "Jenkins",
+        "Kubernetes",
+        "Linux",
+        "Puppet",
+        "Travis CI",
+        "UNIX"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Autonomous systems",
+        "Data analysis",
+        "Design of Experiments",
+        "Distributed computing",
+        "Dockerfile",
+        "Monte Carlo testing",
+        "Parallelism",
+        "Parameter sweeps",
+        "Python logging",
+        "Robotics",
+        "Simulation",
+        "Software testing",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "robotics middleware",
+        "rosbag",
+        "simulation logs",
+        "tail",
+        "telemetry"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "Bash",
+        "C++",
+        "CI/CD"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "jq",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Podman",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "Ray",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "tcpdump",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Wireshark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "ability_to_obtain",
+          "predicted": "active_required"
+        },
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Ability to obtain and maintain a U.S. security clearance",
+        "Ability to work well in a team",
+        "Ability to write clean, maintainable code",
+        "Bachelor's degree in a related field",
+        "Basic exposure to infrastructure as code tools such as Terraform or Ansible",
+        "Basic familiarity with cloud platforms such as AWS, GCP, or Azure",
+        "Basic familiarity with containerization, such as Docker",
+        "Basic proficiency in scripting languages such as Python or Bash",
+        "Basic understanding of one or more programming languages and software development principles",
+        "Coursework or project experience with C/C++ build tools such as CMake or Conan",
+        "Exposure to logging and monitoring tools such as the ELK stack, Prometheus, or Grafana",
+        "Exposure to orchestration tools such as Kubernetes",
+        "Familiarity with CI/CD concepts and tools such as GitHub Actions or GitLab CI",
+        "Familiarity with Linux environments",
+        "Familiarity with version control systems such as Git",
+        "Foundational understanding of security and software development best practices",
+        "Some exposure to DevOps or DevSecOps practices through coursework or projects"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Ansible",
+        "Azure",
+        "Bash",
+        "CI/CD",
+        "CMake",
+        "Conan",
+        "DevOps",
+        "DevSecOps",
+        "Docker",
+        "ELK Stack",
+        "GCP",
+        "Git",
+        "GitHub Actions",
+        "GitLab CI",
+        "Grafana",
+        "Kubernetes",
+        "Linux",
+        "Prometheus",
+        "Python",
+        "Terraform"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "Data Pipelines",
+        "U.S. Person status under ITAR",
+        "basic distributed-systems concepts",
+        "collaboration habits",
+        "event-driven services",
+        "problem-solving skills",
+        "requirements/ALM",
+        "system integrations",
+        "testing practices",
+        "web application fundamentals",
+        "written communication"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "abnormal-data-platform",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "clean code",
+        "debugging",
+        "testing"
+      ],
+      "false_negatives": [
+        "GenAI"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Airflow",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DynamoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Flink",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kafka",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kinesis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenSearch",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "RocksDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "PostgreSQL",
+          "evidence": "Tech Stack: PostgreSQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenSearch",
+          "evidence": "Tech Stack: OpenSearch",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redis",
+          "evidence": "Tech Stack: Redis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "RocksDB",
+          "evidence": "Tech Stack: RocksDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DynamoDB",
+          "evidence": "Tech Stack: DynamoDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Spark",
+          "evidence": "Tech Stack: Spark",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Airflow",
+          "evidence": "Tech Stack: Airflow",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Tech Stack: DBT",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "backend APIs",
+        "data structures and algorithms"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "Algorithms",
+        "Data Structures",
+        "LLMs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Agentic systems",
+        "Cloud development environments",
+        "Communication",
+        "Data",
+        "Data handling",
+        "Debugging",
+        "Enterprise tools integration",
+        "Evaluation methods",
+        "Full-stack software",
+        "LLM-based applications",
+        "Machine Learning",
+        "Problem structuring",
+        "Prototype to deployment",
+        "Testing"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Cloud",
+        "Data Pipelines",
+        "LLMs",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "data"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "Cloud",
+        "Distributed systems",
+        "Modern software architecture"
+      ],
+      "false_negatives": [
+        "Java"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "0-2 years of backend experience, including internships, projects, or open-source work.",
+        "Bachelor's degree in Computer Science, Software Engineering, or a related field, or equivalent practical experience.",
+        "Basic knowledge of databases such as MySQL or PostgreSQL.",
+        "Experience with Git and collaborative development.",
+        "Exposure to cloud platforms: AWS, Google Cloud, or Digital Ocean.",
+        "Familiarity with NestJS or GraphQL.",
+        "Familiarity with at least one backend language, such as JavaScript/Node.js or Python.",
+        "Projects or coursework involving blockchain, distributed systems, or domain registries.",
+        "Strong problem-solving skills and a willingness to learn."
+      ],
+      "false_negatives": [
+        "AWS",
+        "Blockchain",
+        "DigitalOcean",
+        "GCP",
+        "Git",
+        "GraphQL",
+        "JavaScript",
+        "MySQL",
+        "NestJS",
+        "Node.js",
+        "PostgreSQL",
+        "Python"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "REST API principles",
+        "building SPAs with a JavaScript framework",
+        "clean, reusable, optimized HTML/CSS",
+        "debugging skills",
+        "unit, integration, and UI tests"
+      ],
+      "false_negatives": [
+        "CSS",
+        "HTML",
+        "Integration testing",
+        "REST APIs",
+        "UI testing",
+        "Unit testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Configuration management experience with Red Hat Ansible Automation Platform, Chef, or Puppet",
+        "Experience using or participating in open source projects",
+        "Experience with CI/CD tools such as Jenkins, GitLab CI, or Travis, and creating test pipelines",
+        "Git or other source control technologies",
+        "Good written and verbal communication skills in English",
+        "Interest in testing and investigating how things work internally",
+        "Knowledge of a cloud platform (AWS, Azure, or GCE)",
+        "Linux or UNIX systems",
+        "Understanding of container technologies such as Docker or Kubernetes"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Agile",
+        "Ansible",
+        "Automated testing",
+        "Azure",
+        "Chef",
+        "Docker",
+        "GCP",
+        "Git",
+        "GitLab CI",
+        "Jenkins",
+        "Kubernetes",
+        "Linux",
+        "Puppet",
+        "Travis CI",
+        "UNIX"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Autonomous systems",
+        "Data analysis",
+        "Design of Experiments",
+        "Distributed computing",
+        "Dockerfile",
+        "Monte Carlo testing",
+        "Parallelism",
+        "Parameter sweeps",
+        "Python logging",
+        "Robotics",
+        "Simulation",
+        "Software testing",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "robotics middleware",
+        "rosbag",
+        "simulation logs",
+        "tail",
+        "telemetry"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "Bash",
+        "C++",
+        "CI/CD"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "jq",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Podman",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "Ray",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "tcpdump",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Wireshark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "ability_to_obtain",
+          "predicted": "active_required"
+        },
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Ability to obtain and maintain a U.S. security clearance",
+        "Ability to work well in a team",
+        "Ability to write clean, maintainable code",
+        "Bachelor's degree in a related field",
+        "Basic exposure to infrastructure as code tools such as Terraform or Ansible",
+        "Basic familiarity with cloud platforms such as AWS, GCP, or Azure",
+        "Basic familiarity with containerization, such as Docker",
+        "Basic proficiency in scripting languages such as Python or Bash",
+        "Basic understanding of one or more programming languages and software development principles",
+        "Coursework or project experience with C/C++ build tools such as CMake or Conan",
+        "Exposure to logging and monitoring tools such as the ELK stack, Prometheus, or Grafana",
+        "Exposure to orchestration tools such as Kubernetes",
+        "Familiarity with CI/CD concepts and tools such as GitHub Actions or GitLab CI",
+        "Familiarity with Linux environments",
+        "Familiarity with version control systems such as Git",
+        "Foundational understanding of security and software development best practices",
+        "Some exposure to DevOps or DevSecOps practices through coursework or projects"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Ansible",
+        "Azure",
+        "Bash",
+        "CI/CD",
+        "CMake",
+        "Conan",
+        "DevOps",
+        "DevSecOps",
+        "Docker",
+        "ELK Stack",
+        "GCP",
+        "Git",
+        "GitHub Actions",
+        "GitLab CI",
+        "Grafana",
+        "Kubernetes",
+        "Linux",
+        "Prometheus",
+        "Python",
+        "Terraform"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "Data Pipelines",
+        "basic distributed-systems concepts",
+        "collaboration habits",
+        "event-driven services",
+        "problem-solving skills",
+        "requirements/ALM",
+        "system integrations",
+        "testing practices",
+        "web application fundamentals",
+        "written communication"
+      ],
+      "false_negatives": [
+        "AWS"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "abnormal-data-platform",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "clean code",
+        "debugging",
+        "testing"
+      ],
+      "false_negatives": [
+        "GenAI"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Airflow",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DynamoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Flink",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kafka",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kinesis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenSearch",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "RocksDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "PostgreSQL",
+          "evidence": "Tech Stack: PostgreSQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenSearch",
+          "evidence": "Tech Stack: OpenSearch",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redis",
+          "evidence": "Tech Stack: Redis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "RocksDB",
+          "evidence": "Tech Stack: RocksDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DynamoDB",
+          "evidence": "Tech Stack: DynamoDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kinesis",
+          "evidence": "Tech Stack: Kafka, OpenSearch, Redis, RocksDB, DynamoDB, Kafka, Spark, Airflow, DBT, AWS, Databricks, Kinesis, Flink, Python, Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Flink",
+          "evidence": "Tech Stack: Kafka, OpenSearch, Redis, RocksDB, DynamoDB, Kafka, Spark, Airflow, DBT, AWS, Databricks, Kinesis, Flink, Python, Go",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "backend APIs",
+        "data structures and algorithms"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "Algorithms",
+        "ClickHouse",
+        "Data Structures",
+        "LLMs",
+        "PostgreSQL"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Java",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "Python",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "SQL",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Agentic systems",
+        "Cloud development environments",
+        "Communication",
+        "Data",
+        "Data handling",
+        "Debugging",
+        "Enterprise tools integration",
+        "Evaluation methods",
+        "Full-stack software",
+        "LLM-based applications",
+        "Machine Learning",
+        "Problem structuring",
+        "Prototype to deployment",
+        "Testing"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Cloud",
+        "Data Pipelines",
+        "LLMs",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "data"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "Cloud",
+        "Distributed systems",
+        "Modern software architecture"
+      ],
+      "false_negatives": [
+        "Java"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "0-2 years of backend experience, including internships, projects, or open-source work.",
+        "Bachelor's degree in Computer Science, Software Engineering, or a related field, or equivalent practical experience.",
+        "Basic knowledge of databases such as MySQL or PostgreSQL.",
+        "Experience with Git and collaborative development.",
+        "Exposure to cloud platforms: AWS, Google Cloud, or Digital Ocean.",
+        "Familiarity with NestJS or GraphQL.",
+        "Familiarity with at least one backend language, such as JavaScript/Node.js or Python.",
+        "Projects or coursework involving blockchain, distributed systems, or domain registries.",
+        "Strong problem-solving skills and a willingness to learn."
+      ],
+      "false_negatives": [
+        "AWS",
+        "Blockchain",
+        "DigitalOcean",
+        "GCP",
+        "Git",
+        "GraphQL",
+        "JavaScript",
+        "MySQL",
+        "NestJS",
+        "Node.js",
+        "PostgreSQL",
+        "Python"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "REST API principles",
+        "building SPAs with a JavaScript framework",
+        "clean, reusable, optimized HTML/CSS",
+        "debugging skills",
+        "unit, integration, and UI tests"
+      ],
+      "false_negatives": [
+        "CSS",
+        "HTML",
+        "Integration testing",
+        "REST APIs",
+        "UI testing",
+        "Unit testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Configuration management experience with Red Hat Ansible Automation Platform, Chef, or Puppet",
+        "Experience using or participating in open source projects",
+        "Experience with CI/CD tools such as Jenkins, GitLab CI, or Travis, and creating test pipelines",
+        "Git or other source control technologies",
+        "Good written and verbal communication skills in English",
+        "Interest in testing and investigating how things work internally",
+        "Knowledge of a cloud platform (AWS, Azure, or GCE)",
+        "Linux or UNIX systems",
+        "Understanding of container technologies such as Docker or Kubernetes"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Agile",
+        "Ansible",
+        "Automated testing",
+        "Azure",
+        "Chef",
+        "Docker",
+        "GCP",
+        "Git",
+        "GitLab CI",
+        "Jenkins",
+        "Kubernetes",
+        "Linux",
+        "Puppet",
+        "Travis CI",
+        "UNIX"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Autonomous systems",
+        "Data analysis",
+        "Design of Experiments",
+        "Distributed computing",
+        "Dockerfile",
+        "Monte Carlo testing",
+        "Parallelism",
+        "Parameter sweeps",
+        "Python logging",
+        "Robotics",
+        "Simulation",
+        "Software testing",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "robotics middleware",
+        "rosbag",
+        "simulation logs",
+        "tail",
+        "telemetry"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "Bash",
+        "C++",
+        "CI/CD"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "jq",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Podman",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "Ray",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "tcpdump",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Wireshark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "ability_to_obtain",
+          "predicted": "active_required"
+        },
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "C/C++ build tools such as CMake or Conan",
+        "CI/CD concepts and tools such as GitHub Actions or GitLab CI",
+        "DevOps or DevSecOps practices",
+        "U.S. security clearance",
+        "clean, maintainable code",
+        "cloud platforms such as AWS, GCP, or Azure",
+        "containerization, such as Docker",
+        "infrastructure as code tools such as Terraform or Ansible",
+        "logging and monitoring tools such as the ELK stack, Prometheus, or Grafana",
+        "orchestration tools such as Kubernetes",
+        "programming languages and software development principles",
+        "scripting languages such as Python or Bash",
+        "security and software development best practices",
+        "version control systems such as Git",
+        "working in a team"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Ansible",
+        "Azure",
+        "Bash",
+        "CI/CD",
+        "CMake",
+        "Conan",
+        "DevOps",
+        "DevSecOps",
+        "Docker",
+        "ELK Stack",
+        "GCP",
+        "Git",
+        "GitHub Actions",
+        "GitLab CI",
+        "Grafana",
+        "Kubernetes",
+        "Prometheus",
+        "Python",
+        "Terraform"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "Data Pipelines",
+        "U.S. Person status under ITAR",
+        "basic distributed-systems concepts",
+        "collaboration habits",
+        "event-driven services",
+        "problem-solving skills",
+        "requirements/ALM",
+        "system integrations",
+        "testing practices",
+        "web application fundamentals",
+        "written communication"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "other"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    }
+  ]
+}

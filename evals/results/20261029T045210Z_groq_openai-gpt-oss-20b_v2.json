@@ -1,0 +1,1363 @@
+{
+  "date": "2026-10-29T04:52:10+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt_version": "v2",
+  "split": "heldout",
+  "runs": 3,
+  "postings": [
+    "abnormal-data-platform",
+    "amplitude-swe1",
+    "astera-applied-ai",
+    "clear-sde1",
+    "d3-backend-new-grad",
+    "otter-frontend-ng",
+    "redhat-associate-swe",
+    "shieldai-factory",
+    "sierraspace-devops",
+    "trueanomaly-digital-eng"
+  ],
+  "total_extractions": 30,
+  "cached_responses": 0,
+  "failures": 0,
+  "failures_by_type": {
+    "schema": 0,
+    "error": 0
+  },
+  "provider_stats": {
+    "attempts": 32,
+    "schema_failures": 2,
+    "schema_retries": 2,
+    "repaired": 0,
+    "rate_limited": 2,
+    "rate_limit_waits": 2,
+    "rate_limit_wait_s": 7.0,
+    "pacing_waits": 13,
+    "pacing_wait_s": 621.529,
+    "schema_failures_pct": 6.2,
+    "repaired_pct": 0.0
+  },
+  "metrics": {
+    "skill_precision": {
+      "mean": 0.8692567175052361,
+      "min": 0.8618421052631579,
+      "max": 0.8783783783783784
+    },
+    "skill_recall": {
+      "mean": 0.8322717622080681,
+      "min": 0.8280254777070064,
+      "max": 0.8343949044585988
+    },
+    "skill_f1": {
+      "mean": 0.850334935724081,
+      "min": 0.8478964401294499,
+      "max": 0.8524590163934426
+    },
+    "strict_precision": {
+      "mean": 0.8670044652529839,
+      "min": 0.8618421052631579,
+      "max": 0.8716216216216216
+    },
+    "strict_recall": {
+      "mean": 0.8301486199575372,
+      "min": 0.821656050955414,
+      "max": 0.8343949044585988
+    },
+    "strict_f1": {
+      "mean": 0.8481491433743543,
+      "min": 0.8459016393442623,
+      "max": 0.8506493506493507
+    },
+    "category_accuracy": {
+      "mean": 0.9974358974358974,
+      "min": 0.9923076923076923,
+      "max": 1.0
+    },
+    "min_years_experience_accuracy": {
+      "mean": 0.9,
+      "min": 0.9,
+      "max": 0.9
+    },
+    "degree_accuracy": {
+      "mean": 0.9,
+      "min": 0.9,
+      "max": 0.9
+    },
+    "clearance_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "role_type_accuracy": {
+      "mean": 0.8666666666666667,
+      "min": 0.8,
+      "max": 0.9
+    }
+  },
+  "per_skill": {
+    "APIs": {
+      "support": 3,
+      "precision": null,
+      "recall": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "AWS": {
+      "support": 7,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Azure": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "CI/CD": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      }
+    },
+    "Docker": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "GCP": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      }
+    },
+    "Git": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "GitLab CI": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Kubernetes": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Linux": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "PostgreSQL": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Python": {
+      "support": 8,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "TypeScript": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "repaired_postings": 0,
+  "request_latency_ms": {
+    "mean": 1219.5333333333333,
+    "p50": 1074.5,
+    "count": 30
+  },
+  "wall_ms_per_posting": {
+    "mean": 22352.966666666667,
+    "p50": 1950.0,
+    "count": 30
+  },
+  "eval_wall_s": 670.766,
+  "avg_input_tokens": 1969.4,
+  "avg_output_tokens": 735.9666666666667,
+  "total_retries": 0,
+  "top_false_positives": [
+    [
+      "backend APIs",
+      3
+    ],
+    [
+      "evals",
+      3
+    ],
+    [
+      "tracing",
+      3
+    ],
+    [
+      "HTML/CSS",
+      3
+    ],
+    [
+      "Ansible Automation Platform",
+      3
+    ],
+    [
+      "GCE",
+      3
+    ],
+    [
+      "open source projects",
+      3
+    ],
+    [
+      "source control technologies",
+      3
+    ],
+    [
+      "Python logging",
+      3
+    ],
+    [
+      "grep",
+      3
+    ]
+  ],
+  "top_false_negatives": [
+    [
+      "APIs",
+      9
+    ],
+    [
+      "GenAI",
+      6
+    ],
+    [
+      "Automated testing",
+      6
+    ],
+    [
+      "AI Agents",
+      3
+    ],
+    [
+      "Cloud",
+      3
+    ],
+    [
+      "Data Pipelines",
+      3
+    ],
+    [
+      "LLMs",
+      3
+    ],
+    [
+      "RAG",
+      3
+    ],
+    [
+      "Version Control",
+      3
+    ],
+    [
+      "CSS",
+      3
+    ]
+  ],
+  "per_run": [
+    {
+      "run": 1,
+      "metrics": {
+        "skill_precision": 0.8618421052631579,
+        "skill_recall": 0.8343949044585988,
+        "skill_f1": 0.8478964401294499,
+        "strict_precision": 0.8618421052631579,
+        "strict_recall": 0.8343949044585988,
+        "strict_f1": 0.8478964401294499,
+        "category_accuracy": 1.0,
+        "min_years_experience_accuracy": 0.9,
+        "degree_accuracy": 0.9,
+        "clearance_accuracy": 1.0,
+        "role_type_accuracy": 0.8
+      }
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "skill_precision": 0.8675496688741722,
+        "skill_recall": 0.8343949044585988,
+        "skill_f1": 0.8506493506493507,
+        "strict_precision": 0.8675496688741722,
+        "strict_recall": 0.8343949044585988,
+        "strict_f1": 0.8506493506493507,
+        "category_accuracy": 1.0,
+        "min_years_experience_accuracy": 0.9,
+        "degree_accuracy": 0.9,
+        "clearance_accuracy": 1.0,
+        "role_type_accuracy": 0.9
+      }
+    },
+    {
+      "run": 3,
+      "metrics": {
+        "skill_precision": 0.8783783783783784,
+        "skill_recall": 0.8280254777070064,
+        "skill_f1": 0.8524590163934426,
+        "strict_precision": 0.8716216216216216,
+        "strict_recall": 0.821656050955414,
+        "strict_f1": 0.8459016393442623,
+        "category_accuracy": 0.9923076923076923,
+        "min_years_experience_accuracy": 0.9,
+        "degree_accuracy": 0.9,
+        "clearance_accuracy": 1.0,
+        "role_type_accuracy": 0.9
+      }
+    }
+  ],
+  "per_posting": [
+    {
+      "id": "abnormal-data-platform",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "GenAI"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "backend APIs",
+        "evals",
+        "tracing"
+      ],
+      "false_negatives": [
+        "APIs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "Cloud",
+        "Data Pipelines",
+        "GenAI",
+        "LLMs",
+        "RAG",
+        "Version Control"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Blockchain"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "HTML/CSS"
+      ],
+      "false_negatives": [
+        "CSS",
+        "HTML"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Ansible Automation Platform",
+        "GCE",
+        "open source projects",
+        "source control technologies"
+      ],
+      "false_negatives": [
+        "Agile",
+        "Ansible",
+        "Automated testing",
+        "GCP"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Design of Experiments",
+        "Monte Carlo testing",
+        "Python logging",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "parallelism",
+        "parameter sweeps",
+        "robotics middleware",
+        "rosbag files",
+        "simulation logs",
+        "tail",
+        "telemetry formats"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "Bash"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Pandas",
+          "evidence": "including Pandas",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "matplotlib",
+          "evidence": "including matplotlib",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "YAML",
+          "evidence": "Familiarity with YAML",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CSV",
+          "evidence": "Familiarity with CSV",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "REST APIs",
+          "evidence": "Familiarity with REST APIs",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Podman",
+          "evidence": "Basic understanding of containers such as Podman",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Basic understanding of containers such as Kubernetes",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "GitLab CI",
+          "evidence": "CI systems such as GitLab CI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Jenkins",
+          "evidence": "CI systems such as Jenkins",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Buildkite",
+          "evidence": "CI systems such as Buildkite",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "unittest",
+          "evidence": "Test frameworks such as unittest",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GoogleTest",
+          "evidence": "Test frameworks such as GoogleTest",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Robot Framework",
+          "evidence": "Test frameworks such as Robot Framework",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Ray",
+          "evidence": "Distributed compute and large-scale simulation experience, including Ray, parallelism, Monte Carlo testing, parameter sweeps, Design of Experiments",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "parallelism",
+          "evidence": "Distributed compute and large-scale simulation experience, including Ray, parallelism, Monte Carlo testing, parameter sweeps, Design of Experiments",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Monte Carlo testing",
+          "evidence": "Distributed compute and large-scale simulation experience, including Ray, parallelism, Monte Carlo testing, parameter sweeps, Design of Experiments",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "parameter sweeps",
+          "evidence": "Distributed compute and large-scale simulation experience, including Ray, parallelism, Monte Carlo testing, parameter sweeps, Design of Experiments",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Design of Experiments",
+          "evidence": "Distributed compute and large-scale simulation experience, including Ray, parallelism, Monte Carlo testing, parameter sweeps, Design of Experiments",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "CI/CD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "APIs",
+        "Databases",
+        "ERP",
+        "MBSE",
+        "MES",
+        "PLM"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": 0,
+          "predicted": 5
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "abnormal-data-platform",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "GenAI"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "backend APIs",
+        "evals",
+        "tracing"
+      ],
+      "false_negatives": [
+        "APIs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "Cloud",
+        "Data Pipelines",
+        "GenAI",
+        "LLMs",
+        "RAG",
+        "Version Control"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "HTML/CSS"
+      ],
+      "false_negatives": [
+        "CSS",
+        "HTML"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Ansible Automation Platform",
+        "GCE",
+        "open source projects",
+        "source control technologies"
+      ],
+      "false_negatives": [
+        "Agile",
+        "Ansible",
+        "Automated testing",
+        "GCP"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Dockerfiles",
+        "Python logging",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "robotics middleware",
+        "rosbag files",
+        "simulation logs",
+        "tail",
+        "telemetry formats"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "Bash",
+        "C++"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Pandas",
+          "evidence": "including Pandas",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "matplotlib",
+          "evidence": "including matplotlib",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "YAML",
+          "evidence": "Familiarity with YAML",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CSV",
+          "evidence": "Familiarity with CSV",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "REST APIs",
+          "evidence": "Familiarity with REST APIs",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Podman",
+          "evidence": "Basic understanding of containers such as Podman",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Basic understanding of containers such as Kubernetes",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "GitLab CI",
+          "evidence": "CI systems such as GitLab CI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Jenkins",
+          "evidence": "CI systems such as Jenkins",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Buildkite",
+          "evidence": "CI systems such as Buildkite",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "unittest",
+          "evidence": "Test frameworks such as unittest",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GoogleTest",
+          "evidence": "Test frameworks such as GoogleTest",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Robot Framework",
+          "evidence": "Test frameworks such as Robot Framework",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "jq",
+          "evidence": "Linux debugging and observability tools such as jq",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "tail",
+          "evidence": "Linux debugging and observability tools such as tail",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "journalctl",
+          "evidence": "Linux debugging and observability tools such as journalctl",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "tcpdump",
+          "evidence": "Linux debugging and observability tools such as tcpdump",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Wireshark",
+          "evidence": "Linux debugging and observability tools such as Wireshark",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Python logging",
+          "evidence": "Linux debugging and observability tools such as Python logging",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Security"
+      ],
+      "false_negatives": [
+        "CI/CD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "APIs",
+        "Databases",
+        "ERP",
+        "MBSE",
+        "MES",
+        "PLM"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": 0,
+          "predicted": 5
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "abnormal-data-platform",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "GenAI"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "backend APIs",
+        "evals",
+        "tracing"
+      ],
+      "false_negatives": [
+        "APIs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "data"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "Cloud",
+        "Data Pipelines",
+        "GenAI",
+        "LLMs",
+        "RAG",
+        "Version Control"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "HTML/CSS"
+      ],
+      "false_negatives": [
+        "CSS",
+        "HTML"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Ansible Automation Platform",
+        "GCE",
+        "open source projects",
+        "source control technologies"
+      ],
+      "false_negatives": [
+        "Agile",
+        "Ansible",
+        "Automated testing",
+        "GCP"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Design of Experiments",
+        "Monte Carlo testing",
+        "Python logging",
+        "grep",
+        "journalctl",
+        "parallelism",
+        "parameter sweeps",
+        "rosbag",
+        "tail"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "Bash"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "C++",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Pandas",
+          "evidence": "including Pandas",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "matplotlib",
+          "evidence": "including matplotlib",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "YAML",
+          "evidence": "Familiarity with YAML",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CSV",
+          "evidence": "Familiarity with CSV",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "REST APIs",
+          "evidence": "Familiarity with REST APIs",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Podman",
+          "evidence": "Basic understanding of containers such as Podman",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Basic understanding of containers such as Kubernetes",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "GitLab CI",
+          "evidence": "CI systems such as GitLab CI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Jenkins",
+          "evidence": "CI systems such as Jenkins",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Buildkite",
+          "evidence": "CI systems such as Buildkite",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "unittest",
+          "evidence": "Test frameworks such as unittest",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GoogleTest",
+          "evidence": "Test frameworks such as GoogleTest",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Robot Framework",
+          "evidence": "Test frameworks such as Robot Framework",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Helm",
+          "evidence": "Kubernetes, Helm, or other infrastructure-as-code tools",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "CI/CD",
+        "DevOps",
+        "DevSecOps"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Prometheus",
+          "evidence": "Exposure to logging and monitoring tools such such as the ELK stack, Prometheus, or Grafana",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "APIs",
+        "Databases",
+        "ERP",
+        "MBSE",
+        "MES",
+        "PLM"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": 0,
+          "predicted": 5
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    }
+  ]
+}

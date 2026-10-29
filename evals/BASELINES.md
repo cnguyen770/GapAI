@@ -60,3 +60,49 @@ Results: `results/20261022T234945Z_groq_openai-gpt-oss-20b_v1.json`,
 8. One worked example.
 
 Bump `PROMPT_VERSION` to v2 with the prompt change.
+
+## Held-out results (10 postings x 3 runs)
+
+| Metric | Groq v1 | Groq v2 | qwen v1 | qwen v2 |
+|---|---|---|---|---|
+| Skill F1 | 0.726 (0.713-0.733) | 0.850 (0.848-0.852) | 0.521 (0.504-0.550) | 0.683 (0.681-0.683) |
+| Skill precision | 0.636 | 0.869 | 0.486 | 0.602 |
+| Skill recall | 0.845 | 0.832 | 0.561 | 0.788 |
+| Strict F1 (name + category) | 0.708 | 0.848 | 0.408 | 0.502 |
+| Category accuracy | 0.975 | 0.997 | 0.783 | 0.736 |
+| Years accuracy | 0.90 | 0.90 | 1.00 | 1.00 |
+| Degree accuracy | 1.00 | 0.90 | 1.00 | 1.00 |
+| Clearance accuracy | 0.733 | 1.00 | 0.90 | 0.90 |
+| Role type accuracy | 0.50 | 0.867 | 0.50 | 0.70 |
+| Mean request latency | 1.23 s (n=30) | 1.22 s (n=30) | 10.0 s (n=30) | 9.2 s (n=30) |
+
+Results: `results/20261029T044050Z_groq_openai-gpt-oss-20b_v1.json`,
+`results/20261029T045210Z_groq_openai-gpt-oss-20b_v2.json`,
+`results/20261029T050157Z_ollama_qwen2.5-7b_v1.json`,
+`results/20261029T051843Z_ollama_qwen2.5-7b_v2.json`.
+
+All four runs were fresh (0 cached responses, 0 failures), so the latency figures cover every
+request. The Groq figures are the re-measurement promised above.
+
+- **Held-out was not used for tuning.** Prompt v2 was written and tuned on dev only; these runs
+  were made after v2 was fixed and no prompt or label was changed because of them.
+- **Small sample.** Held-out has 10 postings, so one posting is 10% of every per-posting field
+  metric (years, degree, clearance, role type). A 0.10 move is one posting.
+- **Clearance is only meaningful here.** All 20 dev labels are `"none"`; the 3 postings that mention
+  a clearance (`"ability_to_obtain"`) are all in held-out. Groq v2's 1.00 is the first clearance
+  number that tests anything.
+
+## Known issues
+
+- **Groq v2 degree regression on one held-out posting.** `astera-applied-ai` is labeled
+  `bachelors`; v2 predicts `unspecified` on all 3 runs (v1 got it right). That one posting is the
+  whole drop from 1.00 to 0.90.
+- **"APIs" predicted as "backend APIs" or "business APIs".** The labeled skill `APIs` gets a
+  qualified name instead (`backend APIs` on `amplitude-swe1`, `business APIs` on
+  `astera-applied-ai` under v1). Under Groq v2, `APIs` recall on held-out is 0.00 (support 3).
+  The normalizer does not map these to `APIs`.
+- **qwen category accuracy drops under v2.** Held-out 0.783 to 0.736, dev 0.769 to 0.754, while
+  skill F1 improves. This is why qwen's strict F1 gains less than its skill F1.
+- **Groq CI/CD and Agile recall drop on dev under v2.** CI/CD 0.78 to 0.56 (support 9), Agile 0.50
+  to 0.17 (support 4). Likely a side effect of the v2 "no concepts" rule. Any fix must be tuned on
+  dev only.

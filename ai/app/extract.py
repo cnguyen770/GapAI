@@ -1,6 +1,6 @@
 """Extract validated skills/requirements from a job posting.
 
-CLI: python -m app.extract <file> [--provider groq|ollama]
+CLI: python -m app.extract <file> [--provider groq|ollama] [--prompt-version v1|v2]
 """
 
 import argparse
@@ -15,8 +15,9 @@ from pydantic import ValidationError
 from app.config import get_settings
 from app.llm import PROVIDERS, LLMError, LLMProvider, get_provider
 from app.prompts import (
-    EXTRACTION_SYSTEM_PROMPT,
     PROMPT_VERSION,
+    PROMPT_VERSIONS,
+    extraction_system_prompt,
     extraction_user_prompt,
     retry_user_prompt,
 )
@@ -126,7 +127,10 @@ def _add(total: int | None, value: int | None) -> int | None:
     return (total or 0) + value
 
 
-def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
+def extract(
+    posting_text: str, provider: LLMProvider, prompt_version: str = PROMPT_VERSION
+) -> ExtractionRun:
+    system_prompt = extraction_system_prompt(prompt_version)
     schema = extraction_json_schema()
     user_prompt = extraction_user_prompt(posting_text)
     wall_ms = 0
@@ -136,7 +140,7 @@ def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
     last_error = ""
 
     for attempt in range(MAX_VALIDATION_RETRIES + 1):
-        response = provider.complete_json(EXTRACTION_SYSTEM_PROMPT, user_prompt, schema)
+        response = provider.complete_json(system_prompt, user_prompt, schema)
         wall_ms += response.wall_ms if response.wall_ms is not None else response.latency_ms
         input_tokens = _add(input_tokens, response.input_tokens)
         output_tokens = _add(output_tokens, response.output_tokens)
@@ -154,7 +158,7 @@ def extract(posting_text: str, provider: LLMProvider) -> ExtractionRun:
             extraction=normalize_extraction(checked),
             provider=response.provider,
             model=model,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=prompt_version,
             latency_ms=response.latency_ms,
             wall_ms=wall_ms,
             input_tokens=input_tokens,
@@ -203,6 +207,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.extract", description=__doc__)
     parser.add_argument("file", type=Path, help="text file containing the job posting")
     parser.add_argument("--provider", choices=PROVIDERS, default="groq")
+    parser.add_argument("--prompt-version", choices=PROMPT_VERSIONS, default=PROMPT_VERSION)
     args = parser.parse_args(argv)
 
     try:
@@ -216,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         provider = get_provider(args.provider, get_settings())
-        run = extract(posting_text, provider)
+        run = extract(posting_text, provider, args.prompt_version)
     except (LLMError, ExtractionError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

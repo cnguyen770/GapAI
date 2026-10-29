@@ -257,7 +257,7 @@ def test_run_cli_with_fake_provider(tmp_path, capsys):
 
     results = sorted((evals_dir / "results").glob("*.json"))
     assert len(results) == 1
-    assert results[0].name.endswith("_fake_fake-model-1_v1.json")
+    assert results[0].name.endswith("_fake_fake-model-1_v2.json")
     result = json.loads(results[0].read_text())
     assert result["postings"] == ["p1", "p2"]
     assert result["cached_responses"] == 0

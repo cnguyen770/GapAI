@@ -24,7 +24,7 @@ from app.llm import (
     SchemaValidationError,
     get_provider,
 )
-from app.prompts import PROMPT_VERSION
+from app.prompts import PROMPT_VERSION, PROMPT_VERSIONS
 from app.schemas import PostingExtraction
 from app.skills import normalize_extraction
 
@@ -46,17 +46,22 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--split", choices=("dev", "heldout"), default="dev")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--prompt-version", choices=PROMPT_VERSIONS, default=PROMPT_VERSION)
     return parser
 
 
 def run_extraction(
-    provider: LLMProvider, cache: ResponseCache, posting_text: str, run: int
+    provider: LLMProvider,
+    cache: ResponseCache,
+    posting_text: str,
+    run: int,
+    prompt_version: str = PROMPT_VERSION,
 ) -> tuple[dict, bool]:
-    key = cache_key(provider.name, provider.model, PROMPT_VERSION, posting_text, run)
+    key = cache_key(provider.name, provider.model, prompt_version, posting_text, run)
     cached = cache.get(key)
     if cached is not None:
         return cached, True
-    result = extract(posting_text, provider)
+    result = extract(posting_text, provider, prompt_version)
     record = {
         "raw_text": result.raw_text,
         "raw_extraction": result.raw_extraction.model_dump(),
@@ -324,7 +329,9 @@ def main(
         errors: dict[str, dict] = {}
         for label in labels:
             try:
-                record, cached = run_extraction(provider, cache, texts[label.id], run)
+                record, cached = run_extraction(
+                    provider, cache, texts[label.id], run, args.prompt_version
+                )
             except (ExtractionError, LLMError) as exc:
                 failure = _failure(exc, label.id)
                 failures[failure["error_type"]] += 1
@@ -388,7 +395,7 @@ def main(
         "date": now.isoformat(timespec="seconds"),
         "provider": provider.name,
         "model": provider.model,
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": args.prompt_version,
         "split": args.split,
         "runs": args.runs,
         "postings": [label.id for label in labels],
@@ -418,7 +425,7 @@ def main(
     results_dir = evals_dir / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
-    name = f"{stamp}_{_slug(provider.name)}_{_slug(provider.model)}_{_slug(PROMPT_VERSION)}"
+    name = f"{stamp}_{_slug(provider.name)}_{_slug(provider.model)}_{_slug(args.prompt_version)}"
     out_path = results_dir / f"{name}.json"
     out_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     append_summary(results_dir / "summary.md", result)

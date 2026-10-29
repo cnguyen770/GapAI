@@ -1,0 +1,2233 @@
+{
+  "date": "2026-10-29T05:18:43+00:00",
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "prompt_version": "v2",
+  "split": "heldout",
+  "runs": 3,
+  "postings": [
+    "abnormal-data-platform",
+    "amplitude-swe1",
+    "astera-applied-ai",
+    "clear-sde1",
+    "d3-backend-new-grad",
+    "otter-frontend-ng",
+    "redhat-associate-swe",
+    "shieldai-factory",
+    "sierraspace-devops",
+    "trueanomaly-digital-eng"
+  ],
+  "total_extractions": 30,
+  "cached_responses": 0,
+  "failures": 0,
+  "failures_by_type": {
+    "schema": 0,
+    "error": 0
+  },
+  "provider_stats": {
+    "attempts": 30,
+    "schema_failures": 0,
+    "schema_retries": 0,
+    "repaired": 0,
+    "rate_limited": 0,
+    "rate_limit_waits": 0,
+    "rate_limit_wait_s": 0.0,
+    "pacing_waits": 0,
+    "pacing_wait_s": 0.0,
+    "schema_failures_pct": 0.0,
+    "repaired_pct": 0.0
+  },
+  "metrics": {
+    "skill_precision": {
+      "mean": 0.6022748905387397,
+      "min": 0.6019417475728155,
+      "max": 0.6029411764705882
+    },
+    "skill_recall": {
+      "mean": 0.7876857749469215,
+      "min": 0.7834394904458599,
+      "max": 0.7898089171974523
+    },
+    "skill_f1": {
+      "mean": 0.6826105425954331,
+      "min": 0.6814404432132964,
+      "max": 0.6831955922865014
+    },
+    "strict_precision": {
+      "mean": 0.443191192334539,
+      "min": 0.441747572815534,
+      "max": 0.44607843137254904
+    },
+    "strict_recall": {
+      "mean": 0.5796178343949044,
+      "min": 0.5796178343949044,
+      "max": 0.5796178343949044
+    },
+    "strict_f1": {
+      "mean": 0.5023033151967929,
+      "min": 0.5013774104683195,
+      "max": 0.5041551246537396
+    },
+    "category_accuracy": {
+      "mean": 0.7358597779526183,
+      "min": 0.7338709677419355,
+      "max": 0.7398373983739838
+    },
+    "min_years_experience_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "degree_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "clearance_accuracy": {
+      "mean": 0.9,
+      "min": 0.9,
+      "max": 0.9
+    },
+    "role_type_accuracy": {
+      "mean": 0.6999999999999998,
+      "min": 0.7,
+      "max": 0.7
+    }
+  },
+  "per_skill": {
+    "APIs": {
+      "support": 3,
+      "precision": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "AWS": {
+      "support": 7,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.7142857142857143,
+        "min": 0.7142857142857143,
+        "max": 0.7142857142857143
+      }
+    },
+    "Azure": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "CI/CD": {
+      "support": 4,
+      "precision": {
+        "mean": 0.8666666666666667,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Docker": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      }
+    },
+    "GCP": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      }
+    },
+    "Git": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "GitLab CI": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "Kubernetes": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Linux": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      }
+    },
+    "PostgreSQL": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Python": {
+      "support": 8,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "TypeScript": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "repaired_postings": 0,
+  "request_latency_ms": {
+    "mean": 9164.9,
+    "p50": 8339.0,
+    "count": 30
+  },
+  "wall_ms_per_posting": {
+    "mean": 9164.9,
+    "p50": 8339.0,
+    "count": 30
+  },
+  "eval_wall_s": 275.029,
+  "avg_input_tokens": 1632.2,
+  "avg_output_tokens": 588.5333333333333,
+  "total_retries": 0,
+  "top_false_positives": [
+    [
+      "Debugging",
+      6
+    ],
+    [
+      "Testing",
+      6
+    ],
+    [
+      "Cloud",
+      6
+    ],
+    [
+      "Distributed Systems",
+      6
+    ],
+    [
+      "Clean Code",
+      3
+    ],
+    [
+      "Large-scale Systems",
+      3
+    ],
+    [
+      "Backend APIs",
+      3
+    ],
+    [
+      "Adoption Measurement",
+      3
+    ],
+    [
+      "Agent-Based Applications",
+      3
+    ],
+    [
+      "Agentic Systems",
+      3
+    ]
+  ],
+  "top_false_negatives": [
+    [
+      "AI Agents",
+      6
+    ],
+    [
+      "LLMs",
+      6
+    ],
+    [
+      "AWS",
+      6
+    ],
+    [
+      "GCP",
+      6
+    ],
+    [
+      "APIs",
+      3
+    ],
+    [
+      "Cloud",
+      3
+    ],
+    [
+      "RAG",
+      3
+    ],
+    [
+      "Docker",
+      3
+    ],
+    [
+      "JavaScript",
+      3
+    ],
+    [
+      "Node.js",
+      3
+    ]
+  ],
+  "per_run": [
+    {
+      "run": 1,
+      "metrics": {
+        "skill_precision": 0.6029411764705882,
+        "skill_recall": 0.7834394904458599,
+        "skill_f1": 0.6814404432132964,
+        "strict_precision": 0.44607843137254904,
+        "strict_recall": 0.5796178343949044,
+        "strict_f1": 0.5041551246537396,
+        "category_accuracy": 0.7398373983739838,
+        "min_years_experience_accuracy": 1.0,
+        "degree_accuracy": 1.0,
+        "clearance_accuracy": 0.9,
+        "role_type_accuracy": 0.7
+      }
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "skill_precision": 0.6019417475728155,
+        "skill_recall": 0.7898089171974523,
+        "skill_f1": 0.6831955922865014,
+        "strict_precision": 0.441747572815534,
+        "strict_recall": 0.5796178343949044,
+        "strict_f1": 0.5013774104683195,
+        "category_accuracy": 0.7338709677419355,
+        "min_years_experience_accuracy": 1.0,
+        "degree_accuracy": 1.0,
+        "clearance_accuracy": 0.9,
+        "role_type_accuracy": 0.7
+      }
+    },
+    {
+      "run": 3,
+      "metrics": {
+        "skill_precision": 0.6019417475728155,
+        "skill_recall": 0.7898089171974523,
+        "skill_f1": 0.6831955922865014,
+        "strict_precision": 0.441747572815534,
+        "strict_recall": 0.5796178343949044,
+        "strict_f1": 0.5013774104683195,
+        "category_accuracy": 0.7338709677419355,
+        "min_years_experience_accuracy": 1.0,
+        "degree_accuracy": 1.0,
+        "clearance_accuracy": 0.9,
+        "role_type_accuracy": 0.7
+      }
+    }
+  ],
+  "per_posting": [
+    {
+      "id": "abnormal-data-platform",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Clean Code",
+        "Debugging",
+        "Large-scale Systems",
+        "Testing"
+      ],
+      "false_negatives": [
+        "GenAI"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Airflow",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DynamoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Flink",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kafka",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kinesis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenSearch",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "RocksDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "data",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "PostgreSQL",
+          "evidence": "Tech Stack: PostgreSQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenSearch",
+          "evidence": "Tech Stack: OpenSearch",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redis",
+          "evidence": "Tech Stack: Redis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "RocksDB",
+          "evidence": "Tech Stack: RocksDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DynamoDB",
+          "evidence": "Tech Stack: DynamoDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kafka",
+          "evidence": "Tech Stack: Kafka",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Spark",
+          "evidence": "Tech Stack: Spark",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Airflow",
+          "evidence": "Tech Stack: Airflow",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Tech Stack: DBT",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "AWS",
+          "evidence": "Tech Stack: AWS",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Databricks",
+          "evidence": "Tech Stack: Databricks",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kinesis",
+          "evidence": "Tech Stack: Kinesis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Flink",
+          "evidence": "Tech Stack: Flink",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Backend APIs"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "LLMs"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "SQL",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Adoption Measurement",
+        "Agent-Based Applications",
+        "Agentic Systems",
+        "Business APIs",
+        "Cloud Development Environments",
+        "Copilots",
+        "Dashboards",
+        "Data",
+        "Data Handling",
+        "Debugging",
+        "Enterprise Tools",
+        "Evaluation Methods",
+        "Failure Mode Analysis",
+        "Full-Stack Software",
+        "Internal Knowledge Systems",
+        "LLM-Based Applications",
+        "Machine Learning",
+        "Metrics-Driven Improvement",
+        "Retrieval Systems",
+        "Testing",
+        "Workflow Automation"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Cloud",
+        "LLMs",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "Cloud",
+        "Collaborative Mindset",
+        "Comfort with Ambiguity",
+        "Distributed Systems",
+        "Driving Work Independently",
+        "Making Sound Tradeoffs",
+        "Measurable Customer and Business Impact",
+        "Modern Software Architecture",
+        "Strong Communication Skills"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Docker"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Java",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Distributed Systems",
+        "Domain Registries",
+        "JavaScript/Node.js"
+      ],
+      "false_negatives": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "debugging"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Bug Reporting",
+        "GCE",
+        "Open Source",
+        "Quality Assurance",
+        "Test Cases",
+        "Test Framework",
+        "Test Tooling"
+      ],
+      "false_negatives": [
+        "Agile",
+        "GCP",
+        "UNIX"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Automated testing",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI-assisted development",
+        "Design of Experiments",
+        "GenAI",
+        "Monte Carlo testing",
+        "Python logging",
+        "agentic workflows",
+        "autonomous systems",
+        "command-line tools",
+        "data analysis",
+        "developer productivity tooling",
+        "distributed computing",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "parallelism",
+        "parameter sweeps",
+        "robotics",
+        "rosbag",
+        "simulation",
+        "simulation logs",
+        "software testing",
+        "tail",
+        "telemetry"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "C++",
+        "Linux",
+        "Plotly",
+        "SciPy"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Buildkite",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "CI/CD",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "GitHub Actions",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GitLab CI",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GoogleTest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Helm",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Jenkins",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "jq",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "pytest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Ray",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Robot Framework",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "ROS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "ROS 2",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "tcpdump",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "unittest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Wireshark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "ability_to_obtain",
+          "predicted": "active_required"
+        },
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "devops_infra"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "JSON",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "YAML",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CSV",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "REST APIs",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "ROS",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "ROS 2",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "rosbag",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "telemetry",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "network diagnostics",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "simulation logs",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "CMake or Conan",
+        "ELK stack, Prometheus, or Grafana",
+        "Terraform or Ansible",
+        "clean, maintainable code",
+        "security and software development best practices",
+        "teamwork"
+      ],
+      "false_negatives": [
+        "Ansible",
+        "Azure",
+        "CMake",
+        "Conan",
+        "DevOps",
+        "DevSecOps",
+        "ELK Stack",
+        "GCP",
+        "GitHub Actions",
+        "GitLab CI",
+        "Grafana",
+        "Prometheus",
+        "Terraform"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Bash",
+          "evidence": "Basic proficiency in scripting languages such as Bash",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "CI/CD",
+          "evidence": "Basic proficiency in CI/CD concepts and tools such as GitHub Actions or GitLab CI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Linux",
+          "evidence": "Basic familiarity with Linux environments",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "distributed-systems concepts",
+        "requirements/ALM",
+        "testing practices",
+        "web application fundamentals"
+      ],
+      "false_negatives": [
+        "AWS"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "abnormal-data-platform",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "CI/CD",
+        "Clean Code",
+        "Debugging",
+        "Large-scale Systems",
+        "Testing"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [
+        {
+          "skill": "Airflow",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DynamoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Flink",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kafka",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kinesis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenSearch",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "RocksDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "data",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "PostgreSQL",
+          "evidence": "Tech Stack: PostgreSQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenSearch",
+          "evidence": "Tech Stack: OpenSearch",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redis",
+          "evidence": "Tech Stack: Redis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "RocksDB",
+          "evidence": "Tech Stack: RocksDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DynamoDB",
+          "evidence": "Tech Stack: DynamoDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kafka",
+          "evidence": "Tech Stack: Kafka",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Spark",
+          "evidence": "Tech Stack: Spark",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Airflow",
+          "evidence": "Tech Stack: Airflow",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Tech Stack: DBT",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "AWS",
+          "evidence": "Tech Stack: AWS",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Databricks",
+          "evidence": "Tech Stack: Databricks",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kinesis",
+          "evidence": "Tech Stack: Kinesis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Flink",
+          "evidence": "Tech Stack: Flink",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Backend APIs"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "LLMs"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "SQL",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "ml_ai"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Adoption Measurement",
+        "Agent-Based Applications",
+        "Agentic Systems",
+        "Business APIs",
+        "Cloud Development Environments",
+        "Copilots",
+        "Dashboards",
+        "Data",
+        "Data Handling",
+        "Debugging",
+        "Enterprise Tools",
+        "Evaluation Methods",
+        "Failure Mode Analysis",
+        "Full-Stack Software",
+        "Internal Knowledge Systems",
+        "LLM-Based Applications",
+        "Machine Learning",
+        "Metrics-Driven Improvement",
+        "Retrieval Systems",
+        "Testing",
+        "Workflow Automation"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Cloud",
+        "LLMs",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "Cloud",
+        "Collaborative Mindset",
+        "Comfort with Ambiguity",
+        "Distributed Systems",
+        "Driving Work Independently",
+        "Making Sound Tradeoffs",
+        "Measurable Customer and Business Impact",
+        "Modern Software Architecture",
+        "Strong Communication Skills"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Docker"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Java",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Distributed Systems",
+        "Domain Registries",
+        "JavaScript/Node.js"
+      ],
+      "false_negatives": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "debugging"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Bug Reporting",
+        "GCE",
+        "Open Source",
+        "Quality Assurance",
+        "Test Cases",
+        "Test Framework",
+        "Test Tooling"
+      ],
+      "false_negatives": [
+        "Agile",
+        "GCP",
+        "UNIX"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Automated testing",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI-assisted development",
+        "Design of Experiments",
+        "GenAI",
+        "Monte Carlo testing",
+        "Python logging",
+        "agentic workflows",
+        "autonomous systems",
+        "command-line tools",
+        "data analysis",
+        "developer productivity tooling",
+        "distributed computing",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "parallelism",
+        "parameter sweeps",
+        "robotics",
+        "rosbag",
+        "simulation",
+        "simulation logs",
+        "software testing",
+        "tail",
+        "telemetry"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "C++",
+        "Linux",
+        "Plotly",
+        "SciPy"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Buildkite",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "CI/CD",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "GitHub Actions",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GitLab CI",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GoogleTest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Helm",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Jenkins",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "jq",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "pytest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Ray",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Robot Framework",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "ROS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "ROS 2",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "tcpdump",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "unittest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Wireshark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "ability_to_obtain",
+          "predicted": "active_required"
+        },
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "devops_infra"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "JSON",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "YAML",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CSV",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "REST APIs",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "ROS",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "ROS 2",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "rosbag",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "telemetry",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "network diagnostics",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "simulation logs",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "CMake or Conan",
+        "ELK stack, Prometheus, or Grafana",
+        "Terraform or Ansible",
+        "clean, maintainable code",
+        "security and software development best practices",
+        "teamwork"
+      ],
+      "false_negatives": [
+        "Ansible",
+        "Azure",
+        "CMake",
+        "Conan",
+        "DevOps",
+        "DevSecOps",
+        "ELK Stack",
+        "GCP",
+        "GitHub Actions",
+        "GitLab CI",
+        "Grafana",
+        "Prometheus",
+        "Terraform"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Bash",
+          "evidence": "Basic proficiency in scripting languages such as Bash",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "CI/CD",
+          "evidence": "Basic proficiency in CI/CD concepts and tools such as GitHub Actions or GitLab CI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Linux",
+          "evidence": "Basic familiarity with Linux environments",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "distributed-systems concepts",
+        "requirements/ALM",
+        "testing practices",
+        "web application fundamentals"
+      ],
+      "false_negatives": [
+        "AWS"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "abnormal-data-platform",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "CI/CD",
+        "Clean Code",
+        "Debugging",
+        "Large-scale Systems",
+        "Testing"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [
+        {
+          "skill": "Airflow",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "dbt",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "DynamoDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Flink",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kafka",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Kinesis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenSearch",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "PostgreSQL",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Redis",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "RocksDB",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Spark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "data",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "PostgreSQL",
+          "evidence": "Tech Stack: PostgreSQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OpenSearch",
+          "evidence": "Tech Stack: OpenSearch",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Redis",
+          "evidence": "Tech Stack: Redis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "RocksDB",
+          "evidence": "Tech Stack: RocksDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DynamoDB",
+          "evidence": "Tech Stack: DynamoDB",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kafka",
+          "evidence": "Tech Stack: Kafka",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Spark",
+          "evidence": "Tech Stack: Spark",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Airflow",
+          "evidence": "Tech Stack: Airflow",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Tech Stack: DBT",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "AWS",
+          "evidence": "Tech Stack: AWS",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Databricks",
+          "evidence": "Tech Stack: Databricks",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kinesis",
+          "evidence": "Tech Stack: Kinesis",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Flink",
+          "evidence": "Tech Stack: Flink",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "amplitude-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Backend APIs"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "APIs",
+        "LLMs"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "SQL",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "fullstack",
+          "predicted": "ml_ai"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "astera-applied-ai",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Adoption Measurement",
+        "Agent-Based Applications",
+        "Agentic Systems",
+        "Business APIs",
+        "Cloud Development Environments",
+        "Copilots",
+        "Dashboards",
+        "Data",
+        "Data Handling",
+        "Debugging",
+        "Enterprise Tools",
+        "Evaluation Methods",
+        "Failure Mode Analysis",
+        "Full-Stack Software",
+        "Internal Knowledge Systems",
+        "LLM-Based Applications",
+        "Machine Learning",
+        "Metrics-Driven Improvement",
+        "Retrieval Systems",
+        "Testing",
+        "Workflow Automation"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Cloud",
+        "LLMs",
+        "RAG"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "GenAI",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "clear-sde1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "Cloud",
+        "Collaborative Mindset",
+        "Comfort with Ambiguity",
+        "Distributed Systems",
+        "Driving Work Independently",
+        "Making Sound Tradeoffs",
+        "Measurable Customer and Business Impact",
+        "Modern Software Architecture",
+        "Strong Communication Skills"
+      ],
+      "false_negatives": [
+        "AWS",
+        "Docker"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Java",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "d3-backend-new-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Distributed Systems",
+        "Domain Registries",
+        "JavaScript/Node.js"
+      ],
+      "false_negatives": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "otter-frontend-ng",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "debugging"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "redhat-associate-swe",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Bug Reporting",
+        "GCE",
+        "Open Source",
+        "Quality Assurance",
+        "Test Cases",
+        "Test Framework",
+        "Test Tooling"
+      ],
+      "false_negatives": [
+        "Agile",
+        "GCP",
+        "UNIX"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Automated testing",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "shieldai-factory",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI-assisted development",
+        "Design of Experiments",
+        "GenAI",
+        "Monte Carlo testing",
+        "Python logging",
+        "agentic workflows",
+        "autonomous systems",
+        "command-line tools",
+        "data analysis",
+        "developer productivity tooling",
+        "distributed computing",
+        "grep",
+        "journalctl",
+        "network diagnostics",
+        "parallelism",
+        "parameter sweeps",
+        "robotics",
+        "rosbag",
+        "simulation",
+        "simulation logs",
+        "software testing",
+        "tail",
+        "telemetry"
+      ],
+      "false_negatives": [
+        "Automated testing",
+        "C++",
+        "Linux",
+        "Plotly",
+        "SciPy"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "Buildkite",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "CI/CD",
+          "expected": "required",
+          "predicted": "preferred"
+        },
+        {
+          "skill": "GitHub Actions",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GitLab CI",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "GoogleTest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Helm",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Jenkins",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "jq",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "pytest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Ray",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Robot Framework",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "ROS",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "ROS 2",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "tcpdump",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Terraform",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "unittest",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "Wireshark",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "ability_to_obtain",
+          "predicted": "active_required"
+        },
+        "role_type": {
+          "expected": "qa_test",
+          "predicted": "devops_infra"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "JSON",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "YAML",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CSV",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "REST APIs",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "ROS",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "ROS 2",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "rosbag",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "telemetry",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "network diagnostics",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "simulation logs",
+          "evidence": "Exposure to automated testing, CI/CD, simulation, robotics, data pipelines, or developer tooling",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "sierraspace-devops",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "CMake or Conan",
+        "ELK stack, Prometheus, or Grafana",
+        "Terraform or Ansible",
+        "clean, maintainable code",
+        "security and software development best practices",
+        "teamwork"
+      ],
+      "false_negatives": [
+        "Ansible",
+        "Azure",
+        "CMake",
+        "Conan",
+        "DevOps",
+        "DevSecOps",
+        "ELK Stack",
+        "GCP",
+        "GitHub Actions",
+        "GitLab CI",
+        "Grafana",
+        "Prometheus",
+        "Terraform"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Bash",
+          "evidence": "Basic proficiency in scripting languages such as Bash",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "CI/CD",
+          "evidence": "Basic proficiency in CI/CD concepts and tools such as GitHub Actions or GitLab CI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Linux",
+          "evidence": "Basic familiarity with Linux environments",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "trueanomaly-digital-eng",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Cloud",
+        "distributed-systems concepts",
+        "requirements/ALM",
+        "testing practices",
+        "web application fundamentals"
+      ],
+      "false_negatives": [
+        "AWS"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    }
+  ]
+}

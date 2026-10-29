@@ -1,0 +1,2449 @@
+{
+  "date": "2026-10-29T04:32:23+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt_version": "v2",
+  "split": "dev",
+  "runs": 3,
+  "postings": [
+    "affirm-early-career-sf",
+    "affirm-swe1-search",
+    "authentic-new-grad",
+    "axon-swe1",
+    "gm-ml-systems-early",
+    "humaninterest-swe1",
+    "idme-dev-portal",
+    "instabase-early-careers",
+    "instalily-swe1",
+    "mastercard-swe1",
+    "muon-entry",
+    "nuro-routing",
+    "perpay-new-grad",
+    "purestorage-swe-grad",
+    "relativity-ai-swe1",
+    "relativity-factory-platform",
+    "sirenopt-cpp-systems",
+    "tandem-test-eng1",
+    "taxrise-junior-dev",
+    "twitch-swe1"
+  ],
+  "total_extractions": 60,
+  "cached_responses": 60,
+  "failures": 0,
+  "failures_by_type": {
+    "schema": 0,
+    "error": 0
+  },
+  "provider_stats": {
+    "attempts": 0,
+    "schema_failures": 0,
+    "schema_retries": 0,
+    "repaired": 0,
+    "rate_limited": 0,
+    "rate_limit_waits": 0,
+    "rate_limit_wait_s": 0.0,
+    "pacing_waits": 0,
+    "pacing_wait_s": 0.0,
+    "schema_failures_pct": null,
+    "repaired_pct": null
+  },
+  "metrics": {
+    "skill_precision": {
+      "mean": 0.8511798792379529,
+      "min": 0.7978723404255319,
+      "max": 0.8801652892561983
+    },
+    "skill_recall": {
+      "mean": 0.8642951251646904,
+      "min": 0.841897233201581,
+      "max": 0.8893280632411067
+    },
+    "skill_f1": {
+      "mean": 0.8567511507825021,
+      "min": 0.8411214953271028,
+      "max": 0.8685258964143426
+    },
+    "strict_precision": {
+      "mean": 0.8384601061770086,
+      "min": 0.7801418439716312,
+      "max": 0.8677685950413223
+    },
+    "strict_recall": {
+      "mean": 0.8511198945981554,
+      "min": 0.8300395256916996,
+      "max": 0.8695652173913043
+    },
+    "strict_f1": {
+      "mean": 0.8438241746504024,
+      "min": 0.822429906542056,
+      "max": 0.8605577689243028
+    },
+    "category_accuracy": {
+      "mean": 0.9848396529363063,
+      "min": 0.9777777777777777,
+      "max": 0.9908256880733946
+    },
+    "min_years_experience_accuracy": {
+      "mean": 0.9333333333333332,
+      "min": 0.9,
+      "max": 0.95
+    },
+    "degree_accuracy": {
+      "mean": 0.9166666666666666,
+      "min": 0.9,
+      "max": 0.95
+    },
+    "clearance_accuracy": {
+      "mean": 0.9333333333333332,
+      "min": 0.9,
+      "max": 0.95
+    },
+    "role_type_accuracy": {
+      "mean": 0.85,
+      "min": 0.85,
+      "max": 0.85
+    }
+  },
+  "per_skill": {
+    "AI Coding Tools": {
+      "support": 5,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.4,
+        "max": 1.0
+      }
+    },
+    "AWS": {
+      "support": 7,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Agile": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.16666666666666666,
+        "min": 0.0,
+        "max": 0.25
+      }
+    },
+    "Algorithms": {
+      "support": 12,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "C#": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "C++": {
+      "support": 6,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "CI/CD": {
+      "support": 9,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5555555555555556,
+        "min": 0.5555555555555556,
+        "max": 0.5555555555555556
+      }
+    },
+    "Cloud": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.8888888888888888,
+        "min": 0.6666666666666666,
+        "max": 1.0
+      }
+    },
+    "Data Structures": {
+      "support": 12,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "GCP": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "Git": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Go": {
+      "support": 8,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Java": {
+      "support": 7,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "JavaScript": {
+      "support": 8,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Kotlin": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Kubernetes": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "LLMs": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5555555555555555,
+        "min": 0.3333333333333333,
+        "max": 0.6666666666666666
+      }
+    },
+    "Microservices": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5555555555555555,
+        "min": 0.3333333333333333,
+        "max": 0.6666666666666666
+      }
+    },
+    "PostgreSQL": {
+      "support": 4,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "Python": {
+      "support": 14,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "REST APIs": {
+      "support": 5,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.7333333333333334,
+        "min": 0.6,
+        "max": 0.8
+      }
+    },
+    "React": {
+      "support": 10,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "SQL": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.7777777777777777,
+        "min": 0.6666666666666666,
+        "max": 1.0
+      }
+    },
+    "TypeScript": {
+      "support": 10,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.9,
+        "min": 0.9,
+        "max": 0.9
+      }
+    },
+    "Unit testing": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 0.5555555555555555,
+        "min": 0.3333333333333333,
+        "max": 0.6666666666666666
+      }
+    },
+    "gRPC": {
+      "support": 3,
+      "precision": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recall": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "repaired_postings": 0,
+  "request_latency_ms": {
+    "mean": 1162.0,
+    "p50": 1041.0,
+    "count": 60
+  },
+  "wall_ms_per_posting": {
+    "mean": 18264.316666666666,
+    "p50": 1322.5,
+    "count": 60
+  },
+  "eval_wall_s": 0.042,
+  "avg_input_tokens": 1939.1,
+  "avg_output_tokens": 651.0333333333333,
+  "total_retries": 0,
+  "top_false_positives": [
+    [
+      "relational databases",
+      4
+    ],
+    [
+      "Advanced Algorithms",
+      3
+    ],
+    [
+      "Autonomous Systems",
+      3
+    ],
+    [
+      "Distributed Systems",
+      3
+    ],
+    [
+      "Mathematical Optimization",
+      3
+    ],
+    [
+      "Operating Systems",
+      3
+    ],
+    [
+      "Orbital Mechanics",
+      3
+    ],
+    [
+      "Programming",
+      3
+    ],
+    [
+      "Robotics",
+      3
+    ],
+    [
+      "Robots",
+      3
+    ]
+  ],
+  "top_false_negatives": [
+    [
+      "CI/CD",
+      12
+    ],
+    [
+      "Agile",
+      10
+    ],
+    [
+      "AI Agents",
+      6
+    ],
+    [
+      "AI Coding Tools",
+      5
+    ],
+    [
+      "LLMs",
+      4
+    ],
+    [
+      "RAG",
+      4
+    ],
+    [
+      "Microservices",
+      4
+    ],
+    [
+      "Unit testing",
+      4
+    ],
+    [
+      "REST APIs",
+      4
+    ],
+    [
+      "TDD",
+      3
+    ]
+  ],
+  "per_run": [
+    {
+      "run": 1,
+      "metrics": {
+        "skill_precision": 0.8755020080321285,
+        "skill_recall": 0.8616600790513834,
+        "skill_f1": 0.8685258964143426,
+        "strict_precision": 0.8674698795180723,
+        "strict_recall": 0.8537549407114624,
+        "strict_f1": 0.8605577689243028,
+        "category_accuracy": 0.9908256880733946,
+        "min_years_experience_accuracy": 0.95,
+        "degree_accuracy": 0.95,
+        "clearance_accuracy": 0.9,
+        "role_type_accuracy": 0.85
+      }
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "skill_precision": 0.8801652892561983,
+        "skill_recall": 0.841897233201581,
+        "skill_f1": 0.8606060606060606,
+        "strict_precision": 0.8677685950413223,
+        "strict_recall": 0.8300395256916996,
+        "strict_f1": 0.8484848484848485,
+        "category_accuracy": 0.9859154929577465,
+        "min_years_experience_accuracy": 0.9,
+        "degree_accuracy": 0.9,
+        "clearance_accuracy": 0.95,
+        "role_type_accuracy": 0.85
+      }
+    },
+    {
+      "run": 3,
+      "metrics": {
+        "skill_precision": 0.7978723404255319,
+        "skill_recall": 0.8893280632411067,
+        "skill_f1": 0.8411214953271028,
+        "strict_precision": 0.7801418439716312,
+        "strict_recall": 0.8695652173913043,
+        "strict_f1": 0.822429906542056,
+        "category_accuracy": 0.9777777777777777,
+        "min_years_experience_accuracy": 0.95,
+        "degree_accuracy": 0.9,
+        "clearance_accuracy": 0.95,
+        "role_type_accuracy": 0.85
+      }
+    }
+  ],
+  "per_posting": [
+    {
+      "id": "affirm-early-career-sf",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-swe1-search",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "authentic-new-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong fundamentals in algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "Experience with Python",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FastAPI",
+          "evidence": "Experience with FastAPI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "PostgreSQL",
+          "evidence": "Experience with PostgreSQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GCP",
+          "evidence": "Familiarity with cloud platforms such as GCP",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "axon-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 2
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "gm-ml-systems-early",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "AI tools",
+        "API/interface design",
+        "design patterns",
+        "object-oriented design"
+      ],
+      "false_negatives": [
+        "AI Coding Tools",
+        "CI/CD",
+        "TDD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "TypeScript",
+          "evidence": "Programming experience in one or more of TypeScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "JavaScript",
+          "evidence": "Programming experience in one or more of JavaScript",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Programming experience in one or more of Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Java",
+          "evidence": "Programming experience in one or more of Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C++",
+          "evidence": "Programming experience in one or more of C++",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "humaninterest-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Machine Learning"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "idme-dev-portal",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "SDKs",
+        "relational database",
+        "relational databases"
+      ],
+      "false_negatives": [
+        "JWT",
+        "OAuth 2.0",
+        "OpenID Connect",
+        "SSO"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instabase-early-careers",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instalily-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Agents",
+        "Azure",
+        "CI/CD",
+        "Fine-tuning",
+        "GCP",
+        "LLMs",
+        "RAG",
+        "TypeScript"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "mastercard-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Agile",
+        "DevOps",
+        "Microservices",
+        "OWASP",
+        "Unit testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "muon-entry",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Advanced Algorithms",
+        "Autonomous Systems",
+        "Distributed Systems",
+        "Hardware and Software Testing",
+        "Mathematical Optimization",
+        "Operating Systems",
+        "Orbital Mechanics",
+        "Programming",
+        "Robotics",
+        "Robots",
+        "Rocket Clubs",
+        "Satellites"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Proficiency in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Proficiency in TypeScript",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "nuro-routing",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "graph data structures",
+        "map data",
+        "partner API integrations",
+        "routing algorithms",
+        "streaming pipelines"
+      ],
+      "false_negatives": [
+        "Browser APIs",
+        "Microservices"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Go",
+          "evidence": "Strong software fundamentals: ... server-side programming in Go",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Java",
+          "evidence": "Strong software fundamentals: ... server-side programming in Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "Strong software fundamentals: ... server-side programming in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "HTML",
+          "evidence": "Strong software fundamentals: ... web fundamentals (HTML, CSS, browser APIs)",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CSS",
+          "evidence": "Strong software fundamentals: ... web fundamentals (HTML, CSS, browser APIs)",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Pub/Sub",
+          "evidence": "Familiarity with real-time data systems: Pub/Sub",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "streaming pipelines",
+          "evidence": "Familiarity with real-time data systems: streaming pipelines",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "CI/CD",
+          "evidence": "Exposure to CI/CD pipelines",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "infrastructure-as-code",
+          "evidence": "Exposure to infrastructure-as-code",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "perpay-new-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "REST APIs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "purestorage-swe-grad",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Automated testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "other",
+          "predicted": "data"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "relativity-ai-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Agent",
+        "Data Engineering Tools",
+        "Foundation Models",
+        "Orchestration Frameworks"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Agile",
+        "CI/CD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Large Language Models",
+          "evidence": "Hands\u2011on experience with large language models",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "React",
+          "evidence": "Languages: React",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Languages: TypeScript",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Languages: Go",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Agent",
+          "evidence": "AI: agent and orchestration frameworks",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Orchestration Frameworks",
+          "evidence": "AI: agent and orchestration frameworks",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Retrieval-augmented Generation",
+          "evidence": "AI: retrieval-augmented generation (RAG)",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Vector Search",
+          "evidence": "AI: retrieval and vector search",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "LLM Evaluation",
+          "evidence": "AI: LLM evaluation tooling",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Iceberg",
+          "evidence": "Data: Iceberg",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "DuckDB",
+          "evidence": "Data: DuckDB",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Redshift",
+          "evidence": "Data: Redshift",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Data: DBT",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Postgres",
+          "evidence": "Data: Postgres",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Mongo",
+          "evidence": "Data: Mongo",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Infrastructure: Kubernetes (cloud and on\u2011prem)",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Terraform",
+          "evidence": "Infrastructure: Terraform",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Helm",
+          "evidence": "Infrastructure: Helm",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-factory-platform",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Data engineering tools"
+      ],
+      "false_negatives": [
+        "Agile",
+        "CI/CD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "ability_to_obtain"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong foundations in algorithms",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "sirenopt-cpp-systems",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "debugger"
+      ],
+      "false_negatives": [
+        "Integration testing",
+        "Unit testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "embedded_systems",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "tandem-test-eng1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Agile",
+        "Scrum"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "C",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "C#",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "taxrise-junior-dev",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "twitch-swe1",
+      "run": 1,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-early-career-sf",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-swe1-search",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "authentic-new-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Experience with Python",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FastAPI",
+          "evidence": "Experience with FastAPI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "PostgreSQL",
+          "evidence": "Experience with PostgreSQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GCP",
+          "evidence": "Familiarity with cloud platforms such as GCP",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "axon-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Coding Tools"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 2
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "gm-ml-systems-early",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Coding Tools",
+        "TDD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "humaninterest-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Machine Learning"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "idme-dev-portal",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Coding Tools",
+        "CI/CD",
+        "Cloud",
+        "Containers",
+        "HTTP",
+        "JWT",
+        "LLMs",
+        "OAuth 2.0",
+        "OpenID Connect",
+        "REST APIs",
+        "SQL",
+        "SSO"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong fundamentals: algorithms",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "instabase-early-careers",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instalily-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Agents",
+        "Azure",
+        "CI/CD",
+        "Fine-tuning",
+        "GCP",
+        "LLMs",
+        "RAG",
+        "TypeScript"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "mastercard-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Automated testing",
+        "application performance",
+        "application security",
+        "monitoring",
+        "observability",
+        "relational databases",
+        "scalability",
+        "secure coding principles"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Golang",
+          "evidence": "Working knowledge of Golang",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kotlin",
+          "evidence": "Working knowledge of Kotlin",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C#",
+          "evidence": "Working knowledge of C#",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Hibernate",
+          "evidence": "Familiarity with Hibernate",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "microservices",
+          "evidence": "Understanding of microservices",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "relational databases",
+          "evidence": "Understanding of relational databases",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "SQL",
+          "evidence": "Understanding of SQL",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "automated testing",
+          "evidence": "Familiarity with automated testing",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "CI/CD pipelines",
+          "evidence": "Familiarity with CI/CD pipelines",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "cloud platforms",
+          "evidence": "Familiarity with cloud platforms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "DevOps practices",
+          "evidence": "Familiarity with DevOps practices",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Agile methodologies",
+          "evidence": "Familiarity with Agile methodologies",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "scalability",
+          "evidence": "Basic understanding of scalability",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "monitoring",
+          "evidence": "Basic understanding of monitoring",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "observability",
+          "evidence": "Basic understanding of observability",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "OWASP guidelines",
+          "evidence": "Basic knowledge of OWASP guidelines",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "application security",
+          "evidence": "Basic knowledge of application security",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Angular",
+          "evidence": "Exposure to Angular",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "muon-entry",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Advanced Algorithms",
+        "Autonomous Systems",
+        "Distributed Systems",
+        "Hardware Testing",
+        "Mathematical Optimization",
+        "Operating Systems",
+        "Orbital Mechanics",
+        "Programming",
+        "Robotics",
+        "Robots",
+        "Rocket Clubs",
+        "Satellites"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Python",
+          "evidence": "Proficiency in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Proficiency in TypeScript",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "nuro-routing",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "graph data structures",
+        "map data",
+        "partner API integrations",
+        "routing algorithms",
+        "streaming pipelines"
+      ],
+      "false_negatives": [
+        "Browser APIs",
+        "Infrastructure as Code",
+        "Microservices"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Java",
+          "evidence": "server-side programming in Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "server-side programming in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Pub/Sub",
+          "evidence": "Familiarity with real-time data systems: Pub/Sub",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "streaming pipelines",
+          "evidence": "Familiarity with real-time data systems: streaming pipelines",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "perpay-new-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "REST APIs"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "JavaScript",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "purestorage-swe-grad",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Automated testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "other",
+          "predicted": "data"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "relativity-ai-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "agent",
+        "data engineering tools",
+        "modern data stacks"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Agile",
+        "CI/CD",
+        "Vector Search"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 1
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "relativity-factory-platform",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Agile",
+        "CI/CD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong foundations in algorithms",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "sirenopt-cpp-systems",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Debugger"
+      ],
+      "false_negatives": [
+        "Integration testing",
+        "Unit testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "embedded_systems",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "tandem-test-eng1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Agile",
+        "Scrum"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "C",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "C#",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "taxrise-junior-dev",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "APIs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "twitch-swe1",
+      "run": 2,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-early-career-sf",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "affirm-swe1-search",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "authentic-new-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Algorithms",
+          "evidence": "Strong fundamentals in algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "Experience with Python",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "FastAPI",
+          "evidence": "Experience with FastAPI",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "PostgreSQL",
+          "evidence": "Experience with PostgreSQL",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "GCP",
+          "evidence": "Familiarity with cloud platforms such as GCP",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "axon-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "automation workflows",
+        "code generation"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "min_years_experience": {
+          "expected": null,
+          "predicted": 2
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "gm-ml-systems-early",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "ML model services"
+      ],
+      "false_negatives": [
+        "CI/CD",
+        "TDD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "humaninterest-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Machine Learning"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "idme-dev-portal",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "APIs",
+        "SDKs",
+        "access control",
+        "agentic workflows",
+        "multi-tenant access control",
+        "relational databases"
+      ],
+      "false_negatives": [
+        "SQL"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "OAuth 2.0",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "OpenID Connect",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "SSO",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instabase-early-careers",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "unspecified"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "instalily-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "AI Agents",
+        "Azure",
+        "CI/CD",
+        "Fine-tuning",
+        "GCP",
+        "LLMs",
+        "RAG",
+        "TypeScript"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "ml_ai",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "mastercard-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Automated testing",
+        "Code Review",
+        "Integration testing",
+        "alerting",
+        "application security",
+        "automation",
+        "cloud-based applications",
+        "distributed applications",
+        "event-driven systems",
+        "functional tests",
+        "layered architectures",
+        "logging",
+        "monitoring",
+        "object-oriented design",
+        "observability",
+        "operational excellence",
+        "operational readiness",
+        "relational databases",
+        "reliability",
+        "secure coding principles"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "degree": {
+          "expected": "bachelors",
+          "predicted": "none"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Golang",
+          "evidence": "Working knowledge of Golang",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Kotlin",
+          "evidence": "Working knowledge of Kotlin",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "C#",
+          "evidence": "Working knowledge of C#",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Hibernate",
+          "evidence": "Familiarity with Hibernate",
+          "list_name": "required_skills"
+        }
+      ]
+    },
+    {
+      "id": "muon-entry",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Advanced Algorithms",
+        "Autonomous Systems",
+        "Distributed Systems",
+        "Hardware and Software Testing",
+        "Mathematical Optimization",
+        "Operating Systems",
+        "Orbital Mechanics",
+        "Physics",
+        "Programming",
+        "Robotics",
+        "Robots",
+        "Rocket Clubs",
+        "Satellites",
+        "Statistics"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "nuro-routing",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "graph data structures",
+        "map data",
+        "partner API integrations",
+        "routing algorithms",
+        "streaming pipelines"
+      ],
+      "false_negatives": [
+        "Browser APIs",
+        "Infrastructure as Code",
+        "Microservices"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "Java",
+          "evidence": "server-side programming in Java",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Python",
+          "evidence": "server-side programming in Python",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "Pub/Sub",
+          "evidence": "Familiarity with real-time data systems: Pub/Sub",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "streaming pipelines",
+          "evidence": "Familiarity with real-time data systems: streaming pipelines",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "perpay-new-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "REST APIs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "purestorage-swe-grad",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Automated testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "other",
+          "predicted": "data"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "relativity-ai-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Foundation models",
+        "agent and orchestration frameworks",
+        "data engineering tools",
+        "modern data stacks",
+        "retrieval-augmented generation (RAG)"
+      ],
+      "false_negatives": [
+        "AI Agents",
+        "Agile",
+        "CI/CD",
+        "RAG"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": [
+        {
+          "name": "algorithms",
+          "evidence": "Strong computer science fundamentals: algorithms",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "large language models",
+          "evidence": "Hands\u2011on experience with large language models",
+          "list_name": "required_skills"
+        },
+        {
+          "name": "React",
+          "evidence": "Languages: React",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "TypeScript",
+          "evidence": "Languages: TypeScript",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Go",
+          "evidence": "Languages: Go",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Iceberg",
+          "evidence": "Data: Iceberg",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "DuckDB",
+          "evidence": "Data: DuckDB",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Redshift",
+          "evidence": "Data: Redshift",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "DBT",
+          "evidence": "Data: DBT",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Postgres",
+          "evidence": "Data: Postgres",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Mongo",
+          "evidence": "Data: Mongo",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Kubernetes",
+          "evidence": "Infrastructure: Kubernetes (cloud and on-prem)",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Terraform",
+          "evidence": "Infrastructure: Terraform",
+          "list_name": "preferred_skills"
+        },
+        {
+          "name": "Helm",
+          "evidence": "Infrastructure: Helm",
+          "list_name": "preferred_skills"
+        }
+      ]
+    },
+    {
+      "id": "relativity-factory-platform",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Data engineering tools"
+      ],
+      "false_negatives": [
+        "Agile",
+        "CI/CD"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "clearance": {
+          "expected": "none",
+          "predicted": "ability_to_obtain"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "sirenopt-cpp-systems",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "debugger"
+      ],
+      "false_negatives": [
+        "Integration testing",
+        "Unit testing"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {
+        "role_type": {
+          "expected": "embedded_systems",
+          "predicted": "backend"
+        }
+      },
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "tandem-test-eng1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "Agile",
+        "Scrum"
+      ],
+      "category_mismatches": [
+        {
+          "skill": "C",
+          "expected": "preferred",
+          "predicted": "required"
+        },
+        {
+          "skill": "C#",
+          "expected": "preferred",
+          "predicted": "required"
+        }
+      ],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "taxrise-junior-dev",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [],
+      "false_negatives": [
+        "APIs"
+      ],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    },
+    {
+      "id": "twitch-swe1",
+      "run": 3,
+      "failed": false,
+      "repaired": false,
+      "error_type": null,
+      "error": null,
+      "failed_generation": null,
+      "false_positives": [
+        "Object-Oriented Language",
+        "Twitch"
+      ],
+      "false_negatives": [],
+      "category_mismatches": [],
+      "field_mismatches": {},
+      "dropped_skills": [],
+      "kept_by_name": []
+    }
+  ]
+}

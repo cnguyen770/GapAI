@@ -64,7 +64,11 @@ Run the CLI from `ai/` (JSON on stdout, run summary on stderr, non-zero on failu
 ```sh
 python -m app.extract tests/fixtures/sample_posting.txt --provider groq
 python -m app.extract tests/fixtures/sample_posting.txt --provider ollama
+python -m app.extract tests/fixtures/sample_posting.txt --prompt-version v1
 ```
+
+`app/prompts.py` keeps every prompt version; `--prompt-version` picks one (default
+is `PROMPT_VERSION`, currently `v2`).
 
 Tests: `pytest` runs offline. Tests marked `live` call real providers and are
 skipped unless selected with `pytest -m live`. CI never runs them.
@@ -89,7 +93,7 @@ python -m app.evals.label add <id> --file <path> --company <name> --role <title>
 python -m app.evals.label list
 python -m app.evals.label split --heldout <n> --seed 42
 python -m app.evals.label check
-python -m app.evals.run --provider groq|ollama [--split dev|heldout] [--runs 3] [--limit n]
+python -m app.evals.run --provider groq|ollama [--split dev|heldout] [--runs 3] [--limit n] [--prompt-version v1|v2]
 ```
 
 `add` drafts skills by keyword-matching the alias map in `app/skills.py` (no LLM).

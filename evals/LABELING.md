@@ -28,6 +28,8 @@ hand-written label in `evals/labels/<id>.json` (committed).
     labeled.
 12. AI coding assistants that are not named are labeled "AI Coding Tools".
     Named ones (Claude Code, GitHub Copilot, Cursor) are labeled by name.
+13. A skill that appears as both required and preferred is listed once, as
+      required.    
 
 Held-out postings are never used to tune prompts.
 
