@@ -103,6 +103,32 @@ refuses to move any posting already in `heldout`. `run` scores only `done` label
 **Held-out postings are never used to tune prompts.** Tune on `dev`; run
 `--split heldout` only for final comparisons.
 
+## Phase 3 — C# ingestion (ingest/)
+
+**Alembic in `ai/` owns the database schema.** Every table, index and constraint is
+created or changed by a migration in `ai/alembic/versions/`. The C# service only reads
+and writes rows — it never creates or alters tables. Migrations read `DATABASE_URL` from
+the repo root `.env`; run them from `ai/` with `alembic upgrade head`.
+
+`ingest/Ingest.Api` layout:
+
+- `Postings/` — `PostingEndpoints` (`POST /postings`, `GET /postings/{id}/status`),
+  `IPostingRepository` (Npgsql + Dapper), `IPostingPublisher` (StackExchange.Redis
+  `XADD postings:ingested MAXLEN ~ 10000` with `posting_id`, `enqueued_at`),
+  `PendingRepublisher` (re-publishes rows pending > 30 s, every 30 s).
+- `Text/` — `TextCleaner` (pure, AngleSharp) and `ContentHasher` (SHA-256 hex of the
+  lowercased clean text; unique in `postings.content_hash`).
+- `Fetching/` — `UrlGuard` (http/https only, rejects non-public addresses, resolver is
+  injectable) and `HttpUrlFetcher` (10 s, 2 MB, 3 redirects; the guard runs on every
+  hop and inside the socket connect callback so DNS rebinding can't bypass it).
+- `Health/` — `/health` checks Postgres and Redis; `503` if either fails.
+
+Status flow: insert `pending` → publish → `queued`. If publishing fails the row stays
+`pending` and the republisher retries. `processing`/`done`/`failed` belong to the Phase 4
+worker. Config comes from `ConnectionStrings__Postgres` and `ConnectionStrings__Redis`
+(Development defaults: `localhost:5434`, `localhost:6380`). In Docker the service runs
+on host port **5080**.
+
 ## Rules
 
 - Never commit secrets. `.env` is git-ignored; only `.env.example` is tracked.

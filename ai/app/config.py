@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     groq_model: str = "openai/gpt-oss-20b"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:7b"
+    database_url: str = ""
 
 
 @lru_cache

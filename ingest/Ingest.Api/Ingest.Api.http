@@ -1,6 +1,12 @@
-@Ingest.Api_HostAddress = http://localhost:5294
+@Ingest.Api_HostAddress = http://localhost:5080
 
-GET {{Ingest.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{Ingest.Api_HostAddress}}/postings
+Content-Type: application/json
+
+{ "url": "https://example.com/" }
+
+###
+
+GET {{Ingest.Api_HostAddress}}/health
 
 ###

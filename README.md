@@ -14,5 +14,44 @@ cp .env.example .env   # fill in values; never commit .env
 docker compose up -d   # starts Postgres (host port 5434) and Redis (host port 6380)
 ```
 
-Check health with `docker compose ps`. The app services are not containerized yet —
-they arrive in later phases.
+Check health with `docker compose ps`. This also builds and starts the ingest service on
+host port 5080. Apply the database migration before using it:
+
+```bash
+cd ai
+pip install -e ".[dev]"
+alembic upgrade head   # uses DATABASE_URL from the repo root .env
+```
+
+## Ingest service
+
+`ingest/Ingest.Api` (.NET 8 minimal API) accepts a posting as pasted text or a public
+URL, cleans it to plain text, dedupes it by SHA-256 of the lowercased clean text, stores
+it in `postings`, and publishes its id to the Redis stream `postings:ingested`.
+
+| Endpoint | Result |
+| --- | --- |
+| `POST /postings` `{"text": "..."}` or `{"url": "https://..."}` | `202` new (`queued`, or `pending` if Redis publish failed), `200` duplicate, `400` neither/both fields, `422` fetch failed, unsafe URL or text under 200 characters |
+| `GET /postings/{id}/status` | `{ id, status, error, created_at, updated_at }` or `404` |
+| `GET /health` | `200` when Postgres and Redis are reachable, else `503` |
+
+URLs must be http(s) on a public address (loopback, private, link-local and unique-local
+addresses are refused); fetches time out after 10 s, are capped at 2 MB and follow at
+most 3 redirects. Rows stuck in `pending` for over 30 s are re-published every 30 s.
+
+```bash
+curl -i -X POST localhost:5080/postings -H 'Content-Type: application/json' \
+  -d "$(jq -Rs '{text: .}' ai/tests/fixtures/sample_posting.txt)"
+curl -i -X POST localhost:5080/postings -H 'Content-Type: application/json' \
+  -d '{"url": "https://boards.greenhouse.io/example/jobs/123"}'
+curl localhost:5080/postings/<id>/status
+curl localhost:5080/health
+```
+
+To run it outside Docker (Development settings point at `localhost:5434` and
+`localhost:6380`; override with `ConnectionStrings__Postgres` / `ConnectionStrings__Redis`):
+
+```bash
+dotnet run --project ingest/Ingest.Api   # http://localhost:5080
+dotnet test ingest/Ingest.sln
+```

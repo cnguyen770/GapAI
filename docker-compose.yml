@@ -27,5 +27,20 @@ services:
       timeout: 5s
       retries: 10
 
+  ingest:
+    build:
+      context: ./ingest
+      dockerfile: Ingest.Api/Dockerfile
+    ports:
+      - "5080:8080"
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__Redis: redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
 volumes:
   postgres_data:

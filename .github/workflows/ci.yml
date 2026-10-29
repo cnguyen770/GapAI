@@ -27,7 +27,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - run: dotnet test ingest/Ingest.sln
+      - run: dotnet restore ingest/Ingest.sln
+      - run: dotnet build ingest/Ingest.sln --no-restore
+      - run: dotnet test ingest/Ingest.sln --no-build
 
   web:
     runs-on: ubuntu-latest
