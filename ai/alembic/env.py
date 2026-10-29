@@ -4,17 +4,18 @@ from sqlalchemy import create_engine, pool
 
 from alembic import context
 from app.config import get_settings
+from app.db import Base
 
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-target_metadata = None
+target_metadata = Base.metadata
 
 
 def database_url() -> str:
-    url = get_settings().database_url
+    url = config.attributes.get("database_url") or get_settings().database_url
     if not url:
         raise RuntimeError("DATABASE_URL is not set (add it to the repo root .env)")
     return url

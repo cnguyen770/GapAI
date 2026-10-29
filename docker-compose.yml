@@ -42,5 +42,23 @@ services:
       redis:
         condition: service_healthy
 
+  worker:
+    build:
+      context: ./ai
+    command: ["sh", "-c", "alembic upgrade head && exec python -m app.worker"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    stop_grace_period: 120s
+
 volumes:
   postgres_data:

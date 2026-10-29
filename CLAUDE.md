@@ -129,6 +129,44 @@ worker. Config comes from `ConnectionStrings__Postgres` and `ConnectionStrings__
 (Development defaults: `localhost:5434`, `localhost:6380`). In Docker the service runs
 on host port **5080**.
 
+## Phase 4 — Worker, storage and embeddings (ai/)
+
+Migration `0002` adds the `vector` extension, `postings.attempts`, and the
+`extractions`, `extraction_skills` and `chunks` tables (HNSW cosine index on
+`chunks.embedding`, `vector(768)`). SQLAlchemy models in `app/db.py` mirror the
+migrations; `alembic/env.py` uses them as `target_metadata`, and a test checks that
+autogenerate finds no difference.
+
+- `app/chunking.py` — `chunk_text(text, size, overlap)`: line-aligned chunks with
+  `char_start`/`char_end` into the clean text. Overlap is whole trailing lines that fit
+  in `CHUNK_OVERLAP`, so a chunk whose last line is longer than the overlap has none.
+  Lines longer than `CHUNK_SIZE` are split at spaces.
+- `app/embeddings.py` — `Embedder` protocol, `OllamaEmbedder` (`nomic-embed-text` via
+  `/api/embed`, batched, `search_document: ` / `search_query: ` prefixes, dimension 768
+  enforced).
+- `app/worker/` — consumer group `extractors` on `postings:ingested`. Per message:
+  skip (and ack) missing or `done` postings → `processing`, `attempts + 1` → extract →
+  chunk → embed → one transaction replaces extraction, skills and chunks and sets `done`
+  → ack. A failure stores the error, sets the posting back to `queued` and leaves the
+  message unacked; messages idle over 300 s are reclaimed every 60 s, and the 3rd
+  failed delivery sets `failed` and writes `postings:dead`. SIGTERM/SIGINT finish the
+  current message first.
+
+Settings (root `.env`): `REDIS_URL`, `WORKER_PROVIDER` (groq), `WORKER_PROMPT_VERSION`
+(v2), `EMBEDDING_MODEL`, `CHUNK_SIZE` (800), `CHUNK_OVERLAP` (100).
+
+```sh
+python -m app.worker                                   # run the worker
+python -m app.worker.enqueue --status failed|pending|done|all   # reprocess
+python scripts/load_eval_postings.py                  # POST evals/postings/*.txt to INGEST_URL
+TEST_DATABASE_URL=postgresql+psycopg://...:5434/gapai_test pytest   # DB-backed tests
+```
+
+DB-backed tests skip unless `TEST_DATABASE_URL` points at a disposable database (they
+migrate it and truncate `postings`); CI provides one as a service container. In Docker
+the `worker` service runs `alembic upgrade head` and then the worker, reaching Ollama on
+the host through `host.docker.internal`.
+
 ## Rules
 
 - Never commit secrets. `.env` is git-ignored; only `.env.example` is tracked.

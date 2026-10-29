@@ -5,6 +5,8 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.prompts import PROMPT_VERSION
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -20,6 +22,13 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:7b"
     database_url: str = ""
+    redis_url: str = "redis://localhost:6380/0"
+    worker_provider: str = "groq"
+    worker_prompt_version: str = PROMPT_VERSION
+    embedding_model: str = "nomic-embed-text"
+    embedding_batch_size: int = 32
+    chunk_size: int = 800
+    chunk_overlap: int = 100
 
 
 @lru_cache

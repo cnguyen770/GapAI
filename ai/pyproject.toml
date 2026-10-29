@@ -6,14 +6,17 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.13",
     "httpx>=0.27",
+    "pgvector>=0.3",
     "psycopg[binary]>=3.2",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
+    "redis>=5.0",
     "sqlalchemy>=2.0",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "fakeredis>=2.23",
     "pytest>=8.0",
     "ruff>=0.6",
 ]
@@ -23,7 +26,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["app", "app.evals", "app.llm"]
+packages = ["app", "app.evals", "app.llm", "app.worker"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

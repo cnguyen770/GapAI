@@ -23,6 +23,21 @@ pip install -e ".[dev]"
 alembic upgrade head   # uses DATABASE_URL from the repo root .env
 ```
 
+## Worker
+
+`ai/app/worker` consumes `postings:ingested`, extracts skills with the configured LLM
+provider, chunks and embeds the posting with Ollama `nomic-embed-text`, and stores the
+results in `extractions`, `extraction_skills` and `chunks`. `docker compose up -d` runs
+it as the `worker` service (it applies migrations first); Ollama must be running on the
+host with `ollama pull nomic-embed-text`. To run it outside Docker:
+
+```bash
+cd ai
+python -m app.worker
+python scripts/load_eval_postings.py           # send the eval postings through ingest
+python -m app.worker.enqueue --status done     # reprocess after a prompt change
+```
+
 ## Ingest service
 
 `ingest/Ingest.Api` (.NET 8 minimal API) accepts a posting as pasted text or a public

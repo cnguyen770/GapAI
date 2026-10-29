@@ -9,6 +9,22 @@ on:
 jobs:
   python:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: gapai
+          POSTGRES_PASSWORD: gapai
+          POSTGRES_DB: gapai_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gapai -d gapai_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://gapai:gapai@localhost:5432/gapai_test
     defaults:
       run:
         working-directory: ai
