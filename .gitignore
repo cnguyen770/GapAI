@@ -25,3 +25,4 @@ evals/postings/
 
 # OS / editor
 .DS_Store
+data/
