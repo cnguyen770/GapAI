@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 from pathlib import Path
@@ -6,6 +7,19 @@ import httpx
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 POSTINGS_DIR = REPO_ROOT / "evals" / "postings"
+LABELS_DIR = REPO_ROOT / "evals" / "labels"
+
+
+def metadata(posting_id: str) -> dict:
+    path = LABELS_DIR / f"{posting_id}.json"
+    if not path.exists():
+        return {"external_id": posting_id}
+    label = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "company": label.get("company"),
+        "title": label.get("role"),
+        "external_id": label.get("id", posting_id),
+    }
 
 
 def main() -> int:
@@ -20,7 +34,9 @@ def main() -> int:
         for path in files:
             text = path.read_text(encoding="utf-8")
             try:
-                response = client.post(f"{base_url}/postings", json={"text": text})
+                response = client.post(
+                    f"{base_url}/postings", json={"text": text, **metadata(path.stem)}
+                )
             except httpx.HTTPError as exc:
                 print(f"{path.stem}\terror\t{exc}", file=sys.stderr)
                 failures += 1

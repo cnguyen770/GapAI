@@ -1,0 +1,39 @@
+{"id": "q01", "question": "Which posting involves building tools for data labeling of self-driving vehicle training data?", "relevant": ["gm-ml-systems-early"], "type": "specific", "split": "dev"}
+{"id": "q02", "question": "Which job works on routing algorithms and road network graphs for autonomous vehicles?", "relevant": ["nuro-routing"], "type": "specific", "split": "heldout"}
+{"id": "q03", "question": "Which posting mentions ROS 2 and rosbag files?", "relevant": ["shieldai-factory"], "type": "keyword", "split": "heldout"}
+{"id": "q04", "question": "Which role syncs retirement plan data with payroll providers?", "relevant": ["humaninterest-swe1"], "type": "semantic", "split": "dev"}
+{"id": "q05", "question": "Which postings require the ability to obtain a U.S. security clearance?", "relevant": ["shieldai-factory", "trueanomaly-digital-eng", "sierraspace-devops"], "type": "multi", "split": "dev"}
+{"id": "q06", "question": "Which company builds a Web3 domain registrar and marketplace?", "relevant": ["d3-backend-new-grad"], "type": "specific", "split": "dev"}
+{"id": "q07", "question": "Which role works on a real-time payment network?", "relevant": ["mastercard-swe1"], "type": "semantic", "split": "dev"}
+{"id": "q08", "question": "Which posting asks for experience with Selenium WebDriver, Jasmine, or Mocha?", "relevant": ["tandem-test-eng1"], "type": "keyword", "split": "heldout"}
+{"id": "q09", "question": "Which role involves rebuilding a web app as a single-page application?", "relevant": ["otter-frontend-ng"], "type": "semantic", "split": "heldout"}
+{"id": "q10", "question": "Which hybrid role in Los Angeles works on blockchain integrations and crypto payments?", "relevant": ["d3-backend-new-grad"], "type": "specific", "split": "dev"}
+{"id": "q11", "question": "Which jobs mention Databricks or Airflow?", "relevant": ["abnormal-data-platform"], "type": "keyword", "split": "dev"}
+{"id": "q12", "question": "Which postings require modern C++ such as C++17 or C++20?", "relevant": ["sirenopt-cpp-systems"], "type": "keyword", "split": "dev"}
+{"id": "q13", "question": "Which roles build internal software for rocket design and manufacturing?", "relevant": ["relativity-factory-platform", "relativity-ai-swe1"], "type": "multi", "split": "heldout"}
+{"id": "q14", "question": "Which postings mention retrieval-augmented generation (RAG)?", "relevant": ["relativity-ai-swe1", "instalily-swe1"], "type": "multi", "split": "heldout"}
+{"id": "q15", "question": "Which posting involves clips, video on demand, and short-form content for creators?", "relevant": ["twitch-swe1"], "type": "semantic", "split": "heldout"}
+{"id": "q16", "question": "Which role is part tester and part developer, writing test cases in Python?", "relevant": ["redhat-associate-swe"], "type": "semantic", "split": "dev"}
+{"id": "q17", "question": "Which job asks for DevSecOps exposure and monitoring tools like Prometheus or Grafana?", "relevant": ["sierraspace-devops"], "type": "keyword", "split": "dev"}
+{"id": "q18", "question": "Which postings are on-site in New York?", "relevant": ["authentic-new-grad", "instalily-swe1"], "type": "multi", "split": "dev"}
+{"id": "q19", "question": "Which role works on a developer portal involving OAuth 2.0 and OpenID Connect?", "relevant": ["idme-dev-portal"], "type": "specific", "split": "dev"}
+{"id": "q20", "question": "Which posting builds AI tools for non-silicon workflows?", "relevant": ["astera-applied-ai"], "type": "specific", "split": "dev"}
+{"id": "q21", "question": "Which job builds a digital thread connecting product data with PLM and ERP systems?", "relevant": ["trueanomaly-digital-eng"], "type": "specific", "split": "dev"}
+{"id": "q22", "question": "Which posting has a Super Day hiring event in Philadelphia?", "relevant": ["perpay-new-grad"], "type": "specific", "split": "dev"}
+{"id": "q23", "question": "Which roles mention Django or Flask?", "relevant": ["perpay-new-grad", "idme-dev-portal"], "type": "multi", "split": "dev"}
+{"id": "q24", "question": "Which postings mention Kotlin?", "relevant": ["affirm-swe1-search", "idme-dev-portal", "humaninterest-swe1", "mastercard-swe1"], "type": "keyword", "split": "heldout"}
+{"id": "q25", "question": "Which role supports a new Ads business and marketplace search?", "relevant": ["affirm-swe1-search"], "type": "semantic", "split": "heldout"}
+{"id": "q26", "question": "Which early-career posting says its opportunities span different tech stacks and teams?", "relevant": ["affirm-early-career-sf"], "type": "semantic", "split": "dev"}
+{"id": "q27", "question": "Which job requires completed coursework in applied machine learning or AI?", "relevant": ["humaninterest-swe1"], "type": "specific", "split": "heldout"}
+{"id": "q28", "question": "Which posting involves physics simulations, signal processing, and FPGA programming?", "relevant": ["muon-entry"], "type": "specific", "split": "dev"}
+{"id": "q29", "question": "Which role in Irvine makes front-end changes to the company's websites?", "relevant": ["taxrise-junior-dev"], "type": "specific", "split": "heldout"}
+{"id": "q30", "question": "Which role works in an AI-first environment with copilots and asks for a managed language like Scala or C#?", "relevant": ["axon-swe1"], "type": "semantic", "split": "dev"}
+{"id": "q31", "question": "Which jobs mention Spring Boot?", "relevant": ["mastercard-swe1", "idme-dev-portal"], "type": "keyword", "split": "dev"}
+{"id": "q32", "question": "Which posting mentions ClickHouse?", "relevant": ["amplitude-swe1"], "type": "keyword", "split": "dev"}
+{"id": "q33", "question": "Which role builds full-stack features for an identity platform's member sites in Austin?", "relevant": ["clear-sde1"], "type": "specific", "split": "dev"}
+{"id": "q34", "question": "Which role builds data storage software focused on deduplication and replication?", "relevant": ["purestorage-swe-grad"], "type": "semantic", "split": "dev"}
+{"id": "q35", "question": "Which postings target graduates finishing in 2027?", "relevant": ["instabase-early-careers", "authentic-new-grad"], "type": "multi", "split": "dev"}
+{"id": "q36", "question": "Which postings mention Ansible?", "relevant": ["redhat-associate-swe", "sierraspace-devops"], "type": "keyword", "split": "dev"}
+{"id": "q37", "question": "Which postings require Rust?", "relevant": [], "type": "unanswerable", "split": "heldout"}
+{"id": "q38", "question": "Which job works on medical imaging with DICOM?", "relevant": [], "type": "unanswerable", "split": "dev"}
+{"id": "q39", "question": "Which postings mention Salesforce Apex?", "relevant": [], "type": "unanswerable", "split": "dev"}

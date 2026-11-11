@@ -135,6 +135,64 @@ public class EndpointTests : IDisposable
     }
 
     [Fact]
+    public async Task Post_WithMetadata_StoresItAndStatusReturnsIt()
+    {
+        var created = await ReadJsonAsync(await _client.PostAsJsonAsync(
+            "/postings",
+            new { text = LongText, company = " Acme ", title = "Backend Engineer", external_id = "acme-be" }));
+        var id = created.GetProperty("id").GetGuid();
+
+        var body = await ReadJsonAsync(await _client.GetAsync($"/postings/{id}/status"));
+
+        Assert.Equal("Acme", body.GetProperty("company").GetString());
+        Assert.Equal("Backend Engineer", body.GetProperty("title").GetString());
+        Assert.Equal("acme-be", body.GetProperty("external_id").GetString());
+    }
+
+    [Fact]
+    public async Task Post_DuplicateWithMetadata_FillsOnlyMissingFields()
+    {
+        await _client.PostAsJsonAsync("/postings", new { text = LongText, title = "Original Title" });
+
+        var response = await _client.PostAsJsonAsync(
+            "/postings",
+            new { text = LongText, company = "Acme", title = "New Title", external_id = "acme-be" });
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var body = await ReadJsonAsync(response);
+        Assert.True(body.GetProperty("duplicate").GetBoolean());
+        var posting = _factory.Repository.All.Single();
+        Assert.Equal("Acme", posting.Company);
+        Assert.Equal("Original Title", posting.Title);
+        Assert.Equal("acme-be", posting.ExternalId);
+    }
+
+    [Fact]
+    public async Task Post_ExternalIdUsedByAnotherPosting_Returns409()
+    {
+        await _client.PostAsJsonAsync("/postings", new { text = LongText, external_id = "acme-be" });
+
+        var response = await _client.PostAsJsonAsync(
+            "/postings", new { text = LongText + "\nDifferent posting.", external_id = "acme-be" });
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Single(_factory.Repository.All);
+    }
+
+    [Fact]
+    public async Task Post_DuplicateClaimingAnotherPostingsExternalId_Returns409()
+    {
+        await _client.PostAsJsonAsync("/postings", new { text = LongText, external_id = "acme-be" });
+        await _client.PostAsJsonAsync("/postings", new { text = LongText + "\nSecond posting." });
+
+        var response = await _client.PostAsJsonAsync(
+            "/postings", new { text = LongText + "\nSecond posting.", external_id = "acme-be" });
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Null(_factory.Repository.All.Single(p => p.CleanText.EndsWith("Second posting.")).ExternalId);
+    }
+
+    [Fact]
     public async Task GetStatus_ForUnknownId_Returns404()
     {
         var response = await _client.GetAsync($"/postings/{Guid.NewGuid()}/status");

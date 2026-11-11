@@ -6,7 +6,10 @@ namespace Ingest.Api.Postings;
 public sealed class PostgresPostingRepository : IPostingRepository
 {
     private const string SelectColumns =
-        "id, source_url, raw_html, clean_text, content_hash, status, error, created_at, updated_at";
+        "id, source_url, raw_html, clean_text, content_hash, company, title, external_id, " +
+        "status, error, created_at, updated_at";
+
+    private const string ExternalIdConstraint = "uq_postings_external_id";
 
     private readonly NpgsqlDataSource _dataSource;
 
@@ -38,18 +41,65 @@ public sealed class PostgresPostingRepository : IPostingRepository
             cancellationToken: ct));
     }
 
+    public async Task<Posting?> GetByExternalIdAsync(string externalId, CancellationToken ct)
+    {
+        await using var conn = await _dataSource.OpenConnectionAsync(ct);
+        return await conn.QuerySingleOrDefaultAsync<Posting>(new CommandDefinition(
+            $"SELECT {SelectColumns} FROM postings WHERE external_id = @externalId",
+            new { externalId },
+            cancellationToken: ct));
+    }
+
     public async Task<bool> TryInsertAsync(Posting posting, CancellationToken ct)
     {
         await using var conn = await _dataSource.OpenConnectionAsync(ct);
-        var rows = await conn.ExecuteAsync(new CommandDefinition(
-            """
-            INSERT INTO postings (id, source_url, raw_html, clean_text, content_hash, status)
-            VALUES (@Id, @SourceUrl, @RawHtml, @CleanText, @ContentHash, @Status)
-            ON CONFLICT (content_hash) DO NOTHING
-            """,
-            posting,
-            cancellationToken: ct));
-        return rows == 1;
+        try
+        {
+            var rows = await conn.ExecuteAsync(new CommandDefinition(
+                """
+                INSERT INTO postings
+                    (id, source_url, raw_html, clean_text, content_hash, company, title, external_id, status)
+                VALUES
+                    (@Id, @SourceUrl, @RawHtml, @CleanText, @ContentHash, @Company, @Title, @ExternalId, @Status)
+                ON CONFLICT (content_hash) DO NOTHING
+                """,
+                posting,
+                cancellationToken: ct));
+            return rows == 1;
+        }
+        catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UniqueViolation
+                                           && ex.ConstraintName == ExternalIdConstraint)
+        {
+            throw new ExternalIdConflictException(posting.ExternalId!);
+        }
+    }
+
+    public async Task FillMissingMetadataAsync(
+        Guid id, string? company, string? title, string? externalId, CancellationToken ct)
+    {
+        await using var conn = await _dataSource.OpenConnectionAsync(ct);
+        try
+        {
+            await conn.ExecuteAsync(new CommandDefinition(
+                """
+                UPDATE postings
+                SET company = COALESCE(company, @company),
+                    title = COALESCE(title, @title),
+                    external_id = COALESCE(external_id, @externalId),
+                    updated_at = now()
+                WHERE id = @id
+                  AND ((company IS NULL AND @company IS NOT NULL)
+                    OR (title IS NULL AND @title IS NOT NULL)
+                    OR (external_id IS NULL AND @externalId IS NOT NULL))
+                """,
+                new { id, company, title, externalId },
+                cancellationToken: ct));
+        }
+        catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UniqueViolation
+                                           && ex.ConstraintName == ExternalIdConstraint)
+        {
+            throw new ExternalIdConflictException(externalId!);
+        }
     }
 
     public async Task MarkQueuedAsync(Guid id, CancellationToken ct)

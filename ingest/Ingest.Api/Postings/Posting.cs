@@ -7,6 +7,9 @@ public sealed class Posting
     public string? RawHtml { get; init; }
     public string CleanText { get; init; } = "";
     public string ContentHash { get; init; } = "";
+    public string? Company { get; set; }
+    public string? Title { get; set; }
+    public string? ExternalId { get; set; }
     public string Status { get; set; } = PostingStatus.Pending;
     public string? Error { get; set; }
     public DateTime CreatedAt { get; set; }

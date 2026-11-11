@@ -289,6 +289,8 @@ class Worker:
                 char_end=chunk.char_end,
                 embedding=vector,
                 embedding_model=self.embedder.model,
+                chunk_size=self.chunk_size,
+                chunk_overlap=self.chunk_overlap,
             )
             for chunk, vector in zip(chunks, vectors, strict=True)
         )

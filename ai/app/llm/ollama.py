@@ -16,16 +16,23 @@ class OllamaProvider:
         self._client = httpx.Client(base_url=base_url.rstrip("/"), timeout=timeout)
 
     def complete_json(self, system_prompt: str, user_prompt: str, json_schema: dict) -> LLMResponse:
+        return self._chat(system_prompt, user_prompt, json_schema)
+
+    def chat(self, system_prompt: str, user_prompt: str) -> LLMResponse:
+        return self._chat(system_prompt, user_prompt, None)
+
+    def _chat(self, system_prompt: str, user_prompt: str, json_schema: dict | None) -> LLMResponse:
         payload = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "format": json_schema,
             "stream": False,
             "options": {"temperature": 0},
         }
+        if json_schema is not None:
+            payload["format"] = json_schema
         start = time.perf_counter()
         self.stats.attempts += 1
         response, elapsed = post_json(self._client, "/api/chat", payload, stats=self.stats)

@@ -1,0 +1,804 @@
+{
+  "split": "heldout",
+  "mode": "vector",
+  "ks": [
+    3,
+    5,
+    10
+  ],
+  "settings": {
+    "chunk_size": 400,
+    "chunk_overlap": 100,
+    "embedding_model": "nomic-embed-text",
+    "chunk_count": 197
+  },
+  "external_only": true,
+  "question_count": 12,
+  "excluded_unanswerable": 1,
+  "created_at": "2026-11-11T04:16:27.185875+00:00",
+  "summary": {
+    "overall": {
+      "n": 11,
+      "3": {
+        "hit": 1.0,
+        "recall": 0.9090909090909091,
+        "mrr": 0.893939393939394
+      },
+      "5": {
+        "hit": 1.0,
+        "recall": 0.9318181818181818,
+        "mrr": 0.893939393939394
+      },
+      "10": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.893939393939394
+      }
+    },
+    "specific": {
+      "n": 3,
+      "3": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.8333333333333334
+      },
+      "5": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.8333333333333334
+      },
+      "10": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.8333333333333334
+      }
+    },
+    "keyword": {
+      "n": 3,
+      "3": {
+        "hit": 1.0,
+        "recall": 0.8333333333333334,
+        "mrr": 1.0
+      },
+      "5": {
+        "hit": 1.0,
+        "recall": 0.9166666666666666,
+        "mrr": 1.0
+      },
+      "10": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "semantic": {
+      "n": 3,
+      "3": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.7777777777777778
+      },
+      "5": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.7777777777777778
+      },
+      "10": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.7777777777777778
+      }
+    },
+    "multi": {
+      "n": 2,
+      "3": {
+        "hit": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0
+      },
+      "5": {
+        "hit": 1.0,
+        "recall": 0.75,
+        "mrr": 1.0
+      },
+      "10": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "fulltext_coverage": null,
+  "questions": [
+    {
+      "id": "q02",
+      "type": "specific",
+      "relevant": [
+        "nuro-routing"
+      ],
+      "retrieved": [
+        "nuro-routing",
+        "gm-ml-systems-early",
+        "authentic-new-grad",
+        "sirenopt-cpp-systems",
+        "d3-backend-new-grad"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "nuro-routing"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "nuro-routing",
+            "gm-ml-systems-early"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "nuro-routing",
+            "gm-ml-systems-early",
+            "authentic-new-grad",
+            "sirenopt-cpp-systems",
+            "d3-backend-new-grad"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "type": "keyword",
+      "relevant": [
+        "shieldai-factory"
+      ],
+      "retrieved": [
+        "shieldai-factory",
+        "sierraspace-devops",
+        "idme-dev-portal",
+        "relativity-ai-swe1",
+        "abnormal-data-platform",
+        "mastercard-swe1",
+        "nuro-routing"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "shieldai-factory",
+            "sierraspace-devops"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "shieldai-factory",
+            "sierraspace-devops",
+            "idme-dev-portal"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "shieldai-factory",
+            "sierraspace-devops",
+            "idme-dev-portal",
+            "relativity-ai-swe1",
+            "abnormal-data-platform",
+            "mastercard-swe1",
+            "nuro-routing"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "type": "keyword",
+      "relevant": [
+        "tandem-test-eng1"
+      ],
+      "retrieved": [
+        "tandem-test-eng1",
+        "axon-swe1",
+        "amplitude-swe1",
+        "shieldai-factory",
+        "authentic-new-grad",
+        "idme-dev-portal",
+        "perpay-new-grad",
+        "relativity-ai-swe1"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "tandem-test-eng1",
+            "axon-swe1",
+            "amplitude-swe1"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "tandem-test-eng1",
+            "axon-swe1",
+            "amplitude-swe1",
+            "shieldai-factory",
+            "authentic-new-grad"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "tandem-test-eng1",
+            "axon-swe1",
+            "amplitude-swe1",
+            "shieldai-factory",
+            "authentic-new-grad",
+            "idme-dev-portal",
+            "perpay-new-grad",
+            "relativity-ai-swe1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "type": "semantic",
+      "relevant": [
+        "otter-frontend-ng"
+      ],
+      "retrieved": [
+        "idme-dev-portal",
+        "affirm-swe1-search",
+        "otter-frontend-ng",
+        "nuro-routing",
+        "clear-sde1",
+        "trueanomaly-digital-eng",
+        "perpay-new-grad",
+        "authentic-new-grad",
+        "mastercard-swe1",
+        "d3-backend-new-grad"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "postings": [
+            "idme-dev-portal",
+            "affirm-swe1-search",
+            "otter-frontend-ng"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "postings": [
+            "idme-dev-portal",
+            "affirm-swe1-search",
+            "otter-frontend-ng",
+            "nuro-routing",
+            "clear-sde1"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "postings": [
+            "idme-dev-portal",
+            "affirm-swe1-search",
+            "otter-frontend-ng",
+            "nuro-routing",
+            "clear-sde1",
+            "trueanomaly-digital-eng",
+            "perpay-new-grad",
+            "authentic-new-grad",
+            "mastercard-swe1",
+            "d3-backend-new-grad"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "type": "multi",
+      "relevant": [
+        "relativity-factory-platform",
+        "relativity-ai-swe1"
+      ],
+      "retrieved": [
+        "relativity-factory-platform",
+        "sierraspace-devops",
+        "shieldai-factory",
+        "nuro-routing",
+        "perpay-new-grad",
+        "affirm-swe1-search",
+        "astera-applied-ai",
+        "muon-entry",
+        "relativity-ai-swe1"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "postings": [
+            "relativity-factory-platform",
+            "sierraspace-devops",
+            "shieldai-factory"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "postings": [
+            "relativity-factory-platform",
+            "sierraspace-devops",
+            "shieldai-factory",
+            "nuro-routing",
+            "perpay-new-grad"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "relativity-factory-platform",
+            "sierraspace-devops",
+            "shieldai-factory",
+            "nuro-routing",
+            "perpay-new-grad",
+            "affirm-swe1-search",
+            "astera-applied-ai",
+            "muon-entry",
+            "relativity-ai-swe1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "type": "multi",
+      "relevant": [
+        "relativity-ai-swe1",
+        "instalily-swe1"
+      ],
+      "retrieved": [
+        "relativity-ai-swe1",
+        "instalily-swe1",
+        "idme-dev-portal",
+        "gm-ml-systems-early",
+        "trueanomaly-digital-eng",
+        "authentic-new-grad",
+        "nuro-routing",
+        "abnormal-data-platform"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "relativity-ai-swe1",
+            "instalily-swe1",
+            "idme-dev-portal"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "relativity-ai-swe1",
+            "instalily-swe1",
+            "idme-dev-portal",
+            "gm-ml-systems-early"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "relativity-ai-swe1",
+            "instalily-swe1",
+            "idme-dev-portal",
+            "gm-ml-systems-early",
+            "trueanomaly-digital-eng",
+            "authentic-new-grad",
+            "nuro-routing",
+            "abnormal-data-platform"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "type": "semantic",
+      "relevant": [
+        "twitch-swe1"
+      ],
+      "retrieved": [
+        "twitch-swe1",
+        "idme-dev-portal",
+        "nuro-routing",
+        "perpay-new-grad",
+        "instabase-early-careers",
+        "affirm-early-career-sf",
+        "gm-ml-systems-early",
+        "taxrise-junior-dev",
+        "amplitude-swe1"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "twitch-swe1",
+            "idme-dev-portal",
+            "nuro-routing"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "twitch-swe1",
+            "idme-dev-portal",
+            "nuro-routing",
+            "perpay-new-grad"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "twitch-swe1",
+            "idme-dev-portal",
+            "nuro-routing",
+            "perpay-new-grad",
+            "instabase-early-careers",
+            "affirm-early-career-sf",
+            "gm-ml-systems-early",
+            "taxrise-junior-dev",
+            "amplitude-swe1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "type": "keyword",
+      "relevant": [
+        "affirm-swe1-search",
+        "idme-dev-portal",
+        "humaninterest-swe1",
+        "mastercard-swe1"
+      ],
+      "retrieved": [
+        "mastercard-swe1",
+        "abnormal-data-platform",
+        "humaninterest-swe1",
+        "affirm-swe1-search",
+        "gm-ml-systems-early",
+        "relativity-ai-swe1",
+        "perpay-new-grad",
+        "nuro-routing",
+        "idme-dev-portal",
+        "redhat-associate-swe"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "postings": [
+            "mastercard-swe1",
+            "abnormal-data-platform",
+            "humaninterest-swe1"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.75,
+          "mrr": 1.0,
+          "postings": [
+            "mastercard-swe1",
+            "abnormal-data-platform",
+            "humaninterest-swe1",
+            "affirm-swe1-search",
+            "gm-ml-systems-early"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "mastercard-swe1",
+            "abnormal-data-platform",
+            "humaninterest-swe1",
+            "affirm-swe1-search",
+            "gm-ml-systems-early",
+            "relativity-ai-swe1",
+            "perpay-new-grad",
+            "nuro-routing",
+            "idme-dev-portal",
+            "redhat-associate-swe"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "type": "semantic",
+      "relevant": [
+        "affirm-swe1-search"
+      ],
+      "retrieved": [
+        "affirm-swe1-search",
+        "d3-backend-new-grad",
+        "abnormal-data-platform",
+        "affirm-early-career-sf",
+        "authentic-new-grad",
+        "nuro-routing",
+        "mastercard-swe1",
+        "perpay-new-grad",
+        "astera-applied-ai",
+        "otter-frontend-ng"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "affirm-swe1-search",
+            "d3-backend-new-grad",
+            "abnormal-data-platform"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "affirm-swe1-search",
+            "d3-backend-new-grad",
+            "abnormal-data-platform",
+            "affirm-early-career-sf",
+            "authentic-new-grad"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "affirm-swe1-search",
+            "d3-backend-new-grad",
+            "abnormal-data-platform",
+            "affirm-early-career-sf",
+            "authentic-new-grad",
+            "nuro-routing",
+            "mastercard-swe1",
+            "perpay-new-grad",
+            "astera-applied-ai",
+            "otter-frontend-ng"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "type": "specific",
+      "relevant": [
+        "humaninterest-swe1"
+      ],
+      "retrieved": [
+        "humaninterest-swe1",
+        "gm-ml-systems-early",
+        "astera-applied-ai",
+        "axon-swe1",
+        "idme-dev-portal"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "humaninterest-swe1",
+            "gm-ml-systems-early"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "humaninterest-swe1",
+            "gm-ml-systems-early",
+            "astera-applied-ai"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "postings": [
+            "humaninterest-swe1",
+            "gm-ml-systems-early",
+            "astera-applied-ai",
+            "axon-swe1",
+            "idme-dev-portal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "type": "specific",
+      "relevant": [
+        "taxrise-junior-dev"
+      ],
+      "retrieved": [
+        "otter-frontend-ng",
+        "taxrise-junior-dev",
+        "affirm-swe1-search",
+        "authentic-new-grad",
+        "twitch-swe1",
+        "nuro-routing",
+        "d3-backend-new-grad",
+        "mastercard-swe1"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "postings": [
+            "otter-frontend-ng",
+            "taxrise-junior-dev",
+            "affirm-swe1-search"
+          ]
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "postings": [
+            "otter-frontend-ng",
+            "taxrise-junior-dev",
+            "affirm-swe1-search",
+            "authentic-new-grad",
+            "twitch-swe1"
+          ]
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "postings": [
+            "otter-frontend-ng",
+            "taxrise-junior-dev",
+            "affirm-swe1-search",
+            "authentic-new-grad",
+            "twitch-swe1",
+            "nuro-routing",
+            "d3-backend-new-grad",
+            "mastercard-swe1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q37",
+      "type": "unanswerable",
+      "relevant": [],
+      "retrieved": [
+        "idme-dev-portal",
+        "otter-frontend-ng",
+        "affirm-swe1-search",
+        "gm-ml-systems-early",
+        "trueanomaly-digital-eng",
+        "clear-sde1",
+        "d3-backend-new-grad",
+        "perpay-new-grad",
+        "relativity-ai-swe1"
+      ],
+      "tsquery": null,
+      "fulltext_candidates": null,
+      "scores": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "postings": [
+            "idme-dev-portal",
+            "otter-frontend-ng",
+            "affirm-swe1-search"
+          ]
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "postings": [
+            "idme-dev-portal",
+            "otter-frontend-ng",
+            "affirm-swe1-search",
+            "gm-ml-systems-early",
+            "trueanomaly-digital-eng"
+          ]
+        },
+        "10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "postings": [
+            "idme-dev-portal",
+            "otter-frontend-ng",
+            "affirm-swe1-search",
+            "gm-ml-systems-early",
+            "trueanomaly-digital-eng",
+            "clear-sde1",
+            "d3-backend-new-grad",
+            "perpay-new-grad",
+            "relativity-ai-swe1"
+          ]
+        }
+      }
+    }
+  ]
+}

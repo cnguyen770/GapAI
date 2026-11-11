@@ -153,7 +153,7 @@ autogenerate finds no difference.
   current message first.
 
 Settings (root `.env`): `REDIS_URL`, `WORKER_PROVIDER` (groq), `WORKER_PROMPT_VERSION`
-(v2), `EMBEDDING_MODEL`, `CHUNK_SIZE` (800), `CHUNK_OVERLAP` (100).
+(v2), `EMBEDDING_MODEL`, `CHUNK_SIZE` (400, picked by the Phase 5 sweep), `CHUNK_OVERLAP` (100).
 
 ```sh
 python -m app.worker                                   # run the worker
@@ -166,6 +166,50 @@ DB-backed tests skip unless `TEST_DATABASE_URL` points at a disposable database 
 migrate it and truncate `postings`); CI provides one as a service container. In Docker
 the `worker` service runs `alembic upgrade head` and then the worker, reaching Ollama on
 the host through `host.docker.internal`.
+
+## Phase 5 — Retrieval, /ask and the retrieval eval (ai/)
+
+Migration `0003` adds `postings.company`, `title`, `external_id` (unique; the eval
+posting id), `chunks.chunk_size` / `chunk_overlap`, and a generated
+`chunks.text_search` tsvector with a GIN index. The C# ingest API accepts the three
+metadata fields, fills only null ones on a duplicate, and returns `409` when an
+`external_id` already belongs to a different posting.
+
+- `app/retrieval.py` — `Retriever.search(query, k, mode, filters)`. `vector` orders by
+  cosine distance of `embed_query`; `hybrid` fuses the top 50 vector and top 50
+  full-text hits (ranked with `ts_rank_cd`) with reciprocal rank fusion (k=60). The
+  full-text query ORs the question's `to_tsvector('english', ...)` lexemes after
+  dropping a stemmed stoplist of domain-common words (`FULLTEXT_STOPWORDS`); if nothing
+  remains, hybrid uses the vector ranking alone. Filters: `role_type`,
+  `company` (case-insensitive), `skill` (canonicalized, via `extraction_skills`),
+  `external_only`.
+- `app/ask.py` — numbers excerpts `[1]..[k]` with company and title, calls the
+  `ASK_PROVIDER` with the ask prompt (`app/prompts.py`: `ask-v1` strict, `ask-v2` answers
+  partially and says what is missing; default `ASK_PROMPT_VERSION`; add a new version
+  whenever the prompt text changes), and parses citations (`[n]` and full-width `【n】`),
+  invalid numbers, uncited sentences, list introductions (a line ending in ":" followed
+  by list items) and the exact abstention sentence.
+- `app/api/main.py` — FastAPI: `GET /health`, `POST /search`, `POST /ask`. Docker
+  service `api` on host port **8001**.
+- `python -m app.chunks.rebuild --size N --overlap M` re-chunks and re-embeds every
+  posting.
+
+Retrieval eval (`evals/retrieval/questions.jsonl`, run from `ai/`):
+
+```sh
+python -m app.evals.retrieval split --heldout 12 --seed 42
+python -m app.evals.retrieval run --split dev --k 3 5 10 --mode vector hybrid
+python -m app.evals.retrieval sweep --split dev      # sizes 400/800/1200; rebuilds at the winner
+python -m app.evals.answers --split dev --prompt-version ask-v1 ask-v2 --k 5 10
+```
+
+Runs use `external_only`, collapse chunks to postings in rank order, and exclude
+`unanswerable` questions from hit@k / recall@k / MRR. Hybrid runs record each
+question's full-text candidate count. The sweep picks the winner by dev recall@5
+(ties: MRR@5); the current defaults (chunk size 400, `hybrid`) come from it. The
+answers eval reports citation coverage over all sentences and excluding list
+introductions. **Held-out questions are never
+used to tune chunking, retrieval or the ask prompt**; tune on `dev`.
 
 ## Rules
 

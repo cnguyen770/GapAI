@@ -71,11 +71,51 @@ public static class PostingEndpoints
                 $"Posting text is too short ({cleanText.Length} characters, minimum {MinCleanTextLength}).");
         }
 
+        var company = Clean(request.Company);
+        var title = Clean(request.Title);
+        var externalId = Clean(request.ExternalId);
         var contentHash = ContentHasher.Compute(cleanText);
+
+        if (externalId is not null)
+        {
+            var owner = await repository.GetByExternalIdAsync(externalId, ct);
+            if (owner is not null && owner.ContentHash != contentHash)
+            {
+                return Reject(
+                    logger,
+                    StatusCodes.Status409Conflict,
+                    $"external_id '{externalId}' already belongs to posting {owner.Id}.");
+            }
+        }
+
+        try
+        {
+            return await InsertOrFillAsync(
+                repository, publisher, logger, sourceUrl, rawHtml, cleanText, contentHash, company, title, externalId, ct);
+        }
+        catch (ExternalIdConflictException ex)
+        {
+            return Reject(logger, StatusCodes.Status409Conflict, ex.Message);
+        }
+    }
+
+    private static async Task<IResult> InsertOrFillAsync(
+        IPostingRepository repository,
+        IPostingPublisher publisher,
+        ILogger logger,
+        string? sourceUrl,
+        string? rawHtml,
+        string cleanText,
+        string contentHash,
+        string? company,
+        string? title,
+        string? externalId,
+        CancellationToken ct)
+    {
         var existing = await repository.GetByHashAsync(contentHash, ct);
         if (existing is not null)
         {
-            return Duplicate(logger, existing);
+            return await DuplicateAsync(repository, logger, existing, company, title, externalId, ct);
         }
 
         var posting = new Posting
@@ -85,6 +125,9 @@ public static class PostingEndpoints
             RawHtml = rawHtml,
             CleanText = cleanText,
             ContentHash = contentHash,
+            Company = company,
+            Title = title,
+            ExternalId = externalId,
             Status = PostingStatus.Pending,
         };
         if (!await repository.TryInsertAsync(posting, ct))
@@ -92,7 +135,7 @@ public static class PostingEndpoints
             existing = await repository.GetByHashAsync(contentHash, ct);
             if (existing is not null)
             {
-                return Duplicate(logger, existing);
+                return await DuplicateAsync(repository, logger, existing, company, title, externalId, ct);
             }
             throw new InvalidOperationException("Insert conflicted but no posting with the same hash was found.");
         }
@@ -124,6 +167,9 @@ public static class PostingEndpoints
                 posting.Id,
                 posting.Status,
                 posting.Error,
+                posting.Company,
+                posting.Title,
+                posting.ExternalId,
                 posting.CreatedAt,
                 posting.UpdatedAt));
     }
@@ -134,8 +180,25 @@ public static class PostingEndpoints
         return Results.Json(new ErrorResponse(reason), statusCode: statusCode);
     }
 
-    private static IResult Duplicate(ILogger logger, Posting existing)
+    private static string? Clean(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static async Task<IResult> DuplicateAsync(
+        IPostingRepository repository,
+        ILogger logger,
+        Posting existing,
+        string? company,
+        string? title,
+        string? externalId,
+        CancellationToken ct)
     {
+        if ((existing.Company is null && company is not null)
+            || (existing.Title is null && title is not null)
+            || (existing.ExternalId is null && externalId is not null))
+        {
+            await repository.FillMissingMetadataAsync(existing.Id, company, title, externalId, ct);
+        }
+
         logger.LogInformation(
             "Posting {Outcome} {PostingId} {ContentHash}", "duplicate", existing.Id, existing.ContentHash);
         return Results.Ok(new PostingAcceptedResponse(existing.Id, existing.Status, Duplicate: true));

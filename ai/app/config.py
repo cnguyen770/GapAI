@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from app.prompts import PROMPT_VERSION
+from app.prompts import ASK_PROMPT_VERSION, PROMPT_VERSION
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,8 +27,10 @@ class Settings(BaseSettings):
     worker_prompt_version: str = PROMPT_VERSION
     embedding_model: str = "nomic-embed-text"
     embedding_batch_size: int = 32
-    chunk_size: int = 800
+    chunk_size: int = 400
     chunk_overlap: int = 100
+    ask_provider: str = "groq"
+    ask_prompt_version: str = ASK_PROMPT_VERSION
 
 
 @lru_cache

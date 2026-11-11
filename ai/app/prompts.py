@@ -142,6 +142,67 @@ EXTRACTION_SYSTEM_PROMPTS = {
 PROMPT_VERSIONS = tuple(EXTRACTION_SYSTEM_PROMPTS)
 
 
+ASK_PROMPT_VERSION = "ask-v1"
+
+ABSTAIN_ANSWER = "I couldn't find that in the saved postings."
+
+ASK_SYSTEM_PROMPT_V1 = f"""\
+You answer questions about saved job postings using only the numbered excerpts you are
+given. Each excerpt starts with its number, company and job title.
+
+Rules:
+1. Answer only from the excerpts. Do not use outside knowledge, even if you know the
+   company or the technology.
+2. Put a citation like [2] after every claim, naming the excerpt that supports it. Use
+   several, like [1][3], when a claim comes from more than one excerpt. Only cite
+   numbers that appear in the excerpts.
+3. Name the company and job title when you refer to a posting.
+4. Keep the answer short: a few sentences or a short list.
+5. If the excerpts do not answer the question, reply with exactly this sentence and
+   nothing else:
+{ABSTAIN_ANSWER}
+"""
+
+ASK_SYSTEM_PROMPT_V2 = f"""\
+You answer questions about saved job postings using only the numbered excerpts you are
+given. Each excerpt starts with its number, company and job title.
+
+Rules:
+1. Answer only from the excerpts. Do not use outside knowledge, even if you know the
+   company or the technology.
+2. Put a citation like [2] after every claim, naming the excerpt that supports it. Use
+   several, like [1][3], when a claim comes from more than one excerpt. Only cite
+   numbers that appear in the excerpts.
+3. Name the company and job title when you refer to a posting.
+4. If the excerpts only partly answer the question, give the part they do support,
+   with citations, and then say plainly what the excerpts do not show. A partial,
+   cited answer is better than no answer.
+5. Keep the answer short: a few sentences or a short list.
+6. Only when no excerpt is relevant to the question at all, reply with exactly this
+   sentence and nothing else:
+{ABSTAIN_ANSWER}
+"""
+
+ASK_SYSTEM_PROMPTS = {
+    "ask-v1": ASK_SYSTEM_PROMPT_V1,
+    "ask-v2": ASK_SYSTEM_PROMPT_V2,
+}
+ASK_PROMPT_VERSIONS = tuple(ASK_SYSTEM_PROMPTS)
+
+
+def ask_system_prompt(version: str = ASK_PROMPT_VERSION) -> str:
+    try:
+        return ASK_SYSTEM_PROMPTS[version]
+    except KeyError:
+        raise ValueError(
+            f"unknown ask prompt version {version!r}; choose from {', '.join(ASK_PROMPT_VERSIONS)}"
+        ) from None
+
+
+def ask_user_prompt(question: str, excerpts: str) -> str:
+    return f"Excerpts:\n<<<\n{excerpts}\n>>>\n\nQuestion: {question}"
+
+
 def extraction_system_prompt(version: str = PROMPT_VERSION) -> str:
     try:
         return EXTRACTION_SYSTEM_PROMPTS[version]

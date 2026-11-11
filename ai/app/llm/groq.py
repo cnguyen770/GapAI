@@ -178,7 +178,9 @@ class GroqProvider:
         self.pacer.update(response.headers, self._clock())
         return response, elapsed
 
-    def _payload(self, system_prompt: str, user_prompt: str, response_format: dict) -> dict:
+    def _payload(
+        self, system_prompt: str, user_prompt: str, response_format: dict | None = None
+    ) -> dict:
         payload = {
             "model": self.model,
             "messages": [
@@ -186,8 +188,9 @@ class GroqProvider:
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": 0,
-            "response_format": response_format,
         }
+        if response_format is not None:
+            payload["response_format"] = response_format
         if self.model in _REASONING_EFFORT_MODELS:
             payload["reasoning_effort"] = "low"
             # gpt-oss returns reasoning in a separate message.reasoning field; we
@@ -238,7 +241,18 @@ class GroqProvider:
         if response.status_code != 200:
             raise LLMError(f"Groq returned HTTP {response.status_code}: {response.text[:500]}")
 
-        body = response.json()
+        return self._response(response.json(), elapsed, wall_ms)
+
+    def chat(self, system_prompt: str, user_prompt: str) -> LLMResponse:
+        payload = self._payload(system_prompt, user_prompt)
+        start = self._clock()
+        response, elapsed = self._post(payload)
+        wall_ms = int((self._clock() - start) * 1000)
+        if response.status_code != 200:
+            raise LLMError(f"Groq returned HTTP {response.status_code}: {response.text[:500]}")
+        return self._response(response.json(), elapsed, wall_ms)
+
+    def _response(self, body: dict, elapsed: float, wall_ms: int) -> LLMResponse:
         usage = body.get("usage") or {}
         total_tokens = (usage.get("prompt_tokens") or 0) + (usage.get("completion_tokens") or 0)
         if total_tokens:

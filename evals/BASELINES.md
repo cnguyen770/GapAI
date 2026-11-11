@@ -106,3 +106,128 @@ request. The Groq figures are the re-measurement promised above.
 - **Groq CI/CD and Agile recall drop on dev under v2.** CI/CD 0.78 to 0.56 (support 9), Agile 0.50
   to 0.17 (support 4). Likely a side effect of the v2 "no concepts" rule. Any fix must be tuned on
   dev only.
+
+# Retrieval and answers (Phase 5)
+
+All numbers below come from the files in `results/`. Answers use Groq `openai/gpt-oss-20b`.
+
+## Setup
+
+- **Retrieval:** `hybrid` = vector top 50 + full-text top 50, fused with reciprocal rank fusion
+  (k=60). `vector` = cosine distance only.
+- **Chunks:** size 400, overlap 100 (197 chunks). Embeddings: `nomic-embed-text` (768-d).
+- **Questions:** 39 in `retrieval/questions.jsonl`: 27 dev / 12 held-out. 25 dev and 11 held-out
+  are answerable; the rest are `unanswerable` and are excluded from hit@k / recall@k / MRR.
+- Runs use `external_only` and collapse chunks to postings in rank order.
+
+## Dev sweep: before vs after the full-text fix
+
+The fix changed the full-text query to OR the question's lexemes (after dropping a domain
+stoplist), so most questions now get full-text candidates.
+
+| Chunk size | Mode | Recall@5 before | MRR@5 before | Recall@5 after | MRR@5 after |
+|---|---|---|---|---|---|
+| 400 | vector | 0.980 | 0.907 | 0.980 | 0.907 |
+| 400 | hybrid | 0.980 | 0.927 | **1.000** | **0.980** |
+| 800 | vector | 0.887 | 0.853 | 0.887 | 0.853 |
+| 800 | hybrid | 0.887 | 0.833 | 0.967 | 0.970 |
+| 1200 | vector | 0.753 | 0.780 | 0.753 | 0.780 |
+| 1200 | hybrid | 0.793 | 0.800 | 0.980 | 1.000 |
+
+Full-text coverage (questions with at least one full-text candidate) after the fix: **25/27**
+(0.926), the same at every chunk size. The pre-fix result files do not record coverage (the field
+was added with the fix), so the "before" figure is not in `results/`.
+
+Vector rows are identical before and after, as expected: the fix only touches full-text.
+
+**Why chunk size 400:** the sweep picks the winner by dev recall@5 (ties broken by MRR@5). After
+the fix, hybrid at 400 has recall@5 1.000, ahead of 1200 (0.980) and 800 (0.967). 1200 has the best
+MRR@5 (1.000 vs 0.980), but recall comes first. 400 is also clearly the best size for vector alone
+(0.980 vs 0.887 and 0.753), so it is the safer choice if full-text finds nothing for a question.
+
+Results (before): `results/20261029T20291{1,2,3,4}Z_retrieval_dev_*.json`.
+Results (after): `results/20261029T20374{0,1,2}Z_retrieval_dev_*.json` and
+`results/20261029T203739Z_retrieval_dev_vector_size400_overlap100.json`.
+
+## Dev answers: ask-v1 vs ask-v2, k=5 vs k=10
+
+Hybrid retrieval, chunk size 400, 27 dev questions (25 answerable, 2 unanswerable).
+
+| Metric | ask-v1 k=5 | ask-v1 k=10 | ask-v2 k=5 | ask-v2 k=10 |
+|---|---|---|---|---|
+| Citation coverage (all sentences) | **78.6%** (33/42) | 68.9% (31/45) | 70.8% (34/48) | 67.3% (33/49) |
+| Citation coverage (no list intros) | **97.1%** (33/34) | 91.2% (31/34) | 91.9% (34/37) | 89.2% (33/37) |
+| List intros excluded | 8 | 11 | 11 | 12 |
+| Invalid citations | 0 | 0 | 0 | 0 |
+| Abstention on unanswerable | 100% | 100% | 100% | 100% |
+| False abstention (answerable) | 4.0% | 4.0% | 4.0% | 4.0% |
+| Relevant posting cited | 100% | 100% | 100% | 100% |
+
+**Why ask-v1 with k=5:** abstention, false abstention, invalid citations and relevant-posting
+citation are identical in all four settings, so the choice comes down to citation coverage, and
+ask-v1 k=5 is best on both measures. k=10 adds list intros and uncited sentences without fixing
+anything. ask-v2 (answer partially and say what is missing) writes more sentences but did not
+reduce false abstention: the one false abstention (q28) remains under v2.
+
+An earlier ask-v1 k=5 run made before the full-text fix (`results/answers_20261029T203231Z.md`)
+had 70.6% coverage (24/34, no intro split yet) and 16.0% false abstention.
+
+Results: `results/answers_20261029T204038Z_ask-v1_k5.md`,
+`results/answers_20261029T204434Z_ask-v1_k10.md`, `results/answers_20261029T204738Z_ask-v2_k5.md`,
+`results/answers_20261029T212830Z_ask-v2_k10.md`.
+
+## Held-out results
+
+Run once, after chunk size, retrieval mode and ask prompt were frozen on dev. Nothing was changed
+because of these runs.
+
+**Held-out has only 11 answerable questions, so a difference of one question is not meaningful.**
+One question is 0.09 of hit@k or MRR.
+
+Retrieval (chunk size 400, 11 answerable of 12):
+
+| Metric | vector | hybrid |
+|---|---|---|
+| Recall@3 | 0.909 | 0.932 |
+| Recall@5 | 0.932 | 1.000 |
+| Recall@10 | 1.000 | 1.000 |
+| MRR@5 | 0.894 | 1.000 |
+| Hit@5 | 1.000 | 1.000 |
+| MRR@5, semantic (n=3) | 0.778 | 1.000 |
+| Full-text coverage | — | 11/12 |
+
+Answers (ask-v1, hybrid, k=5, 11 answerable + 1 unanswerable):
+
+| Metric | Value |
+|---|---|
+| Citation coverage (all sentences) | 71.4% (15/21) |
+| Citation coverage (no list intros) | 100.0% (15/15; 6 list intros excluded) |
+| Invalid citations | 0 |
+| Abstention on unanswerable | 100% (1/1) |
+| False abstention (answerable) | 0.0% |
+| Relevant posting cited | 100% |
+
+Results: `results/20261111T041627Z_retrieval_heldout_vector_size400_overlap100.json`,
+`results/20261111T041627Z_retrieval_heldout_hybrid_size400_overlap100.json`,
+`results/answers_20261111T041739Z_ask-v1_k5.md`.
+
+## Known issues
+
+- **q28 (FPGA / physics simulations) abstains in every setting.** All five dev answer runs return
+  the abstention sentence, even though retrieval ranks the relevant posting (`muon-entry`) first in
+  both vector and hybrid. It is the whole 4.0% dev false-abstention rate.
+- **q28 is in dev, not held-out.** Held-out's 0.0% false abstention says nothing about it.
+- **List-intro and headline sentences are uncited.** Lines like "The following postings mention
+  Spring Boot:" carry no citation by design, so coverage is reported both with and without list
+  intros. Headline sentences that name the answer before the list are not detected as intros; the
+  one remaining uncited sentence in dev ask-v1 k=5 is one of these (q19).
+- **Hybrid is slightly worse than vector on semantic questions at size 400 on dev:** MRR@5 0.917 vs
+  1.000 (n=6; q34 drops from rank 1 to rank 2). This does not show up on held-out (1.000 vs
+  0.778, n=3).
+- **`chunks.rebuild` and the worker can collide.** Running `python -m app.chunks.rebuild` while the
+  worker is processing postings can conflict with the worker's writes; stop the worker first.
+- **Near-duplicate postings pass hash dedupe.** `content_hash` only catches identical clean text;
+  Twitch is in the DB twice.
+- **`extraction_ms` includes rate-limit waits**, so it is not pure model latency.
+- **`POST /postings` takes ~5 s when Redis is down** because of the Redis client timeout. The row
+  is still saved as `pending` and the republisher picks it up.

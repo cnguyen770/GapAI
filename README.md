@@ -38,6 +38,22 @@ python scripts/load_eval_postings.py           # send the eval postings through 
 python -m app.worker.enqueue --status done     # reprocess after a prompt change
 ```
 
+## Search and ask API
+
+`ai/app/api` (FastAPI, host port 8001 in Docker) searches saved postings and answers
+questions with numbered citations.
+
+```bash
+curl -s localhost:8001/health
+curl -s -X POST localhost:8001/search -H 'Content-Type: application/json' \
+  -d '{"query": "ROS 2 rosbag", "k": 5, "mode": "hybrid", "filters": {"external_only": true}}'
+curl -s -X POST localhost:8001/ask -H 'Content-Type: application/json' \
+  -d '{"question": "Which postings require a security clearance?", "k": 5}'
+```
+
+Filters: `role_type`, `company`, `skill`, `external_only`. To run it outside Docker:
+`cd ai && uvicorn app.api.main:app --port 8001`.
+
 ## Ingest service
 
 `ingest/Ingest.Api` (.NET 8 minimal API) accepts a posting as pasted text or a public
@@ -46,8 +62,8 @@ it in `postings`, and publishes its id to the Redis stream `postings:ingested`.
 
 | Endpoint | Result |
 | --- | --- |
-| `POST /postings` `{"text": "..."}` or `{"url": "https://..."}` | `202` new (`queued`, or `pending` if Redis publish failed), `200` duplicate, `400` neither/both fields, `422` fetch failed, unsafe URL or text under 200 characters |
-| `GET /postings/{id}/status` | `{ id, status, error, created_at, updated_at }` or `404` |
+| `POST /postings` `{"text": "..."}` or `{"url": "https://..."}`, optional `company`, `title`, `external_id` | `202` new (`queued`, or `pending` if Redis publish failed), `200` duplicate (fills missing metadata), `400` neither/both fields, `409` `external_id` taken by another posting, `422` fetch failed, unsafe URL or text under 200 characters |
+| `GET /postings/{id}/status` | `{ id, status, error, company, title, external_id, created_at, updated_at }` or `404` |
 | `GET /health` | `200` when Postgres and Redis are reachable, else `503` |
 
 URLs must be http(s) on a public address (loopback, private, link-local and unique-local

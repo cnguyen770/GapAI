@@ -45,6 +45,8 @@ class LLMProvider(Protocol):
         """Return the model's raw text for a schema-constrained JSON request."""
         ...
 
+    def chat(self, system_prompt: str, user_prompt: str) -> LLMResponse: ...
+
 
 class LLMError(RuntimeError):
     """Raised when a provider request fails."""

@@ -21,6 +21,9 @@ public sealed class InMemoryPostingRepository : IPostingRepository
     public Task<Posting?> GetByHashAsync(string contentHash, CancellationToken ct) =>
         Task.FromResult(_postings.Values.FirstOrDefault(p => p.ContentHash == contentHash));
 
+    public Task<Posting?> GetByExternalIdAsync(string externalId, CancellationToken ct) =>
+        Task.FromResult(_postings.Values.FirstOrDefault(p => p.ExternalId == externalId));
+
     public Task<bool> TryInsertAsync(Posting posting, CancellationToken ct)
     {
         lock (_postings)
@@ -29,10 +32,32 @@ public sealed class InMemoryPostingRepository : IPostingRepository
             {
                 return Task.FromResult(false);
             }
+            if (posting.ExternalId is not null && _postings.Values.Any(p => p.ExternalId == posting.ExternalId))
+            {
+                throw new ExternalIdConflictException(posting.ExternalId);
+            }
             posting.CreatedAt = posting.UpdatedAt = DateTime.UtcNow;
             _postings[posting.Id] = posting;
             return Task.FromResult(true);
         }
+    }
+
+    public Task FillMissingMetadataAsync(
+        Guid id, string? company, string? title, string? externalId, CancellationToken ct)
+    {
+        lock (_postings)
+        {
+            var posting = _postings[id];
+            if (posting.ExternalId is null && externalId is not null
+                && _postings.Values.Any(p => p.Id != id && p.ExternalId == externalId))
+            {
+                throw new ExternalIdConflictException(externalId);
+            }
+            posting.Company ??= company;
+            posting.Title ??= title;
+            posting.ExternalId ??= externalId;
+        }
+        return Task.CompletedTask;
     }
 
     public Task MarkQueuedAsync(Guid id, CancellationToken ct)
